@@ -1,0 +1,63 @@
+#!/bin/bash
+#$ -N kamces_pintura
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+# A moda tambem roda o pintura_chromdraw.py (so a biblioteca padrao): o python3
+# e escolhido antes do R e antes do set -u, na ordem do hist.job.
+if [ "${KAMCES_PINTURA_MODO:-janela}" = moda ]; then
+    kamces_require_python
+fi
+kamces_load_module "$MODULE_R"
+set -euo pipefail
+export R_ENV_DIR
+
+kamces_banner "04b pintura cromossomica"
+IN=$(kamces_param  "$MANIFEST" 1)
+OUT=$(kamces_param "$MANIFEST" 2)
+[ -n "$IN" ] || kamces_die "linha $SGE_TASK_ID vazia em $MANIFEST"
+
+MODO="${KAMCES_PINTURA_MODO:-janela}"
+# A janela do sliding (w, d): o R le so os *_w{w}_d{d}.parquet e poe a janela
+# no nome dos PNG.
+export KAMCES_W="${KAMCES_W:-}" KAMCES_D="${KAMCES_D:-}"
+# --scaleds: so esses scaled entram (vazio = todos os da pasta)
+export KAMCES_SCALEDS="${KAMCES_SCALEDS:-}"
+# so na moda: os arquivos do CentIER e do tidk (vazios = sem a marca; com
+# {cromossomo}, um por cromossomo), conferidos no ./kamces
+export KAMCES_CENTROMEROS="${KAMCES_CENTROMEROS:-}"
+export KAMCES_TELOMEROS="${KAMCES_TELOMEROS:-}" KAMCES_TELOMEROS_MIN="${KAMCES_TELOMEROS_MIN:-100}"
+echo " entrada: $IN"
+echo " saida  : $OUT"
+echo " modo   : $MODO"
+[ -n "$KAMCES_W" ] && echo " janela : w=$KAMCES_W d=$KAMCES_D"
+[ -n "$KAMCES_SCALEDS" ] && echo " scaleds: $KAMCES_SCALEDS"
+[ -n "$KAMCES_CENTROMEROS" ] && echo " centromeros: $KAMCES_CENTROMEROS"
+[ -n "$KAMCES_TELOMEROS" ] && echo " telomeros: $KAMCES_TELOMEROS (>= $KAMCES_TELOMEROS_MIN por janela)"
+mkdir -p "$OUT"
+
+# janela: pintura.R, uma figura por indice (lista vazia = os quatro indices)
+# faixa : pintura_faixas.R, a pintura anterior, uma metrica (coluna do Parquet)
+# moda  : pintura_chromdraw.py + chromdraw.R, a moda movel no chromDraw (abaixo)
+case "$MODO" in
+    janela)
+        echo " indices: ${KAMCES_METRICAS_PINTURA:-contencao,jaccard,cosine,bray_curtis}"
+        Rscript --quiet --vanilla "$STAGES/pintura.R" "$IN" "$OUT" \
+                "${KAMCES_METRICAS_PINTURA:-}" ;;
+    faixa)
+        Rscript --quiet --vanilla "$STAGES/pintura_faixas.R" "$IN" "$OUT" \
+                "${KAMCES_METRICA_PINTURA:-window_containment_in_reference}" ;;
+    # moda : a pintura da moda movel no chromDraw. O pintura_chromdraw.py le os
+    #        CSV do rolling-mode (IN e a pasta do cromossomo na arvore da moda),
+    #        monta a entrada do chromDraw, chama o chromdraw.R (o pacote) e acaba
+    #        os SVG (o python3 foi escolhido no topo, antes do set -u).
+    moda)
+        # a 3a coluna (opcional) e o FASTA do cromossomo: dele saem o
+        # {cromossomo} e o {pasta_fasta} dos caminhos do CentIER e do tidk
+        FASTA=$(kamces_param_opt "$MANIFEST" 3)
+        python3 "$STAGES/pintura_chromdraw.py" "$IN" "$OUT" ${FASTA:+--fasta "$FASTA"} ;;
+    *)  kamces_die "KAMCES_PINTURA_MODO='$MODO' (use janela, faixa ou moda)" ;;
+esac
+echo "fim: $(date '+%F %T')"

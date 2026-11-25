@@ -1,0 +1,12 @@
+﻿Tipo;Espécie;Primeiro pico (x);Limiar (x);Erro: % dos distintos;Erro: % das ocorrências;Abundância 1: % dos distintos
+Completo;S. barberi;24;≤ 7;93,6;9,2;84,6
+Completo;S. officinarum;–;–;–;–;84,9
+Completo;S. robustum;12;≤ 3;85,1;6,2;78,8
+Completo;S. spontaneum;19;≤ 5;83,2;8,1;76,0
+Uniformizado;S. barberi;13;≤ 3;86,3;8,9;81,3
+Uniformizado;S. officinarum;–;–;–;–;83,2
+Uniformizado;S. robustum;6;≤ 1;72,0;5,4;72,0
+Normalizado;S. barberi;–;–;–;–;50,8
+Normalizado;S. officinarum;–;–;–;–;53,4
+Normalizado;S. robustum;–;–;–;–;46,8
+Normalizado;S. spontaneum;–;–;–;–;48,0

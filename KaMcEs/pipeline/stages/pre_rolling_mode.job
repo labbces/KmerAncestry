@@ -1,0 +1,51 @@
+#!/bin/bash
+#$ -N kamces_pre_rolling_mode
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# UMA JANELA POR LINHA, com a especie vencedora (./kamces pre-rolling-mode).
+# Uma tarefa por cromossomo: cada .parquet desta janela (w, d) na pasta dele
+# vira um CSV em <saida>/<cromossomo>/, com o mesmo nome e .csv no lugar de
+# .parquet. A vencedora e a de maior contencao, com as regras da pintura.
+#
+# Manifesto: pasta do cromossomo (arvore do sliding), pasta de saida
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+# So le Parquet e escreve CSV: nada de sourmash aqui.
+kamces_require_python pyarrow numpy
+set -euo pipefail
+
+kamces_banner "pre-rolling-mode: uma janela por linha, com a especie vencedora"
+# A LISTA DESTA TAREFA: o KAMCES_LISTA vem do -v de quem submeteu e vence um
+# MANIFEST herdado pelo #$ -V (ver o sliding.job, onde isso ja custou caro).
+MANIFEST="${KAMCES_LISTA:-${MANIFEST:?MANIFEST nao definido}}"
+if [ -n "${KAMCES_LISTA_LINHAS:-}" ]; then
+    _nl=$(wc -l < "$MANIFEST" 2>/dev/null || echo 0); _nl="${_nl//[^0-9]/}"
+    [ "${_nl:-0}" = "$KAMCES_LISTA_LINHAS" ] || kamces_die \
+"lista errada: $MANIFEST tem ${_nl:-0} linha(s), e quem submeteu contou $KAMCES_LISTA_LINHAS.
+  Esta tarefa leria a linha $SGE_TASK_ID de um arquivo que nao e a lista dela."
+fi
+
+IN=$(kamces_param      "$MANIFEST" 1)
+SAIDA=$(kamces_param_opt "$MANIFEST" 2)
+[ -n "$IN" ]    || kamces_die "linha $SGE_TASK_ID vazia em $MANIFEST"
+[ -n "$SAIDA" ] || kamces_die "linha $SGE_TASK_ID de $MANIFEST sem a pasta de saida (2a coluna)"
+OUT="$SAIDA/$(basename "$IN")"
+
+# A janela (w, d), os k e os scaled vem do ambiente (#$ -V), como na pintura.
+W="${KAMCES_W:-}" D="${KAMCES_D:-}"
+echo " entrada: $IN"
+echo " saida  : $OUT"
+[ -n "$W" ] && echo " janela : w=$W d=$D"
+[ -n "${KAMCES_KS:-}" ]      && echo " ks     : $KAMCES_KS"
+[ -n "${KAMCES_SCALEDS:-}" ] && echo " scaleds: $KAMCES_SCALEDS"
+
+ARGS=(--pasta "$IN" --saida "$OUT" --especies $SPECIES)
+[ -n "$W" ] && [ -n "$D" ] && ARGS+=(--w "$W" --d "$D")
+[ -n "${KAMCES_KS:-}" ]      && ARGS+=(--ks $KAMCES_KS)
+[ -n "${KAMCES_SCALEDS:-}" ] && ARGS+=(--scaleds $KAMCES_SCALEDS)
+
+python3 "$STAGES/pre_rolling_mode.py" "${ARGS[@]}"
+echo "fim: $(date '+%F %T')"

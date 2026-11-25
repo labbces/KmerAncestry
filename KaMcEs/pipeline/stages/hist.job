@@ -1,0 +1,122 @@
+#!/bin/bash
+#$ -N kamces_hist
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# Espectro de abundancia de k-mers dos catalogos, no formato do KAT.
+#
+# TRES ETAPAS NUMA TAREFA SO:
+#   hist_kmers.py  le os .sig (em fluxo) e escreve a TABELA (no --so-plot, a
+#                  que ja existe; ou, com HIST_DE_TABELAS, o hist_tabelas.py
+#                  junta as tabelas por catalogo do ./kamces hist --tabela)
+#   hist_plano.py  decide o que vai em cada figura: curvas, cores, limites,
+#                  nomes de arquivo (quatro tabelas pequenas, numa pasta
+#                  temporaria)
+#   hist_kmers.R   desenha o plano
+# As tres no no de execucao: o Python le dezenas de GB de catalogo, o R gera
+# figuras grandes. O ./kamces hist --local roda ESTE arquivo aqui mesmo.
+#
+# As opcoes chegam do ./kamces hist ja conferidas, em variaveis HIST_*; as
+# listas vem com "+" no lugar do espaco, porque o -v do qsub corta na
+# virgula. Vazia = o padrao (o hist_plano.py sabe qual).
+#
+# Manifesto de uma linha: <pasta_dos_catalogos><TAB><png_base><TAB><tabela>
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+# So o python e os modulos: nenhuma das etapas importa o sourmash (a leitura
+# dos .sig e em fluxo), e exigir o pacote barrava o --local num no sem ele.
+kamces_require_python
+kamces_load_module "$MODULE_R"
+set -euo pipefail
+export R_ENV_DIR
+
+kamces_banner "hist: espectro de k-mers"
+DIR=$(kamces_param     "$MANIFEST" 1)
+PNG=$(kamces_param_opt "$MANIFEST" 2)
+STAGES="${STAGES:-$(cd "$(dirname "$0")" && pwd)}"
+[ -n "$DIR" ] || kamces_die "manifesto sem a pasta dos catalogos"
+[ -d "$DIR" ] || kamces_die "pasta de catalogos nao existe: $DIR"
+# O PNG e a TABELA vem do manifesto (campos 2 e 3). A tabela mora ao lado das
+# figuras, e nao junto dos .sig.
+[ -n "$PNG" ] || PNG="${HIST_DIR:-$DIR}/hist_kmers.png"
+SAIDA="$(dirname "$PNG")"
+mkdir -p "$SAIDA"
+TSV=$(kamces_param_opt "$MANIFEST" 3)
+[ -n "$TSV" ] || TSV="$SAIDA/hist_kmers.tsv"
+
+: "${HIST_TIPOS:=normal uniformizado metade quarto}" "${HIST_NIVEIS:=}" "${HIST_FILTRO:=}"
+: "${HIST_COMPARA:=}" "${HIST_TIPO:=}" "${HIST_PALETA:=}" "${HIST_ESCALAY:=}"
+: "${HIST_UNIDADEY:=}" "${HIST_NORMALIZA:=}" "${HIST_ESPECIES:=}" "${HIST_KS:=}"
+: "${HIST_SCALEDS:=}" "${HIST_XMAX:=}" "${HIST_YMAX:=}" "${HIST_ERRO_ATE:=}"
+: "${HIST_CORTE:=}" "${HIST_SAMPLE:=}" "${HIST_SO_PLOT:=}" "${HIST_PICOS:=}"
+: "${HIST_DE_TABELAS:=}"
+HIST_TIPOS="${HIST_TIPOS//+/ }"
+HIST_REFERENCIA="${UNIFORME_REF:-spontaneum}"
+echo " catalogos: $DIR"
+echo " tipos    : $HIST_TIPOS"
+if [ -n "$HIST_DE_TABELAS" ]; then
+    echo " tabela   : as por catalogo (hist_kmers_{catalogo}_{k}_scaled{N}.tsv) de $SAIDA"
+else
+    echo " tabela   : $TSV"
+fi
+[ -n "$HIST_SAMPLE" ] && echo " sample   : $HIST_SAMPLE"
+
+# O PLANO. Tabelas de passagem, que so o R le: pasta temporaria, apagada no
+# fim. Criada antes da leitura porque a juncao das tabelas por catalogo
+# tambem e de passagem e mora nela.
+PLANO="$(mktemp -d "${TMPDIR:-/tmp}/kamces_hist.XXXXXX")" \
+    || kamces_die "nao consegui criar a pasta temporaria do plano"
+trap 'rm -rf "$PLANO"' EXIT
+
+# SO PLOTAR. Abrir os .sig e a parte cara (dezenas de milhoes de hashes por
+# catalogo); mexer num limite de eixo nao deveria custar isso de novo. Com
+# HIST_SO_PLOT a tabela que ja esta em disco e reaproveitada - a unica, ou as
+# por catalogo do --tabela (HIST_DE_TABELAS: o ./kamces decidiu qual).
+if [ -n "$HIST_SO_PLOT" ] && [ -n "$HIST_DE_TABELAS" ]; then
+    echo "INFO [so-plot] juntando as tabelas por catalogo de $SAIDA"
+    # sem --ks/--scaleds no pedido, os do config
+    KS_J="${HIST_KS//+/ }"; KS_J="${KS_J:-$KS}"
+    SC_J="${HIST_SCALEDS//+/ }"; SC_J="${SC_J:-$SCALEDS}"
+    ARGS=(juntar --tabelas-dir "$SAIDA" --catalogs-dir "$DIR" --saida "$PLANO/hist_kmers.tsv")
+    ARGS+=(--ks $KS_J --scaled $SC_J)
+    ARGS+=(--raizes $SPECIES --catalogos $HIST_TIPOS --referencia "$HIST_REFERENCIA")
+    [ -n "$HIST_ESPECIES" ] && ARGS+=(--especies ${HIST_ESPECIES//+/ })
+    [ -n "$HIST_SAMPLE" ] && ARGS+=(--sample "$HIST_SAMPLE")
+    python3 "$STAGES/hist_tabelas.py" "${ARGS[@]}" \
+        || kamces_die "o hist_tabelas.py nao juntou as tabelas (veja as linhas ERROR acima)"
+    TSV="$PLANO/hist_kmers.tsv"
+elif [ -n "$HIST_SO_PLOT" ]; then
+    [ -s "$TSV" ] || kamces_die "--so-plot: $TSV nao existe ou esta vazio.
+  Rode o hist sem --so-plot uma vez para gerar a tabela."
+    echo "INFO [so-plot] reaproveitando $TSV ($(wc -l < "$TSV") linhas)"
+else
+    # Num ARGS, e nao em linhas continuadas: o checkflags.py so le as linhas
+    # com ARGS/python3/$STAGES, e uma flag errada numa continuacao passaria.
+    ARGS=(--catalogs-dir "$DIR" --saida "$TSV" --ks $KS --scaled $SCALEDS)
+    ARGS+=(--raizes $SPECIES --catalogos $HIST_TIPOS --referencia "$HIST_REFERENCIA")
+    [ -n "$HIST_SAMPLE" ] && ARGS+=(--sample "$HIST_SAMPLE")
+    python3 "$STAGES/hist_kmers.py" "${ARGS[@]}" \
+        || kamces_die "o hist_kmers.py falhou (veja as linhas ERROR acima)"
+fi
+
+ARGS=(--tabela "$TSV" --base "${PNG%.png}" --saida-dir "$PLANO")
+ARGS+=(--raizes $SPECIES --referencia "$HIST_REFERENCIA" --cortes "${FILTRO_MIN:-}")
+ARGS+=(--cortes-ck "${FILTRO_CK:-}")
+ARGS+=(--niveis "${HIST_NIVEIS//+/ }" --catalogos "${HIST_FILTRO//+/ }")
+ARGS+=(--compara "$HIST_COMPARA" --tipo "$HIST_TIPO" --paleta "$HIST_PALETA")
+ARGS+=(--escalay "$HIST_ESCALAY" --unidadey "$HIST_UNIDADEY" --normaliza "$HIST_NORMALIZA")
+ARGS+=(--especies "${HIST_ESPECIES//+/ }" --ks "${HIST_KS//+/ }" --scaleds "${HIST_SCALEDS//+/ }")
+ARGS+=(--xmax "$HIST_XMAX" --ymax "$HIST_YMAX" --erro-ate "$HIST_ERRO_ATE")
+ARGS+=(--picos "$HIST_PICOS")
+[ -n "$HIST_CORTE" ] && ARGS+=(--corte)
+python3 "$STAGES/hist_plano.py" "${ARGS[@]}" \
+    || kamces_die "o hist_plano.py falhou (veja as linhas ERROR acima)"
+
+command -v Rscript >/dev/null 2>&1 || kamces_die \
+    "'Rscript' nao esta no PATH neste no - confira o MODULE_R no config.sh"
+Rscript --quiet --vanilla "$STAGES/hist_kmers.R" "$PLANO" \
+    || kamces_die "o hist_kmers.R falhou"
+
+echo "fim: $(date '+%F %T')"

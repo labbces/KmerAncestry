@@ -1,0 +1,11 @@
+*.sh text eol=lf
+*.job text eol=lf
+*.py text eol=lf
+*.R text eol=lf
+pipeline/kamces text eol=lf
+*.png binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.jpg binary
+*.svg -text

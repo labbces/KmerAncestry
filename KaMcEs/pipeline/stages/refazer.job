@@ -1,0 +1,185 @@
+#!/bin/bash
+#$ -N kamces_refazer
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# Confere TODAS as saidas do sliding, apaga o que quebrou e re-submete so o
+# que falta.
+#
+# POR QUE E UM JOB. Sao milhares de Parquet; conferir cada um significa abrir
+# o rodape de cada arquivo no /Storage. Isso nao e servico de no de login.
+#
+# DUAS FASES NUMA TAREFA
+#   1. o checar_sliding.py classifica o manifesto ideal (que o driver montou e
+#      congelou aqui no instantaneo), apaga o que esta quebrado e escreve a
+#      lista de pendentes;
+#   2. este job da o qsub do array do sliding sobre essa lista. Tem que ser
+#      aqui: o tamanho do array so se sabe DEPOIS de conferir, e o SGE precisa
+#      do tamanho na hora da submissao.
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+kamces_require_python pyarrow
+set -euo pipefail
+
+kamces_banner "refazer: confere e re-submete o sliding"
+STAGES="${STAGES:-$(cd "$(dirname "$0")" && pwd)}"
+IDEAL="${REFAZER_IDEAL:?REFAZER_IDEAL nao definido}"
+PEND="${REFAZER_PENDENTES:?REFAZER_PENDENTES nao definido}"
+[ -s "$IDEAL" ] || kamces_die "manifesto ideal vazio ou inexistente: $IDEAL"
+
+echo " manifesto ideal : $IDEAL  ($(wc -l < "$IDEAL") linhas)"
+echo " pendentes       : $PEND"
+echo " apagar quebrados: ${REFAZER_APAGAR:-nao}"
+
+# NIVEL DA CONFERENCIA. O padrao e o mais preciso (exata): rodape + leitura das
+# colunas + comprimentos dos FASTA, que e o unico jeito de pegar um cromossomo
+# cujos arquivos estao TODOS curtos pela mesma quantidade. O --exato precisa de
+# w e step; sem eles, cai para funda em vez de morrer.
+NIVEL="${REFAZER_NIVEL:-exata}"
+CONF=()
+case "$NIVEL" in
+    rapida|rapido) CONF+=(--rapido) ;;
+    funda)         : ;;
+    *)
+        if [ -n "${WINDOW_SIZE:-}" ] && [ -n "${STEP:-}" ]; then
+            CONF+=(--exato)
+        else
+            echo "AVISO [checar] WINDOW_SIZE/STEP vazios no config: conferencia"
+            echo "AVISO [checar] cai para 'funda' (sem o numero exato de janelas)"
+            NIVEL="funda"
+        fi ;;
+esac
+[ -n "${WINDOW_SIZE:-}" ] && CONF+=(--window-size "$WINDOW_SIZE")
+[ -n "${STEP:-}" ]        && CONF+=(--step "$STEP")
+# O cache de comprimentos vive FORA do instantaneo, senao cada submissao
+# releria todos os FASTA de novo.
+[ -n "${REFAZER_CACHE:-}" ] && CONF+=(--cache-janelas "$REFAZER_CACHE")
+[ -n "${REFAZER_FORCAR:-}" ] && CONF+=(--forcar)
+echo " conferencia     : $NIVEL"
+
+CONSOL="${REFAZER_CONSOLIDAR:-$(dirname "$PEND")/refazer_consolidar.tsv}"
+PLANO_DIR="${REFAZER_PLANO:-$(dirname "$PEND")/plano_por_catalogo}"
+python3 "$STAGES/checar_sliding.py" \
+    --manifesto "$IDEAL" --pendentes "$PEND" \
+    --consolidar-lista "$CONSOL" \
+    ${REFAZER_POR_CATALOGO:+--plano-por-catalogo "$PLANO_DIR"} \
+    ${REFAZER_APAGAR:+--apagar} \
+    ${REFAZER_ESTADOS:+--estados $REFAZER_ESTADOS} \
+    ${CONF[@]+"${CONF[@]}"} \
+    || kamces_die "a conferencia falhou (veja as linhas ERROR acima)"
+
+N=$(wc -l < "$PEND"); N="${N//[^0-9]/}"; N="${N:-0}"
+NC=0
+if [ -s "$CONSOL" ]; then NC=$(wc -l < "$CONSOL"); NC="${NC//[^0-9]/}"; NC="${NC:-0}"; fi
+
+if [ -n "${REFAZER_VARRER:-}" ]; then
+    echo "INFO [varrer] $N tarefa(s) ENTRARIAM no array do sliding"
+    echo "INFO [varrer] $NC saida(s) seriam apenas CONCATENADAS (partes prontas)"
+    echo "INFO [varrer] as listas estao em $PEND e $CONSOL"
+    if [ -n "${REFAZER_POR_CATALOGO:-}" ] && [ -s "$PLANO_DIR/plano.tsv" ]; then
+        echo "INFO [varrer] o plano por catalogo (nada submetido):"
+        awk -F'\t' '{printf "INFO [varrer]   %-10s k=%-3s sc=%-4s %-26s %s tarefa(s)\n", $1, $2, $3, $4, $6}' \
+            "$PLANO_DIR/plano.tsv"
+    fi
+    echo "fim: $(date '+%F %T')"
+    exit 0
+fi
+
+LD="${REFAZER_LOGDIR:?REFAZER_LOGDIR nao definido}"
+mkdir -p "$LD"
+TC="${REFAZER_TC:-12}"
+FILA="${REFAZER_QUEUE:-$QUEUE}"
+LDC="${REFAZER_LOGDIR_CONS:-$LD}"
+mkdir -p "$LDC"
+JOBSLIDING="$STAGES/sliding.job"
+JOBCONS="$STAGES/consolidar.job"
+[ -f "$JOBSLIDING" ] || kamces_die "nao achei $JOBSLIDING"
+
+# CINTO E SUSPENSORIO. O -V dos .job filhos exporta o ambiente DESTA tarefa, e
+# aqui MANIFEST aponta para o manifesto IDEAL. Tirar a variavel do ambiente
+# antes dos qsubs garante que nao ha o que herdar - o KAMCES_LISTA ja
+# resolveria, mas nao custa fechar as duas portas.
+unset MANIFEST
+
+# --- fase 2a: as partes que ja estao completas -------------------------------
+# Vem ANTES do sliding de proposito: sao tarefas curtas e sem memoria de
+# catalogo, entao esvaziam rapido e nao disputam RAM com o array pesado. Valem
+# nos DOIS modos: no "um catalogo por vez" elas ficavam de fora da corrente
+# (que so leva o que tem calculo a fazer) e nunca eram concatenadas.
+if [ "$NC" -gt 0 ]; then
+    if [ ! -f "$JOBCONS" ]; then
+        echo "AVISO [consolidar] nao achei $JOBCONS; estas $NC saida(s) ficam para o sliding"
+    else
+        CMDC=(qsub -terse -N kamces_consolidar -q "$FILA"
+              -o "$LDC" -e "$LDC" -t 1-"$NC" -tc "$TC"
+              -v "MANIFEST=$CONSOL,KAMCES_LISTA=$CONSOL,KAMCES_LISTA_LINHAS=$NC,CONFIG_FILE=${CONFIG_FILE:-},KAMCES_LIB=${KAMCES_LIB:-},KAMCES_DIR=${KAMCES_DIR:-},STAGES=$STAGES"
+              "$JOBCONS")
+        echo "INFO [consolidar] $NC saida(s) so para concatenar (sem carregar catalogo)"
+        printf 'INFO [consolidar] '; printf '%s ' "${CMDC[@]}"; echo
+        if command -v qsub >/dev/null 2>&1; then
+            JIDC=$("${CMDC[@]}" < /dev/null | head -1 | cut -d. -f1) || JIDC=""
+            case "$JIDC" in
+                ''|*[!0-9]*) echo "AVISO [consolidar] qsub devolveu '$JIDC'" ;;
+                *) echo "INFO [consolidar] array do consolidar: job $JIDC" ;;
+            esac
+        else
+            echo "AVISO [consolidar] este no nao tem qsub; rode a linha acima do no de login"
+        fi
+    fi
+fi
+
+# =========================== UM CATALOGO POR VEZ ============================
+# O PADRAO (o --juntos volta ao array unico). Em vez de um array so, uma
+# CORRENTE de arrays, um por (k, scaled, conjunto, referencia), cada um
+# segurando no anterior com -hold_jid: em qualquer instante existe UM catalogo
+# aberto, em vez de quatro. Cada passada escreve so a sua referencia nas partes
+# (--passada-de-catalogo), e depois da ultima passada de um grupo o array do
+# consolidar junta o Parquet. A corrente e a mesma do ./kamces sliding
+# (lib/corrente.sh).
+#
+# O preco e tempo: as janelas de um cromossomo sao esbocadas uma vez por
+# passada, e as passadas nao se sobrepoem. O ganho e RAM: um catalogo.
+if [ -n "${REFAZER_POR_CATALOGO:-}" ] && [ "$N" -gt 0 ]; then
+    . "${KAMCES_LIB:-$(dirname "$0")/../lib}/corrente.sh"
+    CORRENTE_PLANO="$PLANO_DIR/plano.tsv"
+    CORRENTE_STAGES="$STAGES"
+    CORRENTE_ENV="CONFIG_FILE=${CONFIG_FILE:-},KAMCES_LIB=${KAMCES_LIB:-},KAMCES_DIR=${KAMCES_DIR:-},STAGES=$STAGES"
+    CORRENTE_LOG="$LD" CORRENTE_LOG_CONS="$LDC" CORRENTE_TC="$TC" CORRENTE_FILA="$FILA"
+    CORRENTE_L="${REFAZER_L:-}" CORRENTE_HOLD=""
+    kamces_submete_corrente || kamces_die "a corrente parou no meio (veja as linhas ERROR acima)"
+    echo "fim: $(date '+%F %T')"
+    exit 0
+fi
+
+if [ "$N" -eq 0 ]; then
+    echo "INFO [fim] nada a recalcular - todas as saidas estao em ordem"
+    echo "fim: $(date '+%F %T')"
+    exit 0
+fi
+
+# --- fase 2b: o array do sliding, para o que tem calculo a fazer ------------
+CMD=(qsub -terse -N kamces_sliding -q "$FILA")
+[ -n "${REFAZER_L:-}" ] && CMD+=(-l "$REFAZER_L")
+CMD+=(-o "$LD" -e "$LD" -t 1-"$N" -tc "$TC"
+      -v "MANIFEST=$PEND,KAMCES_LISTA=$PEND,KAMCES_LISTA_LINHAS=$N,CONFIG_FILE=${CONFIG_FILE:-},KAMCES_LIB=${KAMCES_LIB:-},KAMCES_DIR=${KAMCES_DIR:-},STAGES=$STAGES"
+      "$JOBSLIDING")
+
+echo "INFO [submete] $N tarefa(s), ate $TC ao mesmo tempo"
+# %s e nao %q: o %q escapa as virgulas do -v ("a\,b") e a linha deixa de
+# poder ser copiada e colada. Nenhum destes argumentos tem espaco.
+printf 'INFO [submete] '; printf '%s ' "${CMD[@]}"; echo
+
+if ! command -v qsub >/dev/null 2>&1; then
+    echo "AVISO [submete] este no nao tem qsub no PATH. A lista esta pronta;"
+    echo "AVISO [submete] rode a linha acima do no de login para submeter."
+    echo "fim: $(date '+%F %T')"
+    exit 0
+fi
+JID=$("${CMD[@]}" | head -1 | cut -d. -f1)
+case "$JID" in
+    ''|*[!0-9]*) kamces_die "qsub devolveu algo que nao e id de job: '$JID'" ;;
+esac
+echo "INFO [submete] array do sliding: job $JID"
+echo "fim: $(date '+%F %T')"

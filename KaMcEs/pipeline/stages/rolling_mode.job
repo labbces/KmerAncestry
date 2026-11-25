@@ -1,0 +1,58 @@
+#!/bin/bash
+#$ -N kamces_rolling_mode
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# A MODA MOVEL das vencedoras (./kamces rolling-mode). Uma tarefa por
+# cromossomo: cada CSV do pre-rolling-mode na pasta dele vira um CSV por
+# largura da moda (w), em <saida>/<cromossomo>/w<W>_d<D>/, com passo d = 1 ou,
+# com KAMCES_MODA_SEM_PASSO=1, em blocos lado a lado (d = w).
+#
+# Manifesto: pasta do cromossomo (arvore do pre-rolling-mode), pasta de saida
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+# So le e escreve CSV: basta o numpy.
+kamces_require_python numpy
+set -euo pipefail
+
+kamces_banner "rolling-mode: a moda movel das especies vencedoras"
+# A LISTA DESTA TAREFA: o KAMCES_LISTA vem do -v de quem submeteu e vence um
+# MANIFEST herdado pelo #$ -V (ver o sliding.job, onde isso ja custou caro).
+MANIFEST="${KAMCES_LISTA:-${MANIFEST:?MANIFEST nao definido}}"
+if [ -n "${KAMCES_LISTA_LINHAS:-}" ]; then
+    _nl=$(wc -l < "$MANIFEST" 2>/dev/null || echo 0); _nl="${_nl//[^0-9]/}"
+    [ "${_nl:-0}" = "$KAMCES_LISTA_LINHAS" ] || kamces_die \
+"lista errada: $MANIFEST tem ${_nl:-0} linha(s), e quem submeteu contou $KAMCES_LISTA_LINHAS.
+  Esta tarefa leria a linha $SGE_TASK_ID de um arquivo que nao e a lista dela."
+fi
+
+IN=$(kamces_param        "$MANIFEST" 1)
+SAIDA=$(kamces_param_opt "$MANIFEST" 2)
+[ -n "$IN" ]    || kamces_die "linha $SGE_TASK_ID vazia em $MANIFEST"
+[ -n "$SAIDA" ] || kamces_die "linha $SGE_TASK_ID de $MANIFEST sem a pasta de saida (2a coluna)"
+OUT="$SAIDA/$(basename "$IN")"
+
+# As larguras da moda, os k e os scaled vem do ambiente (#$ -V).
+[ -n "${KAMCES_MODA_W:-}" ] || kamces_die "KAMCES_MODA_W vazio: rode pelo ./kamces rolling-mode --w ..."
+echo " entrada: $IN"
+echo " saida  : $OUT/w<W>_d<D>/"
+_passo="d = 1"
+[ "${KAMCES_MODA_SEM_PASSO:-0}" = 1 ] && _passo="sem passo (blocos lado a lado, d = w)"
+if [ "${KAMCES_MODA_PCT:-0}" = 1 ]; then
+    echo " w      : $KAMCES_MODA_W (% das janelas de cada registro), $_passo"
+else
+    echo " w      : $KAMCES_MODA_W (janelas), $_passo"
+fi
+[ -n "${KAMCES_KS:-}" ]      && echo " ks     : $KAMCES_KS"
+[ -n "${KAMCES_SCALEDS:-}" ] && echo " scaleds: $KAMCES_SCALEDS"
+
+ARGS=(--pasta "$IN" --saida "$OUT" --w $KAMCES_MODA_W --especies $SPECIES)
+[ "${KAMCES_MODA_PCT:-0}" = 1 ] && ARGS+=(--porcentagem)
+[ "${KAMCES_MODA_SEM_PASSO:-0}" = 1 ] && ARGS+=(--sem-passo)
+[ -n "${KAMCES_KS:-}" ]      && ARGS+=(--ks $KAMCES_KS)
+[ -n "${KAMCES_SCALEDS:-}" ] && ARGS+=(--scaleds $KAMCES_SCALEDS)
+
+python3 "$STAGES/rolling_mode.py" "${ARGS[@]}"
+echo "fim: $(date '+%F %T')"

@@ -1,0 +1,24 @@
+#!/bin/bash
+#$ -S /bin/bash
+#$ -cwd
+#$ -j y
+# Uma tarefa por cromossomo (resumo) ou, com JUNTAR=1, o passo final.
+# O rodar_44.sh submete; KAMCES, DIR44 e SAIDA44 vem do -v.
+export KAMCES_DIR="$KAMCES" KAMCES_LIB="$KAMCES/lib"
+. "$KAMCES/lib/common.sh"
+kamces_require_python pyarrow numpy
+set -euo pipefail
+
+CEN="${CENTROMEROS:-}"; [ -n "$CEN" ] || CEN='{pasta_fasta}/Centier/{cromossomo}/*_centromere_range.txt'
+TEL="${TELOMEROS:-}";   [ -n "$TEL" ] || TEL='{pasta_fasta}/tidk/{cromossomo}/{cromossomo}_telomeric_repeat_windows.tsv'
+
+if [ "${JUNTAR:-0}" = 1 ]; then
+    python3 "$DIR44/resumo_44.py" juntar --saida "$SAIDA44" --manifesto "$SAIDA44/manifesto.tsv"
+    cp "$DIR44/resumo_44.py" "$SAIDA44/final/"
+    tar czf "$SAIDA44/resumo_44.tar.gz" -C "$SAIDA44" final
+    ls -lh "$SAIDA44/resumo_44.tar.gz"
+else
+    python3 "$DIR44/resumo_44.py" tarefa --manifesto "$SAIDA44/manifesto.tsv" \
+        --linha "$SGE_TASK_ID" --saida "$SAIDA44" --cen "$CEN" --tel "$TEL"
+fi
+echo "fim: $(date '+%F %T')"

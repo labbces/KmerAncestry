@@ -1,0 +1,67 @@
+#!/bin/bash
+#$ -N kamces_filtrar
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# Filtro de abundancia de UM catalogo: fica so o k-mer com abundancia >= N.
+# Uma tarefa por arquivo (especie x tipo x k x scaled). O N vem calculado do
+# espectro pelo ./kamces filtrar (30% do 1o maximo depois do erro, por
+# catalogo e k - o bloco FILTRO_CK do config).
+#
+# EM FLUXO, E NAO PELA API DO SOURMASH. Carregar um catalogo custa 6 a 7 vezes
+# o tamanho do .sig em RAM; o filtro do sigfluxo.py le as duas listas do
+# arquivo aos pedacos e a memoria fica em ~100 MB, de qualquer tamanho.
+#
+# PRE-VOO. Antes de filtrar, a tarefa compara este filtro com o
+# `sourmash sig filter` de verdade, numa assinatura de teste esbocada pelo
+# sourmash instalado. Hashes, abundancias, nome e md5 tem de sair identicos -
+# senao a tarefa morre sem escrever nada.
+#
+# Manifesto: entrada<TAB>saida<TAB>minimo<TAB>k<TAB>scaled<TAB>registro
+# (registro: onde fica anotado o corte com que este filtrado foi feito)
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+# O sourmash e para o pre-voo: o filtro em si nao o importa.
+kamces_require_python sourmash
+set -euo pipefail
+
+kamces_banner "filtro de abundancia dos catalogos"
+STAGES="${STAGES:-$(cd "$(dirname "$0")" && pwd)}"
+MANIFEST="${KAMCES_LISTA:-${MANIFEST:?MANIFEST nao definido}}"
+if [ -n "${KAMCES_LISTA_LINHAS:-}" ]; then
+    _nl=$(wc -l < "$MANIFEST" 2>/dev/null || echo 0); _nl="${_nl//[^0-9]/}"
+    [ "${_nl:-0}" = "$KAMCES_LISTA_LINHAS" ] || kamces_die \
+"lista errada: $MANIFEST tem ${_nl:-0} linha(s), e quem submeteu contou $KAMCES_LISTA_LINHAS."
+fi
+
+ENT=$(kamces_param "$MANIFEST" 1)
+SAI=$(kamces_param "$MANIFEST" 2)
+MIN=$(kamces_param "$MANIFEST" 3)
+K=$(kamces_param   "$MANIFEST" 4)
+SC=$(kamces_param  "$MANIFEST" 5)
+REG=$(kamces_param_opt "$MANIFEST" 6)
+[ -n "$ENT" ] || kamces_die "linha $SGE_TASK_ID vazia em $MANIFEST"
+
+echo " entrada: $ENT"
+echo " saida  : $SAI   (k=$K scaled=$SC)"
+echo " corte  : fica abundancia >= $MIN"
+
+PRE="$(mktemp -d "${TMPDIR:-/tmp}/kamces_filtro.XXXXXX")"
+trap 'rm -rf "$PRE"' EXIT
+python3 "$STAGES/filtrar_sig.py" --confere-sourmash --tmp "$PRE" \
+    || kamces_die "o pre-voo do filtro falhou (veja as linhas ERROR acima) - nada foi filtrado"
+
+# Num ARGS, e nao em linhas continuadas: o checkflags.py so le as linhas com
+# ARGS/python3/$STAGES, e uma flag errada numa continuacao passaria batida.
+ARGS=(--entrada "$ENT" --saida "$SAI" --minimo "$MIN" --ksize "$K")
+python3 "$STAGES/filtrar_sig.py" "${ARGS[@]}"
+# O CORTE COM QUE ESTE FILTRADO FOI FEITO, gravado so depois do .sig (e por
+# troca): o ./kamces filtrar compara com o corte calculado e refaz o que mudou.
+if [ -n "$REG" ]; then
+    mkdir -p "$(dirname "$REG")"
+    printf '%s\n' "$MIN" > "$REG.$$.parcial" && mv -f "$REG.$$.parcial" "$REG"
+    echo " registro: $REG (corte $MIN)"
+fi
+echo "fim: $(date '+%F %T')"

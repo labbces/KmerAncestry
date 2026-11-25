@@ -1,0 +1,34 @@
+#!/bin/bash
+#$ -N kamces_exclusivos_tabela
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# A TABELA dos exclusivos, por especie e tipo de catalogo. Roda quando o array
+# do ./kamces exclusivos termina (-hold_jid): junta os resumos - um TSV por
+# exclusivo, em CATALOGS_DIR/exclusivos_resumo/ - numa tabela so:
+#
+#   especie tipo k scaled hashes_filtrado kmers_filtrado hashes_exclusivos
+#   kmers_exclusivos pct_exclusivos catalogo
+#
+# (kmers = hashes do esboco x scaled). Sai tambem no log, legivel.
+#
+# Manifesto de uma linha: pasta_dos_resumos<TAB>tabela
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+kamces_require_python
+set -euo pipefail
+
+kamces_banner "exclusivos: a tabela por especie e tipo"
+STAGES="${STAGES:-$(cd "$(dirname "$0")" && pwd)}"
+MANIFEST="${KAMCES_LISTA:-${MANIFEST:?MANIFEST nao definido}}"
+RDIR=$(kamces_param "$MANIFEST" 1)
+TAB=$(kamces_param "$MANIFEST" 2)
+[ -n "$RDIR" ] && [ -n "$TAB" ] || kamces_die "manifesto incompleto: $MANIFEST"
+
+# Num ARGS, e nao em linhas continuadas: o checkflags.py so le as linhas com
+# ARGS/python3/$STAGES, e uma flag errada numa continuacao passaria batida.
+ARGS=(--mostra-resumo "$RDIR" --tabela "$TAB" --raizes $SPECIES)
+python3 "$STAGES/exclusivos.py" "${ARGS[@]}"
+echo "fim: $(date '+%F %T')"

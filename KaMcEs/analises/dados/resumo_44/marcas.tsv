@@ -1,0 +1,907 @@
+conjunto	cromossomo	registro	tipo	inicio	fim	repeticoes	fim_do_registro	arquivo
+repetitivo	Chr01_Copy14	Chr01_Copy14	centromero	38700001	44400000			Chr01_Copy14.fasta_centromere_range.txt
+repetitivo	Chr01_Hap1	Chr01_Hap1	centromero	56100000	57306057			Chr01_Hap1.fasta_centromere_range.txt
+repetitivo	Chr01_Hap1	Chr01_Hap1	tidk	0	10000	954	115260000	Chr01_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap1	Chr01_Hap1	tidk	114930000	114940000	873	115260000	Chr01_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap1	Chr01_Hap1	tidk	114940000	114950000	1207	115260000	Chr01_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap10	Chr01_Hap10	centromero	7200001	12000000			Chr01_Hap10.fasta_centromere_range.txt
+repetitivo	Chr01_Hap11	Chr01_Hap11	centromero	17406300	18106845			Chr01_Hap11.fasta_centromere_range.txt
+repetitivo	Chr01_Hap11	Chr01_Hap11	tidk	0	10000	249	23420000	Chr01_Hap11_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap11	Chr01_Hap11	tidk	2620000	2630000	64	23420000	Chr01_Hap11_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap12	Chr01_Hap12	centromero	2444983	3145890			Chr01_Hap12.fasta_centromere_range.txt
+repetitivo	Chr01_Hap13	Chr01_Hap13	centromero	6864264	7565070			Chr01_Hap13.fasta_centromere_range.txt
+repetitivo	Chr01_Hap2	Chr01_Hap2	centromero	43200001	47700000			Chr01_Hap2.fasta_centromere_range.txt
+repetitivo	Chr01_Hap2	Chr01_Hap2	tidk	0	10000	1427	125560000	Chr01_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap2	Chr01_Hap2	tidk	10000	20000	687	125560000	Chr01_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap2	Chr01_Hap2	tidk	122480000	122490000	55	125560000	Chr01_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap2	Chr01_Hap2	tidk	122490000	122500000	1296	125560000	Chr01_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap2	Chr01_Hap2	tidk	122500000	122510000	190	125560000	Chr01_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap3	Chr01_Hap3	centromero	4300000	5720320			Chr01_Hap3.fasta_centromere_range.txt
+repetitivo	Chr01_Hap3	Chr01_Hap3	tidk	124250000	124260000	588	124280000	Chr01_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap3	Chr01_Hap3	tidk	124260000	124270000	1427	124280000	Chr01_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap3	Chr01_Hap3	tidk	124270000	124280000	361	124280000	Chr01_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap4	Chr01_Hap4	centromero	60700000	61900000			Chr01_Hap4.fasta_centromere_range.txt
+repetitivo	Chr01_Hap4	Chr01_Hap4	tidk	0	10000	1425	99830000	Chr01_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap4	Chr01_Hap4	tidk	10000	20000	1037	99830000	Chr01_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap4	Chr01_Hap4	tidk	99810000	99820000	113	99830000	Chr01_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap4	Chr01_Hap4	tidk	99820000	99830000	1253	99830000	Chr01_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap5	Chr01_Hap5	centromero	90700000	92100000			Chr01_Hap5.fasta_centromere_range.txt
+repetitivo	Chr01_Hap5	Chr01_Hap5	tidk	340000	350000	1019	92710000	Chr01_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap5	Chr01_Hap5	tidk	350000	360000	1409	92710000	Chr01_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap5	Chr01_Hap5	tidk	360000	370000	449	92710000	Chr01_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap6	Chr01_Hap6	centromero	35400001	41100000			Chr01_Hap6.fasta_centromere_range.txt
+repetitivo	Chr01_Hap6	Chr01_Hap6	tidk	0	10000	400	85980000	Chr01_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap6	Chr01_Hap6	tidk	85470000	85480000	147	85980000	Chr01_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap6	Chr01_Hap6	tidk	85480000	85490000	443	85980000	Chr01_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap7	Chr01_Hap7	centromero	39600001	45300000			Chr01_Hap7.fasta_centromere_range.txt
+repetitivo	Chr01_Hap7	Chr01_Hap7	tidk	0	10000	1233	83530000	Chr01_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap7	Chr01_Hap7	tidk	10000	20000	419	83530000	Chr01_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap8	Chr01_Hap8	centromero	36000001	42300000			Chr01_Hap8.fasta_centromere_range.txt
+repetitivo	Chr01_Hap9	Chr01_Hap9	centromero	67800001	72134156			Chr01_Hap9.fasta_centromere_range.txt
+repetitivo	Chr01_Hap9	Chr01_Hap9	tidk	440000	450000	121	72140000	Chr01_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap9	Chr01_Hap9	tidk	450000	460000	144	72140000	Chr01_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap9	Chr01_Hap9	tidk	460000	470000	147	72140000	Chr01_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap9	Chr01_Hap9	tidk	470000	480000	118	72140000	Chr01_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap9	Chr01_Hap9	tidk	480000	490000	850	72140000	Chr01_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap9	Chr01_Hap9	tidk	490000	500000	1421	72140000	Chr01_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap9	Chr01_Hap9	tidk	500000	510000	1409	72140000	Chr01_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr01_Hap9	Chr01_Hap9	tidk	510000	520000	201	72140000	Chr01_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap1	Chr02_Hap1	centromero	50900000	52100000			Chr02_Hap1.fasta_centromere_range.txt
+repetitivo	Chr02_Hap1	Chr02_Hap1	tidk	0	10000	139	113810000	Chr02_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap1	Chr02_Hap1	tidk	113790000	113800000	1223	113810000	Chr02_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap1	Chr02_Hap1	tidk	113800000	113810000	1062	113810000	Chr02_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap10	Chr02_Hap10	centromero	16900000	18100000			Chr02_Hap10.fasta_centromere_range.txt
+repetitivo	Chr02_Hap11	Chr02_Hap11	centromero	602110	1302798			Chr02_Hap11.fasta_centromere_range.txt
+repetitivo	Chr02_Hap11	Chr02_Hap11	tidk	1170000	1180000	820	33960000	Chr02_Hap11_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap11	Chr02_Hap11	tidk	1180000	1190000	746	33960000	Chr02_Hap11_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap11	Chr02_Hap11	tidk	1210000	1220000	90	33960000	Chr02_Hap11_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap12	Chr02_Hap12	centromero	6900001	12600000			Chr02_Hap12.fasta_centromere_range.txt
+repetitivo	Chr02_Hap12	Chr02_Hap12	tidk	0	10000	1325	23390000	Chr02_Hap12_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap12	Chr02_Hap12	tidk	10000	20000	242	23390000	Chr02_Hap12_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap13	Chr02_Hap13	centromero	11100001	16800000			Chr02_Hap13.fasta_centromere_range.txt
+repetitivo	Chr02_Hap14	Chr02_Hap14	centromero	3600001	6600000			Chr02_Hap14.fasta_centromere_range.txt
+repetitivo	Chr02_Hap14	Chr02_Hap14	tidk	0	10000	1277	19750000	Chr02_Hap14_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap3	Chr02_Hap3	centromero	24900001	27900000			Chr02_Hap3.fasta_centromere_range.txt
+repetitivo	Chr02_Hap3	Chr02_Hap3	tidk	27690000	27700000	54	90490000	Chr02_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap3	Chr02_Hap3	tidk	71930000	71940000	51	90490000	Chr02_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap4	Chr02_Hap4	centromero	53500000	55030000			Chr02_Hap4.fasta_centromere_range.txt
+repetitivo	Chr02_Hap4	Chr02_Hap4	tidk	0	10000	1425	89930000	Chr02_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap4	Chr02_Hap4	tidk	10000	20000	654	89930000	Chr02_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap4	Chr02_Hap4	tidk	20000	30000	155	89930000	Chr02_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap4	Chr02_Hap4	tidk	58770000	58780000	53	89930000	Chr02_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap4	Chr02_Hap4	tidk	74530000	74540000	361	89930000	Chr02_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap4	Chr02_Hap4	tidk	74540000	74550000	960	89930000	Chr02_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap5	Chr02_Hap5	centromero	16280000	18220000			Chr02_Hap5.fasta_centromere_range.txt
+repetitivo	Chr02_Hap5	Chr02_Hap5	tidk	67060000	67070000	206	88770000	Chr02_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap5	Chr02_Hap5	tidk	67070000	67080000	1416	88770000	Chr02_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap5	Chr02_Hap5	tidk	67080000	67090000	303	88770000	Chr02_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap6	Chr02_Hap6	centromero	35700001	40200000			Chr02_Hap6.fasta_centromere_range.txt
+repetitivo	Chr02_Hap6	Chr02_Hap6	tidk	75440000	75450000	565	76840000	Chr02_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap6	Chr02_Hap6	tidk	75450000	75460000	1422	76840000	Chr02_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap6	Chr02_Hap6	tidk	75460000	75470000	73	76840000	Chr02_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap7	Chr02_Hap7	centromero	26190000	28030000			Chr02_Hap7.fasta_centromere_range.txt
+repetitivo	Chr02_Hap7	Chr02_Hap7	tidk	61050000	61060000	101	61250000	Chr02_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap7	Chr02_Hap7	tidk	61060000	61070000	1341	61250000	Chr02_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap7	Chr02_Hap7	tidk	61070000	61080000	100	61250000	Chr02_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr02_Hap8	Chr02_Hap8	centromero	25100000	26300000			Chr02_Hap8.fasta_centromere_range.txt
+repetitivo	Chr02_Hap9	Chr02_Hap9	centromero	29700000	30900000			Chr02_Hap9.fasta_centromere_range.txt
+repetitivo	Chr02_Hap9	Chr02_Hap9	tidk	34880000	34890000	51	40930000	Chr02_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr02_fusion2_8a_Hap2	Chr02_fusion2	centromero	58200001	63900000			Chr02_fusion2_8a_Hap2.fasta_centromere_range.txt
+repetitivo	Chr02_fusion2_8a_Hap2	Chr02_fusion2_8a_Hap2	tidk	0	10000	1147	111870000	Chr02_fusion2_8a_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr02_fusion2_8a_Hap2	Chr02_fusion2_8a_Hap2	tidk	111850000	111860000	853	111870000	Chr02_fusion2_8a_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr02_fusion2_8a_Hap2	Chr02_fusion2_8a_Hap2	tidk	111860000	111870000	1066	111870000	Chr02_fusion2_8a_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap1	Chr03_Hap1	centromero	114600001	118800000			Chr03_Hap1.fasta_centromere_range.txt
+repetitivo	Chr03_Hap1	Chr03_Hap1	tidk	390000	400000	203	136360000	Chr03_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap1	Chr03_Hap1	tidk	400000	410000	1428	136360000	Chr03_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap1	Chr03_Hap1	tidk	410000	420000	455	136360000	Chr03_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap10	Chr03_Hap10	centromero	30000001	35100000			Chr03_Hap10.fasta_centromere_range.txt
+repetitivo	Chr03_Hap10	Chr03_Hap10	tidk	0	10000	1427	50120000	Chr03_Hap10_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap10	Chr03_Hap10	tidk	10000	20000	483	50120000	Chr03_Hap10_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap2	Chr03_Hap2	centromero	45900001	50700000			Chr03_Hap2.fasta_centromere_range.txt
+repetitivo	Chr03_Hap2	Chr03_Hap2	tidk	160000	170000	1115	103290000	Chr03_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap2	Chr03_Hap2	tidk	170000	180000	819	103290000	Chr03_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap2	Chr03_Hap2	tidk	98550000	98560000	897	103290000	Chr03_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap2	Chr03_Hap2	tidk	98560000	98570000	734	103290000	Chr03_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap3	Chr03_Hap3	centromero	39600000	43600000			Chr03_Hap3.fasta_centromere_range.txt
+repetitivo	Chr03_Hap3	Chr03_Hap3	tidk	95690000	95700000	196	95770000	Chr03_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap3	Chr03_Hap3	tidk	95700000	95710000	1388	95770000	Chr03_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap3	Chr03_Hap3	tidk	95710000	95720000	1216	95770000	Chr03_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap4	Chr03_Hap4	centromero	48600001	53100000			Chr03_Hap4.fasta_centromere_range.txt
+repetitivo	Chr03_Hap4	Chr03_Hap4	tidk	0	10000	1011	91020000	Chr03_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap5	Chr03_Hap5	centromero	75300001	81300000			Chr03_Hap5.fasta_centromere_range.txt
+repetitivo	Chr03_Hap5	Chr03_Hap5	tidk	0	10000	1427	86310000	Chr03_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap5	Chr03_Hap5	tidk	10000	20000	360	86310000	Chr03_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap5	Chr03_Hap5	tidk	83700000	83710000	223	86310000	Chr03_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap5	Chr03_Hap5	tidk	83710000	83720000	1278	86310000	Chr03_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap5	Chr03_Hap5	tidk	83720000	83730000	730	86310000	Chr03_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap6	Chr03_Hap6	centromero	31800001	35700000			Chr03_Hap6.fasta_centromere_range.txt
+repetitivo	Chr03_Hap6	Chr03_Hap6	tidk	76890000	76900000	264	76920000	Chr03_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap6	Chr03_Hap6	tidk	76900000	76910000	1386	76920000	Chr03_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap6	Chr03_Hap6	tidk	76910000	76920000	436	76920000	Chr03_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap7	Chr03_Hap7	centromero	47720000	48710000			Chr03_Hap7.fasta_centromere_range.txt
+repetitivo	Chr03_Hap7	Chr03_Hap7	tidk	2080000	2090000	1416	76190000	Chr03_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap7	Chr03_Hap7	tidk	2090000	2100000	565	76190000	Chr03_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap7	Chr03_Hap7	tidk	76170000	76180000	105	76190000	Chr03_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap7	Chr03_Hap7	tidk	76180000	76190000	1142	76190000	Chr03_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap8	Chr03_Hap8	centromero	31500001	36900000			Chr03_Hap8.fasta_centromere_range.txt
+repetitivo	Chr03_Hap8	Chr03_Hap8	tidk	300000	310000	502	71830000	Chr03_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap8	Chr03_Hap8	tidk	71110000	71120000	172	71830000	Chr03_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap8	Chr03_Hap8	tidk	71130000	71140000	1407	71830000	Chr03_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap8	Chr03_Hap8	tidk	71140000	71150000	535	71830000	Chr03_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap9	Chr03_Hap9	centromero	1808521	2508795			Chr03_Hap9.fasta_centromere_range.txt
+repetitivo	Chr03_Hap9	Chr03_Hap9	tidk	760000	770000	555	66810000	Chr03_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap9	Chr03_Hap9	tidk	770000	780000	825	66810000	Chr03_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap9	Chr03_Hap9	tidk	66600000	66610000	735	66810000	Chr03_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr03_Hap9	Chr03_Hap9	tidk	66610000	66620000	548	66810000	Chr03_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap1	Chr04_Hap1	centromero	53640000	55800000			Chr04_Hap1.fasta_centromere_range.txt
+repetitivo	Chr04_Hap1	Chr04_Hap1	tidk	67540000	67550000	51	121940000	Chr04_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap1	Chr04_Hap1	tidk	121830000	121840000	901	121940000	Chr04_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap1	Chr04_Hap1	tidk	121840000	121850000	553	121940000	Chr04_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap10	Chr04_Hap10	centromero	31800001	35400000			Chr04_Hap10.fasta_centromere_range.txt
+repetitivo	Chr04_Hap10	Chr04_Hap10	tidk	44250000	44260000	381	45380000	Chr04_Hap10_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap10	Chr04_Hap10	tidk	44260000	44270000	524	45380000	Chr04_Hap10_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap11	Chr04_Hap11	centromero	8145821	8846222			Chr04_Hap11.fasta_centromere_range.txt
+repetitivo	Chr04_Hap11	Chr04_Hap11	tidk	33290000	33300000	470	33410000	Chr04_Hap11_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap11	Chr04_Hap11	tidk	33300000	33310000	1284	33410000	Chr04_Hap11_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap11	Chr04_Hap11	tidk	33310000	33320000	1350	33410000	Chr04_Hap11_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap11	Chr04_Hap11	tidk	33320000	33330000	1060	33410000	Chr04_Hap11_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap2	Chr04_Hap2	centromero	44400000	47600000			Chr04_Hap2.fasta_centromere_range.txt
+repetitivo	Chr04_Hap2	Chr04_Hap2	tidk	0	10000	1143	81850000	Chr04_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap2	Chr04_Hap2	tidk	10000	20000	258	81850000	Chr04_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap2	Chr04_Hap2	tidk	36440000	36450000	53	81850000	Chr04_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap3	Chr04_Hap3	centromero	50200000	51800000			Chr04_Hap3.fasta_centromere_range.txt
+repetitivo	Chr04_Hap3	Chr04_Hap3	tidk	0	10000	1369	81250000	Chr04_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap3	Chr04_Hap3	tidk	10000	20000	528	81250000	Chr04_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap3	Chr04_Hap3	tidk	81230000	81240000	1184	81250000	Chr04_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap3	Chr04_Hap3	tidk	81240000	81250000	1305	81250000	Chr04_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap4	Chr04_Hap4	centromero	49200001	54900000			Chr04_Hap4.fasta_centromere_range.txt
+repetitivo	Chr04_Hap4	Chr04_Hap4	tidk	0	10000	309	79350000	Chr04_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap4	Chr04_Hap4	tidk	78760000	78770000	266	79350000	Chr04_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap4	Chr04_Hap4	tidk	78770000	78780000	493	79350000	Chr04_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap5	Chr04_Hap5	centromero	29500000	30900000			Chr04_Hap5.fasta_centromere_range.txt
+repetitivo	Chr04_Hap5	Chr04_Hap5	tidk	0	10000	168	78510000	Chr04_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap5	Chr04_Hap5	tidk	38220000	38230000	55	78510000	Chr04_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap6	Chr04_Hap6	centromero	48000001	53100000			Chr04_Hap6.fasta_centromere_range.txt
+repetitivo	Chr04_Hap6	Chr04_Hap6	tidk	0	10000	1388	77960000	Chr04_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap7	Chr04_Hap7	centromero	36600001	42300000			Chr04_Hap7.fasta_centromere_range.txt
+repetitivo	Chr04_Hap7	Chr04_Hap7	tidk	0	10000	1424	74890000	Chr04_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap7	Chr04_Hap7	tidk	10000	20000	473	74890000	Chr04_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap8	Chr04_Hap8	centromero	42000001	45300000			Chr04_Hap8.fasta_centromere_range.txt
+repetitivo	Chr04_Hap8	Chr04_Hap8	tidk	0	10000	441	62490000	Chr04_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap8	Chr04_Hap8	tidk	62470000	62480000	857	62490000	Chr04_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap8	Chr04_Hap8	tidk	62480000	62490000	1088	62490000	Chr04_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap9	Chr04_Hap9	centromero	0	2510000			Chr04_Hap9.fasta_centromere_range.txt
+repetitivo	Chr04_Hap9	Chr04_Hap9	tidk	0	10000	1301	62370000	Chr04_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap9	Chr04_Hap9	tidk	10000	20000	78	62370000	Chr04_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap9	Chr04_Hap9	tidk	61360000	61370000	1184	62370000	Chr04_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap9	Chr04_Hap9	tidk	61370000	61380000	1428	62370000	Chr04_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr04_Hap9	Chr04_Hap9	tidk	61380000	61390000	813	62370000	Chr04_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap10	Chr05_Hap10	centromero	38400001	42900000			Chr05_Hap10.fasta_centromere_range.txt
+repetitivo	Chr05_Hap10	Chr05_Hap10	tidk	2510000	2520000	129	53950000	Chr05_Hap10_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap10	Chr05_Hap10	tidk	2520000	2530000	438	53950000	Chr05_Hap10_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap11	Chr05_Hap11	centromero	37196502	37897307			Chr05_Hap11.fasta_centromere_range.txt
+repetitivo	Chr05_Hap11	Chr05_Hap11	tidk	0	10000	1350	50120000	Chr05_Hap11_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap3	Chr05_Hap3	centromero	27900001	32100000			Chr05_Hap3.fasta_centromere_range.txt
+repetitivo	Chr05_Hap3	Chr05_Hap3	tidk	0	10000	1425	79750000	Chr05_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap3	Chr05_Hap3	tidk	10000	20000	482	79750000	Chr05_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap3	Chr05_Hap3	tidk	78670000	78680000	1137	79750000	Chr05_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap3	Chr05_Hap3	tidk	78680000	78690000	888	79750000	Chr05_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap4	Chr05_Hap4	centromero	33000001	37800000			Chr05_Hap4.fasta_centromere_range.txt
+repetitivo	Chr05_Hap4	Chr05_Hap4	tidk	0	10000	1426	76120000	Chr05_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap4	Chr05_Hap4	tidk	10000	20000	875	76120000	Chr05_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap5	Chr05_Hap5	centromero	8700001	14600000			Chr05_Hap5.fasta_centromere_range.txt
+repetitivo	Chr05_Hap5	Chr05_Hap5	tidk	46370000	46380000	155	73500000	Chr05_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap5	Chr05_Hap5	tidk	72180000	72190000	707	73500000	Chr05_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap5	Chr05_Hap5	tidk	72190000	72200000	1426	73500000	Chr05_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap5	Chr05_Hap5	tidk	72200000	72210000	1146	73500000	Chr05_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap6	Chr05_Hap6	centromero	37600000	38800000			Chr05_Hap6.fasta_centromere_range.txt
+repetitivo	Chr05_Hap6	Chr05_Hap6	tidk	670000	680000	1202	71550000	Chr05_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap6	Chr05_Hap6	tidk	680000	690000	310	71550000	Chr05_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap6	Chr05_Hap6	tidk	62500000	62510000	268	71550000	Chr05_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap6	Chr05_Hap6	tidk	62510000	62520000	334	71550000	Chr05_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap7	Chr05_Hap7	centromero	30900001	35400000			Chr05_Hap7.fasta_centromere_range.txt
+repetitivo	Chr05_Hap7	Chr05_Hap7	tidk	58870000	58880000	214	60140000	Chr05_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap8	Chr05_Hap8	centromero	24300001	31500000			Chr05_Hap8.fasta_centromere_range.txt
+repetitivo	Chr05_Hap8	Chr05_Hap8	tidk	56590000	56600000	684	58250000	Chr05_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr05_Hap8	Chr05_Hap8	tidk	56600000	56610000	699	58250000	Chr05_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr05_fusion5_7a_Hap1	Chr05_fusion5	centromero	32100001	37800000			Chr05_fusion5_7a_Hap1.fasta_centromere_range.txt
+repetitivo	Chr05_fusion5_7a_Hap1	Chr05_fusion5_7a_Hap1	tidk	95880000	95890000	1306	95900000	Chr05_fusion5_7a_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr05_fusion5_7a_Hap1	Chr05_fusion5_7a_Hap1	tidk	95890000	95900000	1178	95900000	Chr05_fusion5_7a_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr05_fusion5_7b_Hap2	Chr05_fusion5	centromero	56700001	62400000			Chr05_fusion5_7b_Hap2.fasta_centromere_range.txt
+repetitivo	Chr05_fusion5_7b_Hap2	Chr05_fusion5_7b_Hap2	tidk	0	10000	1426	92130000	Chr05_fusion5_7b_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr05_fusion5_7b_Hap2	Chr05_fusion5_7b_Hap2	tidk	10000	20000	541	92130000	Chr05_fusion5_7b_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr05_fusion5_7b_Hap2	Chr05_fusion5_7b_Hap2	tidk	70000	80000	65	92130000	Chr05_fusion5_7b_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr05_fusion5_7b_Hap2	Chr05_fusion5_7b_Hap2	tidk	92110000	92120000	572	92130000	Chr05_fusion5_7b_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr05_fusion5_7b_Hap2	Chr05_fusion5_7b_Hap2	tidk	92120000	92130000	997	92130000	Chr05_fusion5_7b_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr05_fusion5_7c_Hap9	Chr05_fusion5	centromero	30900001	34500000			Chr05_fusion5_7c_Hap9.fasta_centromere_range.txt
+repetitivo	Chr05_fusion5_7c_Hap9	Chr05_fusion5_7c_Hap9	tidk	0	10000	1427	54990000	Chr05_fusion5_7c_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr05_fusion5_7c_Hap9	Chr05_fusion5_7c_Hap9	tidk	10000	20000	478	54990000	Chr05_fusion5_7c_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr05_fusion5_7c_Hap9	Chr05_fusion5_7c_Hap9	tidk	53840000	53850000	191	54990000	Chr05_fusion5_7c_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr05_fusion5_7c_Hap9	Chr05_fusion5_7c_Hap9	tidk	53850000	53860000	1396	54990000	Chr05_fusion5_7c_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr05_fusion5_7c_Hap9	Chr05_fusion5_7c_Hap9	tidk	53860000	53870000	1386	54990000	Chr05_fusion5_7c_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr06_Hap1	Chr06_Hap1	centromero	47100001	53100000			Chr06_Hap1.fasta_centromere_range.txt
+repetitivo	Chr06_Hap1	Chr06_Hap1	tidk	0	10000	1399	101240000	Chr06_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr06_Hap1	Chr06_Hap1	tidk	10000	20000	668	101240000	Chr06_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr06_Hap6	Chr06_Hap6	centromero	49500001	54300000			Chr06_Hap6.fasta_centromere_range.txt
+repetitivo	Chr06_Hap6	Chr06_Hap6	tidk	0	10000	753	67330000	Chr06_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr06_Hap7	Chr06_Hap7	centromero	17100001	22800000			Chr06_Hap7.fasta_centromere_range.txt
+repetitivo	Chr06_Hap7	Chr06_Hap7	tidk	64010000	64020000	219	64320000	Chr06_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr06_Hap7	Chr06_Hap7	tidk	64020000	64030000	129	64320000	Chr06_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr06_Hap7	Chr06_Hap7	tidk	64030000	64040000	281	64320000	Chr06_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr06_Hap8	Chr06_Hap8	centromero	11400001	17100000			Chr06_Hap8.fasta_centromere_range.txt
+repetitivo	Chr06_Hap9	Chr06_Hap9	centromero	10300000	11500000			Chr06_Hap9.fasta_centromere_range.txt
+repetitivo	Chr06_fusion6_5a_Hap2	Chr06_fusion6	centromero	44100001	49800000			Chr06_fusion6_5a_Hap2.fasta_centromere_range.txt
+repetitivo	Chr06_fusion6_5a_Hap2	Chr06_fusion6_5a_Hap2	tidk	0	10000	1427	99670000	Chr06_fusion6_5a_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr06_fusion6_5a_Hap2	Chr06_fusion6_5a_Hap2	tidk	10000	20000	1024	99670000	Chr06_fusion6_5a_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr06_fusion6_5a_Hap2	Chr06_fusion6_5a_Hap2	tidk	99360000	99370000	309	99670000	Chr06_fusion6_5a_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr06_fusion6_5b_Hap3	Chr06_fusion6	centromero	41700001	46800000			Chr06_fusion6_5b_Hap3.fasta_centromere_range.txt
+repetitivo	Chr06_fusion6_5b_Hap3	Chr06_fusion6_5b_Hap3	tidk	91420000	91430000	1285	91740000	Chr06_fusion6_5b_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr06_fusion6_5b_Hap3	Chr06_fusion6_5b_Hap3	tidk	91430000	91440000	252	91740000	Chr06_fusion6_5b_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr06_fusion6_5c_Hap4	Chr06_fusion6	centromero	30300001	34200000			Chr06_fusion6_5c_Hap4.fasta_centromere_range.txt
+repetitivo	Chr06_fusion6_5c_Hap4	Chr06_fusion6_5c_Hap4	tidk	0	10000	1426	85880000	Chr06_fusion6_5c_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr06_fusion6_5c_Hap4	Chr06_fusion6_5c_Hap4	tidk	10000	20000	592	85880000	Chr06_fusion6_5c_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr06_fusion6_5c_Hap4	Chr06_fusion6_5c_Hap4	tidk	84540000	84550000	925	85880000	Chr06_fusion6_5c_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr06_fusion6_5c_Hap4	Chr06_fusion6_5c_Hap4	tidk	84550000	84560000	589	85880000	Chr06_fusion6_5c_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr06_fusion6_5d_Hap5	Chr06_fusion6	centromero	31800001	37500000			Chr06_fusion6_5d_Hap5.fasta_centromere_range.txt
+repetitivo	Chr06_fusion6_5d_Hap5	Chr06_fusion6_5d_Hap5	tidk	82000000	82010000	292	82010000	Chr06_fusion6_5d_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap10	Chr07_Hap10	centromero	1	7800000			Chr07_Hap10.fasta_centromere_range.txt
+repetitivo	Chr07_Hap3	Chr07_Hap3	centromero	27600001	31200000			Chr07_Hap3.fasta_centromere_range.txt
+repetitivo	Chr07_Hap3	Chr07_Hap3	tidk	0	10000	1303	67100000	Chr07_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap4	Chr07_Hap4	centromero	30000001	34500000			Chr07_Hap4.fasta_centromere_range.txt
+repetitivo	Chr07_Hap4	Chr07_Hap4	tidk	620000	630000	162	66670000	Chr07_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap4	Chr07_Hap4	tidk	630000	640000	399	66670000	Chr07_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap5	Chr07_Hap5	centromero	30300001	36000000			Chr07_Hap5.fasta_centromere_range.txt
+repetitivo	Chr07_Hap5	Chr07_Hap5	tidk	0	10000	719	56520000	Chr07_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap6	Chr07_Hap6	centromero	7200001	13200000			Chr07_Hap6.fasta_centromere_range.txt
+repetitivo	Chr07_Hap6	Chr07_Hap6	tidk	610000	620000	103	45640000	Chr07_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap6	Chr07_Hap6	tidk	620000	630000	1162	45640000	Chr07_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap7	Chr07_Hap7	centromero	24695855	25492263			Chr07_Hap7.fasta_centromere_range.txt
+repetitivo	Chr07_Hap7	Chr07_Hap7	tidk	0	10000	1371	45580000	Chr07_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap7	Chr07_Hap7	tidk	45560000	45570000	791	45580000	Chr07_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap7	Chr07_Hap7	tidk	45570000	45580000	798	45580000	Chr07_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap8	Chr07_Hap8	centromero	32400001	36649455			Chr07_Hap8.fasta_centromere_range.txt
+repetitivo	Chr07_Hap8	Chr07_Hap8	tidk	2390000	2400000	588	36650000	Chr07_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap8	Chr07_Hap8	tidk	2400000	2410000	750	36650000	Chr07_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap9	Chr07_Hap9	centromero	19500000	20712638			Chr07_Hap9.fasta_centromere_range.txt
+repetitivo	Chr07_Hap9	Chr07_Hap9	tidk	0	10000	1428	34710000	Chr07_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap9	Chr07_Hap9	tidk	10000	20000	932	34710000	Chr07_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap9	Chr07_Hap9	tidk	32870000	32880000	200	34710000	Chr07_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap9	Chr07_Hap9	tidk	32880000	32890000	1251	34710000	Chr07_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr07_Hap9	Chr07_Hap9	tidk	32890000	32900000	593	34710000	Chr07_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr07_fusion7_5a_Hap1	Chr07_fusion7	centromero	53700001	57300000			Chr07_fusion7_5a_Hap1.fasta_centromere_range.txt
+repetitivo	Chr07_fusion7_5a_Hap1	Chr07_fusion7_5a_Hap1	tidk	0	10000	1358	89270000	Chr07_fusion7_5a_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr07_fusion7_5a_Hap1	Chr07_fusion7_5a_Hap1	tidk	10000	20000	1427	89270000	Chr07_fusion7_5a_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr07_fusion7_5a_Hap1	Chr07_fusion7_5a_Hap1	tidk	20000	30000	70	89270000	Chr07_fusion7_5a_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr07_fusion7_5a_Hap1	Chr07_fusion7_5a_Hap1	tidk	88930000	88940000	143	89270000	Chr07_fusion7_5a_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr07_fusion7_5b_Hap2	Chr07_fusion7	centromero	27600001	31800000			Chr07_fusion7_5b_Hap2.fasta_centromere_range.txt
+repetitivo	Chr07_fusion7_5b_Hap2	Chr07_fusion7_5b_Hap2	tidk	0	10000	1427	89090000	Chr07_fusion7_5b_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr07_fusion7_5b_Hap2	Chr07_fusion7_5b_Hap2	tidk	10000	20000	381	89090000	Chr07_fusion7_5b_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr07_fusion7_5b_Hap2	Chr07_fusion7_5b_Hap2	tidk	10340000	10350000	57	89090000	Chr07_fusion7_5b_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr07_fusion7_5b_Hap2	Chr07_fusion7_5b_Hap2	tidk	89070000	89080000	1124	89090000	Chr07_fusion7_5b_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr07_fusion7_5b_Hap2	Chr07_fusion7_5b_Hap2	tidk	89080000	89090000	630	89090000	Chr07_fusion7_5b_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap2	Chr08_Hap2	centromero	43500001	46500000			Chr08_Hap2.fasta_centromere_range.txt
+repetitivo	Chr08_Hap2	Chr08_Hap2	tidk	1030000	1040000	1344	79070000	Chr08_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap2	Chr08_Hap2	tidk	1040000	1050000	903	79070000	Chr08_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap2	Chr08_Hap2	tidk	11620000	11630000	530	79070000	Chr08_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap2	Chr08_Hap2	tidk	11630000	11640000	998	79070000	Chr08_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap2	Chr08_Hap2	tidk	11640000	11650000	289	79070000	Chr08_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap2	Chr08_Hap2	tidk	11650000	11660000	241	79070000	Chr08_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap2	Chr08_Hap2	tidk	11660000	11670000	305	79070000	Chr08_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap2	Chr08_Hap2	tidk	11670000	11680000	212	79070000	Chr08_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap2	Chr08_Hap2	tidk	77980000	77990000	1091	79070000	Chr08_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap3	Chr08_Hap3	centromero	31500001	36600000			Chr08_Hap3.fasta_centromere_range.txt
+repetitivo	Chr08_Hap3	Chr08_Hap3	tidk	2670000	2680000	93	76010000	Chr08_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap3	Chr08_Hap3	tidk	2680000	2690000	1417	76010000	Chr08_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap3	Chr08_Hap3	tidk	2690000	2700000	61	76010000	Chr08_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap3	Chr08_Hap3	tidk	74250000	74260000	149	76010000	Chr08_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap3	Chr08_Hap3	tidk	74260000	74270000	834	76010000	Chr08_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap4	Chr08_Hap4	centromero	20900000	22100000			Chr08_Hap4.fasta_centromere_range.txt
+repetitivo	Chr08_Hap4	Chr08_Hap4	tidk	53110000	53120000	280	53740000	Chr08_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap4	Chr08_Hap4	tidk	53120000	53130000	1409	53740000	Chr08_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap5	Chr08_Hap5	centromero	15600001	21000000			Chr08_Hap5.fasta_centromere_range.txt
+repetitivo	Chr08_Hap5	Chr08_Hap5	tidk	0	10000	1007	52320000	Chr08_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap7	Chr08_Hap7	centromero	26000000	27600000			Chr08_Hap7.fasta_centromere_range.txt
+repetitivo	Chr08_Hap7	Chr08_Hap7	tidk	0	10000	1413	38700000	Chr08_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap7	Chr08_Hap7	tidk	10000	20000	895	38700000	Chr08_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap8	Chr08_Hap8	centromero	12744088	14600000			Chr08_Hap8.fasta_centromere_range.txt
+repetitivo	Chr08_Hap8	Chr08_Hap8	tidk	190000	200000	1203	18490000	Chr08_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap9	Chr08_Hap9	centromero	2400001	9351760			Chr08_Hap9.fasta_centromere_range.txt
+repetitivo	Chr08_Hap9	Chr08_Hap9	tidk	0	10000	573	9360000	Chr08_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap9	Chr08_Hap9	tidk	9320000	9330000	156	9360000	Chr08_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap9	Chr08_Hap9	tidk	9330000	9340000	290	9360000	Chr08_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap9	Chr08_Hap9	tidk	9340000	9350000	1206	9360000	Chr08_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr08_Hap9	Chr08_Hap9	tidk	9350000	9360000	248	9360000	Chr08_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr08_fusion8_9a_Hap1	Chr08_fusion8	centromero	46800001	54600000			Chr08_fusion8_9a_Hap1.fasta_centromere_range.txt
+repetitivo	Chr08_fusion8_9b_Hap6	Chr08_fusion8	centromero	18300001	24000000			Chr08_fusion8_9b_Hap6.fasta_centromere_range.txt
+repetitivo	Chr08_fusion8_9b_Hap6	Chr08_fusion8_9b_Hap6	tidk	0	10000	1405	49560000	Chr08_fusion8_9b_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr08_fusion8_9b_Hap6	Chr08_fusion8_9b_Hap6	tidk	10000	20000	420	49560000	Chr08_fusion8_9b_Hap6_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap1	Chr09_Hap1	centromero	48900001	54900000			Chr09_Hap1.fasta_centromere_range.txt
+repetitivo	Chr09_Hap1	Chr09_Hap1	tidk	1430000	1440000	713	94100000	Chr09_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap1	Chr09_Hap1	tidk	1440000	1450000	1423	94100000	Chr09_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap1	Chr09_Hap1	tidk	1450000	1460000	311	94100000	Chr09_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap1	Chr09_Hap1	tidk	13990000	14000000	222	94100000	Chr09_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap1	Chr09_Hap1	tidk	14000000	14010000	921	94100000	Chr09_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap1	Chr09_Hap1	tidk	93500000	93510000	418	94100000	Chr09_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap1	Chr09_Hap1	tidk	93510000	93520000	696	94100000	Chr09_Hap1_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap4	Chr09_Hap4	centromero	28300000	35400000			Chr09_Hap4.fasta_centromere_range.txt
+repetitivo	Chr09_Hap4	Chr09_Hap4	tidk	0	10000	593	60500000	Chr09_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap4	Chr09_Hap4	tidk	59990000	60000000	1241	60500000	Chr09_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap4	Chr09_Hap4	tidk	60000000	60010000	1135	60500000	Chr09_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap5	Chr09_Hap5	centromero	6900001	16200000			Chr09_Hap5.fasta_centromere_range.txt
+repetitivo	Chr09_Hap5	Chr09_Hap5	tidk	58050000	58060000	201	58470000	Chr09_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap5	Chr09_Hap5	tidk	58060000	58070000	547	58470000	Chr09_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap6	Chr09_Hap6	centromero	21300000	22500000			Chr09_Hap6.fasta_centromere_range.txt
+repetitivo	Chr09_Hap7	Chr09_Hap7	centromero	26100001	31800000			Chr09_Hap7.fasta_centromere_range.txt
+repetitivo	Chr09_Hap7	Chr09_Hap7	tidk	0	10000	1281	50070000	Chr09_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap7	Chr09_Hap7	tidk	10000	20000	200	50070000	Chr09_Hap7_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap8	Chr09_Hap8	centromero	43160000	43987211			Chr09_Hap8.fasta_centromere_range.txt
+repetitivo	Chr09_Hap8	Chr09_Hap8	tidk	0	10000	1351	43990000	Chr09_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr09_Hap8	Chr09_Hap8	tidk	10000	20000	974	43990000	Chr09_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr09_fusion9_8a_Hap2	Chr09_fusion9	centromero	33300001	36600000			Chr09_fusion9_8a_Hap2.fasta_centromere_range.txt
+repetitivo	Chr09_fusion9_8a_Hap2	Chr09_fusion9_8a_Hap2	tidk	0	10000	1426	78920000	Chr09_fusion9_8a_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr09_fusion9_8a_Hap2	Chr09_fusion9_8a_Hap2	tidk	10000	20000	370	78920000	Chr09_fusion9_8a_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr09_fusion9_8a_Hap2	Chr09_fusion9_8a_Hap2	tidk	78180000	78190000	1311	78920000	Chr09_fusion9_8a_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr09_fusion9_8a_Hap2	Chr09_fusion9_8a_Hap2	tidk	78190000	78200000	1377	78920000	Chr09_fusion9_8a_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr09_fusion9_8a_Hap2	Chr09_fusion9_8a_Hap2	tidk	78200000	78210000	589	78920000	Chr09_fusion9_8a_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr09_fusion9_8b_Hap3	Chr09_fusion9	centromero	18600001	23700000			Chr09_fusion9_8b_Hap3.fasta_centromere_range.txt
+repetitivo	Chr09_fusion9_8b_Hap3	Chr09_fusion9_8b_Hap3	tidk	420000	430000	87	73920000	Chr09_fusion9_8b_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr09_fusion9_8b_Hap3	Chr09_fusion9_8b_Hap3	tidk	430000	440000	274	73920000	Chr09_fusion9_8b_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap1	Chr10_Hap1	centromero	67400000	70400000			Chr10_Hap1.fasta_centromere_range.txt
+repetitivo	Chr10_Hap2	Chr10_Hap2	centromero	35100001	42900000			Chr10_Hap2.fasta_centromere_range.txt
+repetitivo	Chr10_Hap2	Chr10_Hap2	tidk	69530000	69540000	345	70430000	Chr10_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap2	Chr10_Hap2	tidk	69540000	69550000	552	70430000	Chr10_Hap2_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap3	Chr10_Hap3	centromero	25500001	30600000			Chr10_Hap3.fasta_centromere_range.txt
+repetitivo	Chr10_Hap3	Chr10_Hap3	tidk	0	10000	1354	70160000	Chr10_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap3	Chr10_Hap3	tidk	10000	20000	108	70160000	Chr10_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap3	Chr10_Hap3	tidk	69250000	69260000	929	70160000	Chr10_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap3	Chr10_Hap3	tidk	69260000	69270000	841	70160000	Chr10_Hap3_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap4	Chr10_Hap4	centromero	37600000	39000000			Chr10_Hap4.fasta_centromere_range.txt
+repetitivo	Chr10_Hap4	Chr10_Hap4	tidk	0	10000	1339	69880000	Chr10_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap4	Chr10_Hap4	tidk	10000	20000	297	69880000	Chr10_Hap4_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap5	Chr10_Hap5	centromero	50700001	54900000			Chr10_Hap5.fasta_centromere_range.txt
+repetitivo	Chr10_Hap5	Chr10_Hap5	tidk	1560000	1570000	1024	64040000	Chr10_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap5	Chr10_Hap5	tidk	1570000	1580000	984	64040000	Chr10_Hap5_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap6	Chr10_Hap6	centromero	26100001	31800000			Chr10_Hap6.fasta_centromere_range.txt
+repetitivo	Chr10_Hap7	Chr10_Hap7	centromero	29680000	32520000			Chr10_Hap7.fasta_centromere_range.txt
+repetitivo	Chr10_Hap8	Chr10_Hap8	centromero	18300001	25800000			Chr10_Hap8.fasta_centromere_range.txt
+repetitivo	Chr10_Hap8	Chr10_Hap8	tidk	37090000	37100000	639	37100000	Chr10_Hap8_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap9	Chr10_Hap9	centromero	5130000	5810000			Chr10_Hap9.fasta_centromere_range.txt
+repetitivo	Chr10_Hap9	Chr10_Hap9	tidk	36050000	36060000	1333	36750000	Chr10_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap9	Chr10_Hap9	tidk	36060000	36070000	1428	36750000	Chr10_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap9	Chr10_Hap9	tidk	36070000	36080000	1425	36750000	Chr10_Hap9_telomeric_repeat_windows.tsv
+repetitivo	Chr10_Hap9	Chr10_Hap9	tidk	36080000	36090000	538	36750000	Chr10_Hap9_telomeric_repeat_windows.tsv
+valid_repetitivo	AP85_AP85-441_Chr1A	Chr1A	centromero	54300000	55500000			AP85-441_Chr1A.fasta_centromere_range.txt
+valid_repetitivo	AP85_AP85-441_Chr1A	Chr1A	tidk	3410000	3420000	57	114480000	AP85-441_Chr1A_telomeric_repeat_windows.tsv
+valid_repetitivo	AP85_AP85-441_Chr2A	Chr2A	centromero	56580000	57510000			AP85-441_Chr2A.fasta_centromere_range.txt
+valid_repetitivo	AP85_AP85-441_Chr3A	Chr3A	centromero	41270000	42360000			AP85-441_Chr3A.fasta_centromere_range.txt
+valid_repetitivo	AP85_AP85-441_Chr4A	Chr4A	centromero	42380000	43520000			AP85-441_Chr4A.fasta_centromere_range.txt
+valid_repetitivo	AP85_AP85-441_Chr5A	Chr5A	centromero	43460000	44490000			AP85-441_Chr5A.fasta_centromere_range.txt
+valid_repetitivo	AP85_AP85-441_Chr6A	Chr6A	centromero	31200001	36900000			AP85-441_Chr6A.fasta_centromere_range.txt
+valid_repetitivo	AP85_AP85-441_Chr6A	Chr6A	tidk	1630000	1640000	171	105900000	AP85-441_Chr6A_telomeric_repeat_windows.tsv
+valid_repetitivo	AP85_AP85-441_Chr6A	Chr6A	tidk	1640000	1650000	401	105900000	AP85-441_Chr6A_telomeric_repeat_windows.tsv
+valid_repetitivo	AP85_AP85-441_Chr6A	Chr6A	tidk	104280000	104290000	189	105900000	AP85-441_Chr6A_telomeric_repeat_windows.tsv
+valid_repetitivo	AP85_AP85-441_Chr7A	Chr7A	centromero	29100001	36000000			AP85-441_Chr7A.fasta_centromere_range.txt
+valid_repetitivo	AP85_AP85-441_Chr7A	Chr7A	tidk	78420000	78430000	560	79330000	AP85-441_Chr7A_telomeric_repeat_windows.tsv
+valid_repetitivo	AP85_AP85-441_Chr7A	Chr7A	tidk	78430000	78440000	574	79330000	AP85-441_Chr7A_telomeric_repeat_windows.tsv
+valid_repetitivo	AP85_AP85-441_Chr8A	Chr8A	centromero	33800000	34930000			AP85-441_Chr8A.fasta_centromere_range.txt
+valid_repetitivo	AP85_AP85-441_Chr8A	Chr8A	tidk	67540000	67550000	311	67770000	AP85-441_Chr8A_telomeric_repeat_windows.tsv
+valid_repetitivo	AP85_AP85-441_Chr8A	Chr8A	tidk	67550000	67560000	741	67770000	AP85-441_Chr8A_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036152.1	centromero	67200001	69200000			Chr01_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr01_of	CM036153.1	centromero	59700001	61700000			Chr01_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr01_of	CM036154.1	centromero	42900001	45400000			Chr01_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr01_of	CM036155.1	centromero	60300001	64800000			Chr01_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr01_of	CM036156.1	centromero	115960000	119459999			Chr01_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr01_of	CM036157.1	centromero	3700000	5699999			Chr01_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr01_of	CM036158.1	centromero	46800001	48800000			Chr01_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr01_of	CM036152.1	tidk	17110000	17120000	111	149510000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036152.1	tidk	17120000	17130000	902	149510000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036154.1	tidk	540000	550000	123	134880000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036154.1	tidk	550000	560000	1025	134880000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036154.1	tidk	7500000	7510000	587	134880000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036154.1	tidk	11380000	11390000	863	134880000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036154.1	tidk	11390000	11400000	110	134880000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036155.1	tidk	5480000	5490000	60	121410000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036155.1	tidk	116710000	116720000	125	121410000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036155.1	tidk	116720000	116730000	295	121410000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036155.1	tidk	116730000	116740000	1250	121410000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036155.1	tidk	116740000	116750000	212	121410000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036155.1	tidk	116750000	116760000	234	121410000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036155.1	tidk	116760000	116770000	156	121410000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr01_of	CM036158.1	tidk	71970000	71980000	457	116900000	Chr01_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036160.1	centromero	46200001	48200000			Chr02_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr02_of	CM036161.1	centromero	69800000	72799999			Chr02_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr02_of	CM036162.1	centromero	49600001	54100000			Chr02_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr02_of	CM036163.1	centromero	38600001	43600000			Chr02_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr02_of	CM036164.1	centromero	46400001	51400000			Chr02_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr02_of	CM036165.1	centromero	39900001	41400000			Chr02_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr02_of	CM036166.1	centromero	30400001	32400000			Chr02_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr02_of	CM036167.1	centromero	29800001	31800000			Chr02_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr02_of	CM036160.1	tidk	42230000	42240000	53	123140000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036160.1	tidk	42440000	42450000	54	123140000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036160.1	tidk	42490000	42500000	53	123140000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036160.1	tidk	120320000	120330000	531	123140000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036160.1	tidk	120330000	120340000	506	123140000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036162.1	tidk	4170000	4180000	153	122420000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036162.1	tidk	4180000	4190000	1331	122420000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036162.1	tidk	4190000	4200000	1424	122420000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036162.1	tidk	4200000	4210000	825	122420000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036162.1	tidk	34080000	34090000	133	122420000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036162.1	tidk	48680000	48690000	52	122420000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036162.1	tidk	118050000	118060000	1219	122420000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036162.1	tidk	118060000	118070000	104	122420000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036163.1	tidk	35250000	35260000	53	115240000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036163.1	tidk	113280000	113290000	407	115240000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036163.1	tidk	113290000	113300000	926	115240000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036164.1	tidk	5730000	5740000	353	114540000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036164.1	tidk	5740000	5750000	1060	114540000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036164.1	tidk	113140000	113150000	361	114540000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036165.1	tidk	910000	920000	277	107200000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036165.1	tidk	920000	930000	647	107200000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036165.1	tidk	5860000	5870000	546	107200000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036165.1	tidk	5870000	5880000	189	107200000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036165.1	tidk	18160000	18170000	73	107200000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036165.1	tidk	18170000	18180000	1105	107200000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036165.1	tidk	18200000	18210000	92	107200000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036165.1	tidk	36840000	36850000	581	107200000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036165.1	tidk	36850000	36860000	84	107200000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036165.1	tidk	37150000	37160000	769	107200000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036165.1	tidk	37160000	37170000	463	107200000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036167.1	tidk	44500000	44510000	456	45210000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036167.1	tidk	44510000	44520000	1272	45210000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036167.1	tidk	44520000	44530000	173	45210000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr02_of	CM036167.1	tidk	44650000	44660000	1213	45210000	Chr02_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr03_of	CM036168.1	centromero	48600001	53100000			Chr03_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr03_of	CM036169.1	centromero	40210000	43209999			Chr03_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr03_of	CM036170.1	centromero	31500001	33500000			Chr03_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr03_of	CM036171.1	centromero	32500001	35500000			Chr03_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr03_of	CM036171.1	centromero	39300001	43800000			Chr03_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr03_of	CM036172.1	centromero	38900001	40900000			Chr03_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr03_of	CM036173.1	centromero	25160000	29159999			Chr03_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr03_of	CM036174.1	centromero	21970000	24969999			Chr03_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr03_of	CM036175.1	centromero	44400001	46400000			Chr03_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr03_of	CM036174.1	tidk	20490000	20500000	1048	82550000	Chr03_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr03_of	CM036174.1	tidk	20530000	20540000	1279	82550000	Chr03_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr03_of	CM036174.1	tidk	20540000	20550000	280	82550000	Chr03_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr03_of	CM036174.1	tidk	53100000	53110000	960	82550000	Chr03_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr03_of	CM036175.1	tidk	5690000	5700000	597	56140000	Chr03_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr03_of	CM036175.1	tidk	5700000	5710000	585	56140000	Chr03_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036176.1	centromero	37100001	39100000			Chr04_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr04_of	CM036177.1	centromero	17800001	20300000			Chr04_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr04_of	CM036178.1	centromero	38400001	40400000			Chr04_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr04_of	CM036179.1	centromero	36210000	38209999			Chr04_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr04_of	CM036180.1	centromero	32300001	35800000			Chr04_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr04_of	CM036181.1	centromero	50600001	52600000			Chr04_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr04_of	CM036182.1	centromero	32033334	35866667			Chr04_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr04_of	CM036183.1	centromero	50010000	54509999			Chr04_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr04_of	CM036176.1	tidk	45090000	45100000	55	114720000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036176.1	tidk	51470000	51480000	54	114720000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036176.1	tidk	85100000	85110000	660	114720000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036176.1	tidk	85110000	85120000	1078	114720000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036177.1	tidk	86590000	86600000	869	97540000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036178.1	tidk	92120000	92130000	234	96810000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036178.1	tidk	92340000	92350000	523	96810000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036178.1	tidk	92350000	92360000	367	96810000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036179.1	tidk	3520000	3530000	878	88450000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036180.1	tidk	37660000	37670000	55	87240000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036181.1	tidk	1780000	1790000	125	82870000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036181.1	tidk	2160000	2170000	72	82870000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036181.1	tidk	2170000	2180000	1413	82870000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036181.1	tidk	2180000	2190000	392	82870000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036181.1	tidk	2400000	2410000	820	82870000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036181.1	tidk	2410000	2420000	564	82870000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036181.1	tidk	4490000	4500000	1333	82870000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036181.1	tidk	4500000	4510000	227	82870000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036181.1	tidk	80870000	80880000	50	82870000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036182.1	tidk	920000	930000	1287	76440000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036182.1	tidk	930000	940000	146	76440000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036182.1	tidk	30650000	30660000	871	76440000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036182.1	tidk	36570000	36580000	56	76440000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr04_of	CM036183.1	tidk	63330000	63340000	1109	65650000	Chr04_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036184.1	centromero	45400001	46900000			Chr05_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr05_of	CM036185.1	centromero	38300001	41300000			Chr05_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr05_of	CM036186.1	centromero	48200001	51200000			Chr05_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr05_of	CM036187.1	centromero	47100001	48600000			Chr05_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr05_of	CM036188.1	centromero	45600001	49100000			Chr05_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr05_of	CM036189.1	centromero	32300001	33800000			Chr05_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr05_of	CM036190.1	centromero	6100001	8100000			Chr05_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr05_of	CM036191.1	centromero	45700001	50200000			Chr05_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr05_of	CM036184.1	tidk	100170000	100180000	919	101320000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036185.1	tidk	2060000	2070000	336	96300000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036185.1	tidk	2070000	2080000	996	96300000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036185.1	tidk	89870000	89880000	531	96300000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036185.1	tidk	89880000	89890000	671	96300000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036186.1	tidk	90000	100000	287	91950000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036186.1	tidk	100000	110000	519	91950000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036187.1	tidk	4180000	4190000	1094	82730000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036187.1	tidk	4190000	4200000	189	82730000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036187.1	tidk	23700000	23710000	1015	82730000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036187.1	tidk	23710000	23720000	482	82730000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036187.1	tidk	32870000	32880000	568	82730000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036188.1	tidk	670000	680000	432	75120000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036188.1	tidk	680000	690000	252	75120000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036188.1	tidk	72660000	72670000	1163	75120000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036188.1	tidk	72670000	72680000	646	75120000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036189.1	tidk	2980000	2990000	470	74390000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036189.1	tidk	2990000	3000000	1002	74390000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036190.1	tidk	1820000	1830000	87	58440000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036190.1	tidk	1830000	1840000	159	58440000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036190.1	tidk	57700000	57710000	947	58440000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr05_of	CM036191.1	tidk	51660000	51670000	1320	51930000	Chr05_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr06_of	CM036192.1	centromero	1500001	3500000			Chr06_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr06_of	CM036193.1	centromero	16266666	21433333			Chr06_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr06_of	CM036194.1	centromero	17460000	20459999			Chr06_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr06_of	CM036195.1	centromero	16133334	20466667			Chr06_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr06_of	CM036196.1	centromero	11966667	17133334			Chr06_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr06_of	CM036197.1	centromero	290000	3289999			Chr06_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr06_of	CM036197.1	centromero	45200001	50200000			Chr06_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr06_of	CM036198.1	centromero	1800001	3800000			Chr06_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr06_of	CM036199.1	centromero	35990000	37989999			Chr06_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr06_of	CM036192.1	tidk	780000	790000	1177	89880000	Chr06_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr06_of	CM036192.1	tidk	33680000	33690000	483	89880000	Chr06_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr06_of	CM036192.1	tidk	33690000	33700000	756	89880000	Chr06_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr06_of	CM036194.1	tidk	72340000	72350000	1308	75980000	Chr06_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr06_of	CM036194.1	tidk	72350000	72360000	70	75980000	Chr06_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr06_of	CM036199.1	tidk	38990000	39000000	817	41320000	Chr06_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr06_of	CM036199.1	tidk	39000000	39010000	344	41320000	Chr06_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr06_of	CM036199.1	tidk	39010000	39020000	169	41320000	Chr06_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr06_of	CM036199.1	tidk	39020000	39030000	179	41320000	Chr06_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr07_of	CM036200.1	centromero	39400001	42900000			Chr07_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr07_of	CM036201.1	centromero	29500001	31500000			Chr07_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr07_of	CM036202.1	centromero	300001	2300000			Chr07_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr07_of	CM036203.1	centromero	24300001	26800000			Chr07_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr07_of	CM036203.1	centromero	36300001	39300000			Chr07_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr07_of	CM036204.1	centromero	34600001	38100000			Chr07_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr07_of	CM036205.1	centromero	8200001	12700000			Chr07_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr07_of	CM036206.1	centromero	27800001	29800000			Chr07_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr07_of	CM036207.1	centromero	36700001	39200000			Chr07_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr07_of	CM036200.1	tidk	88640000	88650000	346	89660000	Chr07_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr07_of	CM036200.1	tidk	88650000	88660000	607	89660000	Chr07_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr07_of	CM036201.1	tidk	17720000	17730000	1289	80630000	Chr07_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr07_of	CM036201.1	tidk	17730000	17740000	244	80630000	Chr07_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr07_of	CM036202.1	tidk	50480000	50490000	672	69920000	Chr07_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr07_of	CM036203.1	tidk	66320000	66330000	434	67770000	Chr07_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr07_of	CM036203.1	tidk	66330000	66340000	1027	67770000	Chr07_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr07_of	CM036205.1	tidk	19520000	19530000	1292	62120000	Chr07_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036208.1	centromero	2400001	7800000			Chr08_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr08_of	CM036209.1	centromero	25760000	27170000			Chr08_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr08_of	CM036210.1	centromero	30600000	31600000			Chr08_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr08_of	CM036211.1	centromero	27400000	29200000			Chr08_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr08_of	CM036212.1	centromero	29900000	31100000			Chr08_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr08_of	CM036213.1	centromero	23140000	25720000			Chr08_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr08_of	CM036214.1	centromero	18900001	27000000			Chr08_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr08_of	CM036215.1	centromero	21000001	26700000			Chr08_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr08_of	CM036208.1	tidk	3690000	3700000	494	66470000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036208.1	tidk	3700000	3710000	206	66470000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036208.1	tidk	62950000	62960000	166	66470000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036208.1	tidk	62960000	62970000	269	66470000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036208.1	tidk	62970000	62980000	51	66470000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036208.1	tidk	62980000	62990000	171	66470000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036208.1	tidk	62990000	63000000	282	66470000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036208.1	tidk	63000000	63010000	311	66470000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036209.1	tidk	25240000	25250000	1333	65340000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036209.1	tidk	60950000	60960000	267	65340000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036209.1	tidk	60960000	60970000	92	65340000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036210.1	tidk	41740000	41750000	323	64610000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036212.1	tidk	680000	690000	70	58110000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036212.1	tidk	740000	750000	881	58110000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036212.1	tidk	750000	760000	858	58110000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036213.1	tidk	10270000	10280000	1202	57790000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036213.1	tidk	10280000	10290000	152	57790000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036213.1	tidk	57330000	57340000	61	57790000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036213.1	tidk	57340000	57350000	1392	57790000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036213.1	tidk	57350000	57360000	208	57790000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036214.1	tidk	1970000	1980000	930	55510000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036214.1	tidk	1980000	1990000	309	55510000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036214.1	tidk	2230000	2240000	1247	55510000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036214.1	tidk	2240000	2250000	97	55510000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036215.1	tidk	52670000	52680000	835	54120000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr08_of	CM036215.1	tidk	52680000	52690000	104	54120000	Chr08_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036216.1	centromero	46000000	47499999			Chr09_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr09_of	CM036217.1	centromero	34750000	36749999			Chr09_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr09_of	CM036218.1	centromero	46500001	48500000			Chr09_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr09_of	CM036219.1	centromero	34700001	36700000			Chr09_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr09_of	CM036221.1	centromero	34990000	39489999			Chr09_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr09_of	CM036222.1	centromero	23200001	25200000			Chr09_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr09_of	CM036223.1	centromero	28433334	32266667			Chr09_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr09_of	CM036216.1	tidk	1380000	1390000	486	88910000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036216.1	tidk	3690000	3700000	807	88910000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036216.1	tidk	3700000	3710000	726	88910000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036216.1	tidk	4870000	4880000	186	88910000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036216.1	tidk	4880000	4890000	792	88910000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036217.1	tidk	180000	190000	240	81660000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036217.1	tidk	190000	200000	670	81660000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036217.1	tidk	200000	210000	904	81660000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036217.1	tidk	52460000	52470000	241	81660000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036217.1	tidk	52470000	52480000	868	81660000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036219.1	tidk	19910000	19920000	52	76030000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036219.1	tidk	20660000	20670000	1379	76030000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036219.1	tidk	20670000	20680000	131	76030000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036219.1	tidk	21430000	21440000	75	76030000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036219.1	tidk	21440000	21450000	1330	76030000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036219.1	tidk	21450000	21460000	1422	76030000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036219.1	tidk	21460000	21470000	904	76030000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036219.1	tidk	54490000	54500000	940	76030000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036219.1	tidk	54500000	54510000	1428	76030000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036219.1	tidk	54510000	54520000	1428	76030000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036219.1	tidk	54520000	54530000	1258	76030000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036220.1	tidk	740000	750000	1235	72690000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036220.1	tidk	750000	760000	100	72690000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036220.1	tidk	66300000	66310000	1156	72690000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036220.1	tidk	66310000	66320000	1278	72690000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr09_of	CM036221.1	tidk	6030000	6040000	632	68870000	Chr09_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr10_of	CM036224.1	centromero	28200001	29700000			Chr10_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr10_of	CM036225.1	centromero	28200001	33200000			Chr10_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr10_of	CM036226.1	centromero	35200001	37700000			Chr10_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr10_of	CM036227.1	centromero	36033334	39866667			Chr10_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr10_of	CM036228.1	centromero	34800001	36300000			Chr10_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr10_of	CM036229.1	centromero	14740000	16239999			Chr10_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr10_of	CM036230.1	centromero	31400000	33399999			Chr10_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr10_of	CM036231.1	centromero	28600001	30600000			Chr10_of.fa_centromere_range.txt
+valid_repetitivo	of_Chr10_of	CM036224.1	tidk	22240000	22250000	108	76410000	Chr10_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr10_of	CM036224.1	tidk	73870000	73880000	1176	76410000	Chr10_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr10_of	CM036228.1	tidk	62010000	62020000	583	62270000	Chr10_of_telomeric_repeat_windows.tsv
+valid_repetitivo	of_Chr10_of	CM036228.1	tidk	62020000	62030000	657	62270000	Chr10_of_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr01_npXsp	CM039579.1	centromero	43800001	49500000			Chr01_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr01_npXsp	CM039580.1	centromero	52700000	53900000			Chr01_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr01_npXsp	CM039581.1	centromero	45300001	51600000			Chr01_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr01_npXsp	CM039582.1	centromero	35600000	36600000			Chr01_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr01_npXsp	CM039579.1	tidk	350000	360000	227	92280000	Chr01_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr01_npXsp	CM039580.1	tidk	110000	120000	152	103590000	Chr01_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr01_npXsp	CM039580.1	tidk	103320000	103330000	296	103590000	Chr01_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr01_npXsp	CM039581.1	tidk	160000	170000	50	103180000	Chr01_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr01_npXsp	CM039581.1	tidk	102570000	102580000	218	103180000	Chr01_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr01_npXsp	CM039581.1	tidk	102580000	102590000	205	103180000	Chr01_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr01_npXsp	CM039581.1	tidk	102590000	102600000	250	103180000	Chr01_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr01_npXsp	CM039581.1	tidk	102600000	102610000	54	103180000	Chr01_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr01_npXsp	CM039582.1	tidk	86840000	86850000	155	87110000	Chr01_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr01_npXsp	CM039582.1	tidk	86850000	86860000	224	87110000	Chr01_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr02_npXsp	CM039583.1	centromero	33973904	35200000			Chr02_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr02_npXsp	CM039584.1	centromero	24300001	31200000			Chr02_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr02_npXsp	CM039585.1	centromero	28800001	36300000			Chr02_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr02_npXsp	CM039586.1	centromero	31880080	33300000			Chr02_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr02_npXsp	CM039583.1	tidk	17510000	17520000	179	81690000	Chr02_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr02_npXsp	CM039584.1	tidk	73180000	73190000	241	73330000	Chr02_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr02_npXsp	CM039585.1	tidk	320000	330000	150	80080000	Chr02_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr03_npXsp	CM039587.1	centromero	26400001	32100000			Chr03_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr03_npXsp	CM039588.1	centromero	30600000	31800000			Chr03_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr03_npXsp	CM039589.1	centromero	36400000	39000000			Chr03_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr03_npXsp	CM039590.1	centromero	34500000	35700000			Chr03_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr03_npXsp	CM039587.1	tidk	71800000	71810000	211	72230000	Chr03_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr03_npXsp	CM039587.1	tidk	71810000	71820000	254	72230000	Chr03_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr03_npXsp	CM039589.1	tidk	57580000	57590000	266	89540000	Chr03_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr03_npXsp	CM039589.1	tidk	89510000	89520000	543	89540000	Chr03_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr04_npXsp	CM039591.1	centromero	29400001	35100000			Chr04_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr04_npXsp	CM039592.1	centromero	23700001	29400000			Chr04_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr04_npXsp	CM039593.1	centromero	27800000	29800000			Chr04_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr04_npXsp	CM039594.1	centromero	30600001	36300000			Chr04_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr04_npXsp	CM039591.1	tidk	4210000	4220000	73	78390000	Chr04_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr04_npXsp	CM039591.1	tidk	78200000	78210000	235	78390000	Chr04_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr04_npXsp	CM039592.1	tidk	910000	920000	63	65270000	Chr04_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr04_npXsp	CM039592.1	tidk	64800000	64810000	215	65270000	Chr04_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr04_npXsp	CM039593.1	tidk	60930000	60940000	1072	61090000	Chr04_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr05_npXsp	CM039595.1	centromero	39760398	41111931			Chr05_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr05_npXsp	CM039596.1	centromero	31800000	35600000			Chr05_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr05_npXsp	CM039597.1	centromero	35390000	38230000			Chr05_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr05_npXsp	CM039598.1	centromero	32000000	36200000			Chr05_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr05_npXsp	CM039595.1	tidk	710000	720000	311	77600000	Chr05_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr05_npXsp	CM039595.1	tidk	77290000	77300000	114	77600000	Chr05_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr05_npXsp	CM039596.1	tidk	48460000	48470000	50	68650000	Chr05_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr05_npXsp	CM039597.1	tidk	480000	490000	363	70790000	Chr05_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr05_npXsp	CM039598.1	tidk	1070000	1080000	258	71360000	Chr05_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr05_npXsp	CM039598.1	tidk	1080000	1090000	74	71360000	Chr05_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr05_npXsp	CM039598.1	tidk	69930000	69940000	861	71360000	Chr05_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr05_npXsp	CM039598.1	tidk	69940000	69950000	1427	71360000	Chr05_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr05_npXsp	CM039598.1	tidk	69950000	69960000	1428	71360000	Chr05_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr05_npXsp	CM039598.1	tidk	69960000	69970000	1427	71360000	Chr05_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr05_npXsp	CM039598.1	tidk	69970000	69980000	140	71360000	Chr05_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	centromero	16300000	17500000			Chr06_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	centromero	12600001	18300000			Chr06_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	centromero	19100000	20300000			Chr06_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	centromero	18300000	19500000			Chr06_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	10000	20000	82	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	20000	30000	82	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	30000	40000	178	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	40000	50000	205	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	50000	60000	187	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	60000	70000	118	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	70000	80000	60	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	80000	90000	217	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	90000	100000	252	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	100000	110000	249	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	110000	120000	206	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	120000	130000	270	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	130000	140000	157	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	140000	150000	154	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	150000	160000	197	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	160000	170000	192	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	170000	180000	140	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	180000	190000	121	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	200000	210000	169	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	210000	220000	230	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	220000	230000	236	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	230000	240000	205	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	240000	250000	215	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	250000	260000	190	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	260000	270000	144	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	22130000	22140000	115	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	22140000	22150000	51	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	22150000	22160000	63	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	22160000	22170000	60	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	22170000	22180000	130	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	22180000	22190000	130	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039599.1	tidk	57390000	57400000	166	57790000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	2550000	2560000	1002	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	2560000	2570000	250	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20190000	20200000	208	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20200000	20210000	192	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20210000	20220000	136	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20260000	20270000	61	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20270000	20280000	155	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20280000	20290000	155	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20300000	20310000	172	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20310000	20320000	173	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20320000	20330000	162	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20330000	20340000	130	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20340000	20350000	221	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20350000	20360000	237	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20360000	20370000	176	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20370000	20380000	196	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20380000	20390000	153	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20390000	20400000	82	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20400000	20410000	205	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20410000	20420000	216	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20420000	20430000	247	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20430000	20440000	232	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20440000	20450000	176	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20450000	20460000	206	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20460000	20470000	211	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20470000	20480000	194	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20480000	20490000	56	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20490000	20500000	101	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20500000	20510000	189	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20510000	20520000	172	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20520000	20530000	150	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20530000	20540000	158	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20540000	20550000	170	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	20550000	20560000	178	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21770000	21780000	60	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21780000	21790000	196	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21790000	21800000	164	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21800000	21810000	185	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21810000	21820000	164	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21820000	21830000	161	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21830000	21840000	193	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21840000	21850000	192	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21850000	21860000	103	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21870000	21880000	210	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21880000	21890000	209	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21890000	21900000	197	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21900000	21910000	181	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21920000	21930000	209	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21930000	21940000	216	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21940000	21950000	194	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	21950000	21960000	74	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	56570000	56580000	718	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039600.1	tidk	56580000	56590000	463	59440000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2120000	2130000	58	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2130000	2140000	211	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2140000	2150000	211	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2150000	2160000	220	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2160000	2170000	184	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2170000	2180000	177	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2180000	2190000	216	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2190000	2200000	245	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2200000	2210000	236	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2220000	2230000	100	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2230000	2240000	198	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2240000	2250000	216	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2250000	2260000	206	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2260000	2270000	215	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2270000	2280000	142	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2280000	2290000	144	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2290000	2300000	191	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2300000	2310000	196	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2310000	2320000	232	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2320000	2330000	228	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2330000	2340000	241	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2340000	2350000	207	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2350000	2360000	182	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2360000	2370000	203	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2370000	2380000	189	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2380000	2390000	197	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2390000	2400000	192	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2400000	2410000	189	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2410000	2420000	188	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2420000	2430000	212	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2430000	2440000	259	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2440000	2450000	187	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2450000	2460000	234	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2460000	2470000	205	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2470000	2480000	196	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2480000	2490000	236	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2490000	2500000	196	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2500000	2510000	76	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2510000	2520000	182	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2520000	2530000	220	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2530000	2540000	222	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2540000	2550000	179	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2550000	2560000	153	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2560000	2570000	103	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	2630000	2640000	259	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039601.1	tidk	57770000	57780000	293	64980000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	30000	40000	196	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	40000	50000	179	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	50000	60000	204	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	60000	70000	199	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	70000	80000	195	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	80000	90000	174	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	90000	100000	182	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	100000	110000	174	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	110000	120000	167	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	120000	130000	211	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	130000	140000	213	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	140000	150000	176	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	160000	170000	153	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	170000	180000	173	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	180000	190000	215	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	190000	200000	238	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	200000	210000	193	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	210000	220000	70	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	220000	230000	140	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	230000	240000	226	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	240000	250000	208	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	250000	260000	71	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21550000	21560000	161	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21560000	21570000	237	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21570000	21580000	253	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21580000	21590000	291	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21590000	21600000	182	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21600000	21610000	212	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21610000	21620000	209	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21620000	21630000	210	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21630000	21640000	202	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21640000	21650000	105	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21660000	21670000	170	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21670000	21680000	84	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21690000	21700000	162	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21700000	21710000	146	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	21720000	21730000	88	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	60830000	60840000	128	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr06_npXsp	CM039602.1	tidk	60840000	60850000	264	60960000	Chr06_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr07_npXsp	CM039603.1	centromero	28999922	30008756			Chr07_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr07_npXsp	CM039604.1	centromero	22200001	28800000			Chr07_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr07_npXsp	CM039605.1	centromero	28700000	29941757			Chr07_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr07_npXsp	CM039606.1	centromero	22670000	24690000			Chr07_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr07_npXsp	CM039603.1	tidk	980000	990000	129	58160000	Chr07_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr07_npXsp	CM039603.1	tidk	990000	1000000	991	58160000	Chr07_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr07_npXsp	CM039604.1	tidk	53430000	53440000	535	56020000	Chr07_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr07_npXsp	CM039606.1	tidk	52540000	52550000	534	52570000	Chr07_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr07_npXsp	CM039606.1	tidk	52550000	52560000	250	52570000	Chr07_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr08_npXsp	CM039607.1	centromero	15900001	22200000			Chr08_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr08_npXsp	CM039608.1	centromero	49200001	53408251			Chr08_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr08_npXsp	CM039609.1	centromero	18210000	19220000			Chr08_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr08_npXsp	CM039610.1	centromero	36300001	40800000			Chr08_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr08_npXsp	CM039607.1	tidk	360000	370000	340	44730000	Chr08_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr08_npXsp	CM039609.1	tidk	770000	780000	567	47810000	Chr08_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr08_npXsp	CM039610.1	tidk	53630000	53640000	246	54130000	Chr08_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr09_npXsp	CM039611.1	centromero	28600000	30800000			Chr09_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr09_npXsp	CM039612.1	centromero	1000000	3200000			Chr09_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr09_npXsp	CM039613.1	centromero	30800000	34200000			Chr09_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr09_npXsp	CM039614.1	centromero	25850000	27100000			Chr09_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr09_npXsp	CM039612.1	tidk	3220000	3230000	781	55150000	Chr09_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr09_npXsp	CM039612.1	tidk	50660000	50670000	250	55150000	Chr09_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr09_npXsp	CM039613.1	tidk	4870000	4880000	299	65470000	Chr09_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr09_npXsp	CM039613.1	tidk	64180000	64190000	78	65470000	Chr09_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr09_npXsp	CM039614.1	tidk	2090000	2100000	151	56170000	Chr09_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr10_npXsp	CM039615.1	centromero	33300000	34784364			Chr10_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr10_npXsp	CM039616.1	centromero	28700000	30100000			Chr10_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr10_npXsp	CM039617.1	centromero	31600000	32800000			Chr10_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr10_npXsp	CM039618.1	centromero	28674289	29900000			Chr10_npXsp.fa_centromere_range.txt
+valid_repetitivo	sp_Chr10_npXsp	CM039615.1	tidk	170000	180000	387	62090000	Chr10_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr10_npXsp	CM039616.1	tidk	200000	210000	256	62780000	Chr10_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr10_npXsp	CM039617.1	tidk	54790000	54800000	98	59110000	Chr10_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr10_npXsp	CM039617.1	tidk	54800000	54810000	188	59110000	Chr10_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr10_npXsp	CM039617.1	tidk	54810000	54820000	201	59110000	Chr10_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr10_npXsp	CM039617.1	tidk	54820000	54830000	172	59110000	Chr10_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr10_npXsp	CM039617.1	tidk	54830000	54840000	169	59110000	Chr10_npXsp_telomeric_repeat_windows.tsv
+valid_repetitivo	sp_Chr10_npXsp	CM039618.1	tidk	59680000	59690000	248	59920000	Chr10_npXsp_telomeric_repeat_windows.tsv

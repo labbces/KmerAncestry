@@ -1,0 +1,14 @@
+# reinclui o que o .gitignore da raiz do repositorio exclui
+!pipeline/lib/
+!pipeline/lib/**
+
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+
+# configuracao local, com caminhos do cluster
+pipeline/config.sh
+cluster/**/logs/

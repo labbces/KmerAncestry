@@ -1,0 +1,117 @@
+#!/bin/bash
+#$ -N kamces_doctor
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+
+# Sem 'set -e': o objetivo aqui e diagnosticar, e um import que falha nao pode
+# derrubar o relatorio.
+echo "=============================================================="
+echo " KaMcEs doctor - no de execucao: $(hostname)"
+echo "=============================================================="
+
+testar_python() {
+    local rotulo="$1"; shift
+    echo
+    echo "--- $rotulo ---"
+    ( for m in "$@"; do kamces_load_module "$m"; done
+      kamces_python_env
+      echo "  python3    : $(command -v python3 || echo AUSENTE)"
+      echo "  versao     : $(python3 --version 2>&1)"
+      echo "  PYTHONPATH : ${PYTHONPATH:-(vazio)}"
+      echo "  CLI sourmash: $(command -v sourmash || echo AUSENTE)"
+      python3 - <<'PYCHECK'
+import importlib, traceback
+for mod in ("sourmash", "pyarrow", "numpy"):
+    try:
+        m = importlib.import_module(mod)
+        v = getattr(m, "__version__", "?")
+        print("  %-10s OK    %-10s %s" % (mod, v, getattr(m, "__file__", "")))
+    except Exception as e:
+        print("  %-10s FALHA %s: %s" % (mod, type(e).__name__, e))
+        # A mensagem do scipy ("install seems to be broken") vem de um
+        # 'raise ... from e'. O erro que interessa esta na CAUSA encadeada -
+        # tipicamente 'libgfortran.so.5: cannot open shared object file' ou
+        # 'GLIBCXX_3.4.30 not found'. Sem isto, o diagnostico e um beco.
+        causa = e.__cause__ or e.__context__
+        vistas = 0
+        while causa is not None and vistas < 4:
+            print("             causa: %s: %s" % (type(causa).__name__, causa))
+            causa = causa.__cause__ or causa.__context__
+            vistas += 1
+PYCHECK
+    )
+}
+
+# Onde o modulo do sourmash coloca as coisas, SEM o modulo de Python por cima.
+# Se aqui o import funcionar e no estagio 2 nao, e conflito de interpretador.
+sonda_sourmash_puro() {
+    echo
+    echo "--- sonda: SO o modulo sourmash, sem MODULE_PYTHON ---"
+    ( kamces_load_module "$MODULE_SOURMASH"
+      echo "  python3      : $(command -v python3 || echo AUSENTE)"
+      echo "  versao       : $(python3 --version 2>&1)"
+      local cli; cli="$(command -v sourmash || true)"
+      echo "  CLI sourmash : ${cli:-AUSENTE}"
+      if [ -n "$cli" ]; then
+          # O shebang explica por que os scripts antigos funcionavam em
+          # qualquer ordem: o executavel aponta para o PROPRIO interpretador,
+          # entao nao depende de qual python3 esta primeiro no PATH.
+          echo "  shebang do CLI: $(head -1 "$cli" 2>/dev/null)"
+      fi
+      python3 -c "import sourmash, sys; print('  import sourmash OK  %s  (%s)' % (sourmash.VERSION if hasattr(sourmash,'VERSION') else getattr(sourmash,'__version__','?'), sys.version.split()[0]))" 2>&1 | tail -1
+    )
+}
+
+sonda_sourmash_puro
+testar_python "estagio 1 catalogos  (sourmash + python)" "$MODULE_SOURMASH" "$MODULE_PYTHON"
+testar_python "estagio 2 sliding    (sourmash + python)" "$MODULE_SOURMASH" "$MODULE_PYTHON"
+testar_python "estagio 3   graficos/pintura   (python)"  "$MODULE_PYTHON"
+
+echo
+echo "--- bibliotecas do sistema (o que limita as wheels manylinux) ---"
+echo "  glibc     : $(ldd --version 2>/dev/null | head -1 | sed 's/.*) //')"
+for so in $(find /usr/lib64 /usr/lib/x86_64-linux-gnu -maxdepth 1 -name 'libstdc++.so.6*' 2>/dev/null | head -2); do
+    echo "  libstdc++ : $so"
+    echo "    GLIBCXX mais novo: $(strings "$so" 2>/dev/null | grep -o 'GLIBCXX_[0-9.]*' | sort -V | tail -1)"
+done
+echo "  libgfortran: $(find /usr/lib64 /usr/lib/x86_64-linux-gnu -maxdepth 1 -name 'libgfortran.so.*' 2>/dev/null | head -1 || echo '(nao encontrada no sistema; as wheels trazem a propria)')"
+
+echo
+echo "--- estagio 4 graficos (R) ---"
+( kamces_load_module "$MODULE_R"
+  echo "  Rscript    : $(command -v Rscript || echo AUSENTE)"
+  if command -v Rscript >/dev/null 2>&1; then
+      Rscript --vanilla -e "
+        lib <- Sys.getenv('R_ENV_DIR')
+        if (nzchar(lib)) .libPaths(c(lib, .libPaths()))
+        cat('  ', R.version.string, '\n')
+        for (p in c('ggplot2','arrow','dplyr','scattermore','zip','tidyr','patchwork')) {
+          ok <- requireNamespace(p, quietly=TRUE)
+          cat(sprintf('  %-12s %s\n', p, ifelse(ok, 'OK', 'AUSENTE')))
+        }
+        if (requireNamespace('arrow', quietly=TRUE))
+          for (cd in c('zstd','snappy'))
+            cat(sprintf('  codec %-7s %s\n', cd,
+                ifelse(tryCatch(arrow::codec_is_available(cd), error=function(e) FALSE),
+                       'OK','AUSENTE')))
+      " 2>&1
+  fi )
+
+echo
+echo "=============================================================="
+echo " Leitura do resultado:"
+echo
+echo "  * sourmash FALHA em todos os estagios, mas OK na sonda pura"
+echo "      -> conflito de interpretador. O MODULE_PYTHON sobrepoe o python"
+echo "         do modulo sourmash. Rode:  ./kamces setup"
+echo
+echo "  * sourmash FALHA tambem na sonda pura"
+echo "      -> o modulo so instala o executavel, sem a API Python. Rode:"
+echo "         ./kamces setup   (instala sourmash em py_pkgs)"
+echo
+echo "    Se ele aparecer instalado e quebrado no venv, pode remover:"
+echo "        \$KAMCES_VENV/bin/pip uninstall -y scipy"
+echo "=============================================================="

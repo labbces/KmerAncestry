@@ -1,0 +1,59 @@
+#!/bin/bash
+#$ -N kamces_inteiro
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# O CROMOSSOMO INTEIRO contra os catalogos de referencia, sem janela
+# (./kamces inteiro). Uma tarefa por cromossomo x k x scaled x conjunto; a
+# saida e um TSV com uma linha por catalogo e a contencao
+# |cromossomo ∩ catalogo| / |cromossomo|. O esboco e o do sliding - as mesmas
+# funcoes do sliding.py -, de uma janela do tamanho do cromossomo.
+#
+# Manifesto: fasta, saida, k, scaled, referencias, conjunto, rotulo, cromossomo
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+# O sourmash esboca o cromossomo (e le o .sig quando a cache falta). Nada de
+# Parquet aqui: a saida e um TSV pequeno.
+kamces_require_python sourmash
+set -euo pipefail
+
+kamces_banner "02c inteiro: o cromossomo todo, sem janela"
+# A LISTA DESTA TAREFA: o KAMCES_LISTA vem do -v de quem submeteu e vence um
+# MANIFEST herdado pelo #$ -V (ver o sliding.job, onde isso ja custou caro).
+MANIFEST="${KAMCES_LISTA:-${MANIFEST:?MANIFEST nao definido}}"
+if [ -n "${KAMCES_LISTA_LINHAS:-}" ]; then
+    _nl=$(wc -l < "$MANIFEST" 2>/dev/null || echo 0); _nl="${_nl//[^0-9]/}"
+    [ "${_nl:-0}" = "$KAMCES_LISTA_LINHAS" ] || kamces_die \
+"lista errada: $MANIFEST tem ${_nl:-0} linha(s), e quem submeteu contou $KAMCES_LISTA_LINHAS.
+  Esta tarefa leria a linha $SGE_TASK_ID de um arquivo que nao e a lista dela."
+fi
+
+FASTA=$(kamces_param "$MANIFEST" 1)
+OUT=$(kamces_param   "$MANIFEST" 2)
+K=$(kamces_param     "$MANIFEST" 3)
+SC=$(kamces_param    "$MANIFEST" 4)
+REFS=$(kamces_param_opt "$MANIFEST" 5)
+CONJ=$(kamces_param_opt "$MANIFEST" 6)
+ROT=$(kamces_param_opt  "$MANIFEST" 7)
+CROM=$(kamces_param_opt "$MANIFEST" 8)
+[ -n "$FASTA" ] || kamces_die "linha $SGE_TASK_ID vazia em $MANIFEST"
+[ -n "$REFS" ]  || kamces_die "linha $SGE_TASK_ID de $MANIFEST sem os catalogos (5a coluna)"
+
+echo " fasta : $FASTA"
+echo " saida : $OUT   (k=$K scaled=$SC)"
+echo " refs  : ${REFS//,/ }"
+[ -n "$CONJ" ] && echo " conjunto: $CONJ"
+mkdir -p "$(dirname "$OUT")"
+
+ARGS=(--fasta "$FASTA" --reference-dir "$CATALOGS_DIR" --references "$REFS"
+      --ksize "$K" --scaled "$SC" --output "$OUT" --especies $SPECIES)
+[ -n "$CONJ" ] && ARGS+=(--conjunto "$CONJ")
+[ -n "$ROT" ]  && ARGS+=(--genoma "$ROT")
+[ -n "$CROM" ] && ARGS+=(--cromossomo "$CROM")
+# A cache .npy do sliding: cheia para este (k, scaled), nenhum .sig e aberto.
+[ -n "${CACHE_NPY:-}" ] && ARGS+=(--cache-dir "$CACHE_NPY")
+
+python3 "$STAGES/inteiro.py" "${ARGS[@]}"
+echo "fim: $(date '+%F %T')"

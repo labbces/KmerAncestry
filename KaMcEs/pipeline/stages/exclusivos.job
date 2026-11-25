@@ -1,0 +1,67 @@
+#!/bin/bash
+#$ -N kamces_exclusivos
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# O catalogo EXCLUSIVO de UMA especie, num k x scaled: os hashes dela que nao
+# estao em nenhuma das outras. Uma tarefa por especie x k x scaled.
+#
+#   officinarum - robustum   = A
+#   A           - spontaneum = B
+#   B           - barberi    = officinarum_uniformizado_filtrado_exclusivos
+#
+# EM FLUXO, E NAO PELA API DO SOURMASH. O `sourmash sig subtract` carrega o
+# catalogo inteiro, ~64 bytes por hash: 18 GB em scaled 200 e mais de 70 GB em
+# scaled 50, por tarefa. O exclusivos.py faz a mesma cadeia como um merge das
+# listas ordenadas do .sig, com ~100 MB de RAM de qualquer tamanho, e o log
+# diz o tamanho depois de cada passo (o A e o B, sem grava-los).
+#
+# PRE-VOO. Antes de subtrair, a tarefa roda a cadeia de `sourmash sig
+# subtract` de verdade (com os temporarios) em assinaturas de teste e compara:
+# hashes, abundancias, md5 e o tamanho de cada passo tem de sair identicos -
+# senao a tarefa morre sem escrever nada.
+#
+# Manifesto: saida<TAB>nome<TAB>k<TAB>scaled<TAB>resumo<TAB>entrada<TAB>sub1<TAB>sub2...
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+# O sourmash e para o pre-voo: a subtracao em si nao o importa.
+kamces_require_python sourmash
+set -euo pipefail
+
+kamces_banner "catalogos exclusivos"
+STAGES="${STAGES:-$(cd "$(dirname "$0")" && pwd)}"
+MANIFEST="${KAMCES_LISTA:-${MANIFEST:?MANIFEST nao definido}}"
+if [ -n "${KAMCES_LISTA_LINHAS:-}" ]; then
+    _nl=$(wc -l < "$MANIFEST" 2>/dev/null || echo 0); _nl="${_nl//[^0-9]/}"
+    [ "${_nl:-0}" = "$KAMCES_LISTA_LINHAS" ] || kamces_die \
+"lista errada: $MANIFEST tem ${_nl:-0} linha(s), e quem submeteu contou $KAMCES_LISTA_LINHAS."
+fi
+
+SAI=$(kamces_param "$MANIFEST" 1)
+NOME=$(kamces_param "$MANIFEST" 2)
+K=$(kamces_param   "$MANIFEST" 3)
+SC=$(kamces_param  "$MANIFEST" 4)
+RES=$(kamces_param "$MANIFEST" 5)
+ENT=$(kamces_param "$MANIFEST" 6)
+[ -n "$SAI" ] && [ -n "$ENT" ] || kamces_die "linha $SGE_TASK_ID vazia ou incompleta em $MANIFEST"
+SUBS_TXT=$(kamces_param "$MANIFEST" 7-)
+IFS=$'\t' read -r -a SUBS <<< "$SUBS_TXT"
+[ "${#SUBS[@]}" -gt 0 ] || kamces_die "linha $SGE_TASK_ID sem catalogos a subtrair em $MANIFEST"
+
+echo " especie  : $(basename "$ENT")   (k=$K scaled=$SC)"
+for s in "${SUBS[@]}"; do echo "   menos  : $(basename "$s")"; done
+echo " saida    : $SAI"
+
+PRE="$(mktemp -d "${TMPDIR:-/tmp}/kamces_exclusivos.XXXXXX")"
+trap 'rm -rf "$PRE"' EXIT
+python3 "$STAGES/exclusivos.py" --confere-sourmash --tmp "$PRE" \
+    || kamces_die "o pre-voo da subtracao falhou (veja as linhas ERROR acima) - nada foi gravado"
+
+# Num ARGS, e nao em linhas continuadas: o checkflags.py so le as linhas com
+# ARGS/python3/$STAGES, e uma flag errada numa continuacao passaria batida.
+ARGS=(--entrada "$ENT" --saida "$SAI" --nome "$NOME" --ksize "$K" --resumo "$RES")
+ARGS+=(--subtrai "${SUBS[@]}")
+python3 "$STAGES/exclusivos.py" "${ARGS[@]}"
+echo "fim: $(date '+%F %T')"

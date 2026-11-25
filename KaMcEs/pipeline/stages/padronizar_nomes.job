@@ -1,0 +1,28 @@
+#!/bin/bash
+#$ -N kamces_padronizar_nomes
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# PADRONIZAR OS NOMES (./kamces padronizar-nomes): varre as arvores de saida e
+# poe no padrao os nomes de cromossomo antigos (o .part do AP85, ate 03/11).
+# Uma tarefa so. O manifesto (congelado no instantaneo) diz o modo (previa ou
+# aplicar), as raizes, os nomes do padrao, a INTEIRO_DIR e onde gravar o plano
+# e o registro - ver o stages/padronizar_nomes.py.
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+# So a biblioteca padrao: nada de pyarrow nem sourmash aqui.
+kamces_require_python
+set -euo pipefail
+
+kamces_banner "padronizar-nomes"
+STAGES="${STAGES:-$(cd "$(dirname "$0")" && pwd)}"
+MANIFEST="${KAMCES_LISTA:-${MANIFEST:?MANIFEST nao definido}}"
+echo " manifesto: $MANIFEST"
+
+# Num ARGS, e nao em linhas continuadas: o checkflags.py so le as linhas com
+# ARGS/python3/$STAGES.
+ARGS=(--manifesto "$MANIFEST")
+python3 "$STAGES/padronizar_nomes.py" "${ARGS[@]}"
+echo "fim: $(date '+%F %T')"

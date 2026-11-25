@@ -1,0 +1,59 @@
+#!/bin/bash
+#$ -N kamces_consolidar
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# Junta as PARTES de uma saida do sliding cujas janelas ja estao todas
+# calculadas. Uma tarefa por saida.
+#
+# POR QUE ISTO E UM ARRAY SEPARADO DO SLIDING
+#   Estas saidas nao tem nada a calcular - falta so concatenar. Passar pelo
+#   sliding custaria carregar os catalogos de referencia inteiros na memoria
+#   (dezenas de GB, minutos) para no fim so juntar arquivos. Aqui nenhum sketch
+#   e aberto, entao a tarefa e curta e leve: nao pede sourmash nem memoria de
+#   catalogo.
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+# So pyarrow: a concatenacao nao toca em sketch nenhum.
+kamces_require_python pyarrow
+set -euo pipefail
+
+kamces_banner "02b consolidar partes"
+# A LISTA DESTA TAREFA, e de onde ela vem.
+#
+# O `#$ -V` acima faz o qsub exportar TODO o ambiente de QUEM SUBMETEU. Quando
+# quem submete e o refazer.job, esse ambiente tem um MANIFEST proprio - o
+# manifesto IDEAL, com TUDO o que deveria existir - e ele pode vencer o
+# `-v MANIFEST=<lista de pendentes>` da linha de comando. O resultado e silencioso
+# e caro: o array tem o TAMANHO da lista de pendentes (-t 1-N) mas le as N
+# primeiras linhas do manifesto IDEAL. Refaz o que estava pronto, e nunca chega
+# ao fim da lista - foi assim que os ultimos cromossomos nunca rodaram.
+#
+# KAMCES_LISTA e um nome que o pai NAO tem, entao ele nao pode ser herdado por
+# acidente: quem o define e o -v de quem submeteu, e so ele. Tem prioridade.
+MANIFEST="${KAMCES_LISTA:-${MANIFEST:?MANIFEST nao definido}}"
+# E a confirmacao: quem submeteu diz quantas linhas a lista tinha. Se o numero
+# nao bater, esta tarefa esta lendo o arquivo errado - e melhor morrer dizendo
+# isso do que gravar um Parquet no lugar de outro.
+if [ -n "${KAMCES_LISTA_LINHAS:-}" ]; then
+    _nl=$(wc -l < "$MANIFEST" 2>/dev/null || echo 0); _nl="${_nl//[^0-9]/}"
+    [ "${_nl:-0}" = "$KAMCES_LISTA_LINHAS" ] || kamces_die \
+"lista errada: $MANIFEST tem ${_nl:-0} linha(s), e quem submeteu contou $KAMCES_LISTA_LINHAS.
+  Esta tarefa leria a linha $SGE_TASK_ID de um arquivo que nao e a lista dela."
+fi
+
+OUT=$(kamces_param   "$MANIFEST" 2)
+REFS=$(kamces_param_opt "$MANIFEST" 5)
+[ -n "$OUT" ] || kamces_die "linha $SGE_TASK_ID vazia em $MANIFEST"
+
+echo " saida : $OUT"
+[ -n "$REFS" ] && echo " refs  : ${REFS//,/ }"
+
+ARGS=(--saida "$OUT")
+[ -n "$REFS" ] && ARGS+=(--references "$REFS")
+[ "${SLIDING_NO_SORT:-}" = "1" ] && ARGS+=(--no-sort)
+
+python3 "$STAGES/consolidar.py" "${ARGS[@]}"
+echo "fim: $(date '+%F %T')"

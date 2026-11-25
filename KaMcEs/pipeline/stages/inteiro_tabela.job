@@ -1,0 +1,34 @@
+#!/bin/bash
+#$ -N kamces_inteiro_tabela
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# A TABELA do ./kamces inteiro. Roda quando o array termina (-hold_jid): junta
+# os TSV de cada tarefa - um por cromossomo x k x scaled x conjunto, em
+# INTEIRO_DIR/<conjunto>/<cromossomo>/ - na tabela unica INTEIRO_DIR/inteiro.tsv
+# e lista as saidas DESTA submissao que faltaram. Sai tambem no log, legivel:
+# por cromossomo, a contencao em cada especie.
+#
+# Manifesto de uma linha: raiz<TAB>tabela<TAB>manifesto_do_array
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+# So a biblioteca padrao: nenhum esboco e aberto aqui.
+kamces_require_python
+set -euo pipefail
+
+kamces_banner "02c inteiro: a tabela"
+STAGES="${STAGES:-$(cd "$(dirname "$0")" && pwd)}"
+MANIFEST="${KAMCES_LISTA:-${MANIFEST:?MANIFEST nao definido}}"
+RAIZ=$(kamces_param "$MANIFEST" 1)
+TAB=$(kamces_param "$MANIFEST" 2)
+DO_ARRAY=$(kamces_param_opt "$MANIFEST" 3)
+[ -n "$RAIZ" ] && [ -n "$TAB" ] || kamces_die "manifesto incompleto: $MANIFEST"
+
+# Num ARGS, e nao em linhas continuadas: o checkflags.py so le as linhas com
+# ARGS/python3/$STAGES, e uma flag errada numa continuacao passaria batida.
+ARGS=(--raiz "$RAIZ" --tabela "$TAB" --especies $SPECIES)
+[ -n "$DO_ARRAY" ] && ARGS+=(--manifesto "$DO_ARRAY")
+python3 "$STAGES/inteiro_tabela.py" "${ARGS[@]}"
+echo "fim: $(date '+%F %T')"

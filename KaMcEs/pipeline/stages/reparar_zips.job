@@ -1,0 +1,43 @@
+#!/bin/bash
+#$ -N kamces_reparar_zips
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# Fase 2 do reparo dos zips: DERIVA os scaled grossos a partir do mais fino.
+#
+# Nao ha rede aqui, e nao ha FASTQ. Um sketch scaled=50 guarda os hashes
+# menores que MAX/50; o pedaco dele abaixo de MAX/200 E, exatamente, o sketch
+# scaled=200 do mesmo dado. `sourmash sig downsample` faz esse corte. Por isso
+# a fase 1 (a cara, que le FASTQ) so precisa cuidar do scaled mais fino.
+#
+# Uma tarefa por especie: cada uma so escreve zips com o proprio prefixo, entao
+# nao ha duas tarefas disputando o mesmo arquivo.
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+kamces_require_python sourmash
+set -euo pipefail
+
+kamces_banner "reparo dos zips (downsample dos scaled grossos)"
+ESPECIE=$(kamces_param "$MANIFEST" 1)
+STAGES="${STAGES:-$(cd "$(dirname "$0")" && pwd)}"
+: "${CATALOGS_DIR:?CATALOGS_DIR nao definido - confira o config.sh}"
+ZIPS="${CATALOGS_MS_ZIPS:-$CATALOGS_DIR/zips_por_acesso}"
+[ -d "$ZIPS" ] || kamces_die "pasta de zips nao existe: $ZIPS"
+
+command -v sourmash >/dev/null 2>&1 || kamces_die \
+    "o executavel 'sourmash' nao esta no PATH. Carregue o modulo antes."
+
+echo "INFO [plano] $ESPECIE: k={$KS} scaled={$SCALEDS} em $ZIPS"
+
+# --sem-limpeza de proposito: a varredura ja apagou vazios e temporarios no no
+# de login. Deixar a limpeza aqui faria uma tarefa apagar o .parcial.zip que a
+# tarefa vizinha esta escrevendo naquele instante.
+python3 "$STAGES/reparar_zips.py" \
+    --zips-dir "$ZIPS" --species "$ESPECIE" \
+    --ks $KS --scaled $SCALEDS \
+    --derivar --sem-limpeza \
+    || kamces_die "a derivacao falhou em $ESPECIE (veja as linhas ERROR acima)"
+
+echo "fim: $(date '+%F %T')"

@@ -1,0 +1,1377 @@
+KaMcEs
+build: 2026-11-24 19:00 UTC
+
+O pipeline tem TRES estagios:
+
+  1. catalogs-ms   catalogos por especie, via manysketch
+  2. sliding       janela deslizante -> Parquet de indices e distancias
+  3. plots         graficos por cromossomo
+
+Mais o que orbita esses tres: cache, hist, filtrar, exclusivos, pintura,
+pre-rolling-mode, rolling-mode, inteiro, derivar, refazer, renomear-janelas,
+refs, doctor, status, monitorar, limpar, clean-parts, bench, bench-ms, setup.
+
+------------------------------------------- rolling-mode: as proporcoes --
+ROLLING-MODE COM AS PROPORCOES; PINTURA SO SPONTANEUM x OFFICINARUM (24/11)
+
+  [x] rolling-mode: quatro colunas novas no fim do CSV, prop_spontaneum,
+      prop_officinarum, prop_robustum, prop_barberi (spontaneum e officinarum
+      primeiro, depois o resto do SPECIES): a fracao dos votos do trecho que
+      foi para cada especie, com o denominador do vote_fraction (so as que
+      votaram; empate e NA fora). Somam 1; NA quando ninguem votou. O log diz
+      a proporcao media de cada uma. species e vote_fraction ficam
+  [x] pintura --modo moda: cada janela maior vai para a MAIOR entre
+      prop_spontaneum e prop_officinarum (escolhas do Yuri); robustum e
+      barberi nao pintam; iguais = empate (cinza), como o empate de antes.
+      O subtitulo, a regra e o rodape dizem. CSV sem as colunas prop_ e
+      recusado (rodar o rolling-mode de novo)
+  [x] o --juntar-officinarum de antes (que ninguem rodou) saiu inteiro
+  [x] testado aqui (sem R): as proporcoes no exemplo do Yuri (2 sp, 1 of,
+      empate, NA -> 0,67 e 0,33), d = 1 e sem passo; a regra da pintura linha
+      a linha em 3 larguras x 2 passos; a legenda so com sp, of e empate; o
+      CSV antigo recusado
+
+--------------------------------------------- hist: exclusivos normalizado --
+./kamces hist --exclusivos-normalizados: O ESPECTRO DOS EXCLUSIVOS DO NORMALIZADO (04/11)
+
+  [x] o hist le os {especie}_normalizado_filtrado_exclusivos_{k}_scaled{N}.sig
+      (o ./kamces exclusivos ja fazia; o hist recusava a flag): tipo
+      normalizado, filtro exclusivos (filtrado = 2 na tabela)
+  [x] --tabela: hist_kmers_{especie}_normalizado_filtrado_exclusivos_{k}_scaled{N}.tsv,
+      o nome de sempre ({catalogo}_{k}_scaled{N})
+  [x] figuras: uma por nivel (hist_kmers_normalizado_exclusivos_k{K}_sc{N}.png),
+      com a nota "exclusivos do normalizado"; --exclusivos sozinho nao muda
+  [x] --exclusivos --exclusivos-normalizados: os dois niveis numa chamada;
+      a conferencia dos .sig no disco olha os dois
+  [x] testado com .sig de mentira (k 50, scaled 500): as 4 tabelas, o
+      --so-plot com as 2 figuras e as 3 chamadas de antes iguais
+
+------------------------------------------------------ padronizar-nomes --
+./kamces padronizar-nomes: OS NOMES ANTIGOS DE CROMOSSOMO NO PADRAO (03/11)
+
+  [x] um JOB (uma tarefa) que varre todas as pastas de saida - as arvores do
+      sliding e dos graficos de todos os conjuntos (principal e validacao) e
+      as do inteiro, pre-rolling, rolling e pinturas, em qualquer
+      profundidade - e poe no padrao (o nome que o FASTA atual da) o que
+      ainda tem o .part do AP85: AP85_AP85-441.part_Chr1A ->
+      AP85_AP85-441_Chr1A. Pastas e arquivos, de baixo para cima; as .parts
+      entram pelo nome. So renomeia para um nome que um FASTA do config da;
+      .part sem FASTA fica, com aviso
+  [x] escolhas do Yuri: PREVIA primeiro (sem --aplicar, so o plano, no log e
+      em plano_<job>.tsv), depois --aplicar; figuras SO MUDAM DE NOME (titulo
+      dos PNG/SVG e nomes dentro dos zips ficam); COLISAO = o cromossomo fica
+      inteiro como esta, em todas as pastas, com aviso de onde o nome novo ja
+      existe
+  [x] na INTEIRO_DIR, a coluna cromossomo dos TSV (os da tarefa e o
+      inteiro.tsv) passa ao nome novo, linha a linha (o resto byte a byte
+      igual); a coluna fasta fica (e o arquivo usado de fato)
+  [x] contra erros: o --aplicar recusa com jobs do KaMcEs na fila (--forcar
+      passa); o job refaz o plano, confere o destino antes de cada mv, grava
+      cada passo em registro_<job>.tsv na hora e varre de novo no fim; rodar
+      de novo e seguro (nada no padrao e tocado)
+  [x] conferido numa arvore de mentira com as 8 raizes: previa sem mudar nada
+      (md5 de tudo igual), aplicar (15 renomeados, 2 TSV do inteiro, o resto
+      byte a byte igual), colisao pulada e depois resolvida, .part sem FASTA,
+      temporario oculto ignorado, fila ocupada recusada, segunda rodada sem
+      nada a fazer
+
+--------------------------------------------------- validacao em chr_valid --
+OS GENOMAS DE VALIDACAO EM $DATA/samples/chr_valid (pedido de 03/11)
+
+  [x] TODOS os cromossomos de validacao numa pasta so: of (Chr*_of.fa), sp
+      (Chr*_npXsp.fa) e AP85 (AP85-441_Chr*A.fasta). O GENOME_VALID_DIRS
+      aceita rotulo:caminho:padrao - o padrao daquele rotulo (virgula entre
+      varios) no lugar do GENOME_VALID_PADRAO; sem isso, of e sp pegariam os
+      arquivos um do outro. O par antigo rotulo:caminho continua valendo:
+        GENOME_VALID_DIRS="of:$DATA/samples/chr_valid:Chr*_of.fa sp:$DATA/samples/chr_valid:Chr*_npXsp.fa"
+        GENOME_AP85_DIR="$DATA/samples/chr_valid"
+        GENOME_AP85_PADRAO="AP85-441_Chr*A.fasta"
+      (os dois do AP85 viraram o padrao do lib/common.sh)
+  [x] o AP85 perdeu o .part: AP85_AP85-441.part_Chr1A -> AP85_AP85-441_Chr1A
+      na saida. As saidas antigas nao casam mais: o sliding e o refazer do
+      valid_AP85 as dao por ausentes. Nada foi renomeado: renomear as
+      antigas ou rodar de novo fica para o Yuri decidir
+  [x] os padroes de glob do GENOME_VALID_DIRS e dos *_PADRAO nao se expandem
+      mais contra a pasta corrente (read -a no lugar de "for x in $VAR")
+  [x] CENTROMEROS/TELOMEROS: {cromossomo} agora e o nome do FASTA, sem a
+      extensao e SEM o rotulo da validacao (Chr01_of, AP85-441_Chr1A - o
+      nome das pastas do CentIER e do tidk); {pasta_fasta} = a pasta do FASTA
+      (uma linha serve para chr_SP e chr_valid); * casa o arquivo (o CentIER
+      poe .fa_ ou .fasta_ no nome). O FASTA de cada cromossomo vai na 3a
+      coluna do manifesto da pintura (--fasta no pintura_chromdraw.py):
+        CENTROMEROS="{pasta_fasta}/Centier/{cromossomo}/*_centromere_range.txt"
+        TELOMEROS="{pasta_fasta}/tidk/{cromossomo}/{cromossomo}_telomeric_repeat_windows.tsv"
+      Pasta sem FASTA (nome antigo) ou sem arquivo: sem marca, com aviso; um
+      * que casa mais de um arquivo e erro antes da fila
+  [x] conferido: o sliding do valid_AP85 pelo driver (6 FASTA: of=2 sp=2
+      AP85=2, nomes of_Chr01_of, sp_Chr01_npXsp, AP85_AP85-441_Chr1A), o
+      fastas_de rodando de dentro da pasta dos FASTA, o par antigo, virgula,
+      par torto; a pintura com chr_valid de mentira (AP85 novo e sp com marca,
+      AP85 .part sem FASTA com aviso, * ambiguo = erro); 15 testes das funcoes
+      novas; os testes de antes do colchete e dos triangulos sem diferenca
+  [ ] no cluster: trocar as 3 linhas da validacao e as 2 das marcas no config.sh
+
+------------------------------------------- telomero / por cromossomo --
+O TELOMERO DO tidk E UM ARQUIVO POR CROMOSSOMO (pedidos de 30/10, a tarde)
+
+  [x] UM ARQUIVO POR CROMOSSOMO: CENTROMEROS e TELOMEROS aceitam
+      {cromossomo} no caminho, trocado pelo nome da pasta do cromossomo
+      (Chr01_Hap1). O caminho do Yuri:
+        $DATA/samples/chr_SP/Centier/{cromossomo}/{cromossomo}.fasta_centromere_range.txt
+      (o CentIER poe o nome do FASTA inteiro, com a extensao, no nome do
+      arquivo - conferir com um ls). Cromossomo sem arquivo: sem marca, com
+      aviso. O ./kamces le o arquivo de cada cromossomo do manifesto antes da
+      fila e diz quantos achou e quais faltam; nenhum achado e erro so quando
+      o caminho veio do comando (o do config.sh pode ser de outro genoma)
+  [x] O TELOMERO (tidk search, TTTAGGG; a funcao certa, confirmado com o
+      codigo do tidk): cada janela com TELOMEROS_MIN (100, escolha do Yuri) ou
+      mais repeticoes, somando as duas fitas, vira um TRIANGULO PRETO A
+      ESQUERDA de cada barra (estilo e cor escolhidos pelo Yuri numa previa
+      de tres: pontas com dado, triangulos, perfil): nas pontas, o telomero;
+      no meio, repeticao telomerica interna. Fora da barra, como o colchete do
+      centromero do outro lado; as pontas pretas do chromDraw continuam so
+      desenho. O TSV: id, window (o FIM da janela), forward_repeat_number,
+      reverse_repeat_number (TAB; virgula tambem). Registro sem linha: sem
+      marca, com aviso; sem janela acima do corte: o rodape diz
+  [x] --telomeros no comando (por cima do TELOMEROS do config.sh; "" desliga),
+      como o --centromeros; so na --modo moda
+  [x] a legenda das marcas (centromero, telomero) numa segunda linha, embaixo
+      das cores
+  [x] conferido: 50 triangulos e 40 colchetes na posicao do eixo, a 4,25
+      unidades da borda, o resto do SVG identico ao de sem marca; 20 testes do
+      leitor do tidk (TAB, virgula, ordem trocada, cabecalho errado, valor
+      errado, vazio); driver com {cromossomo} achando 1 de 2 cromossomos,
+      nenhum (comando: erro; config: aviso), TELOMEROS_MIN errado, TSV com
+      defeito, --modo janela; Python 3.11 e 3.13
+  [ ] rodar no cluster com os arquivos de verdade: --sample 1
+
+------------------------------------------------------ centromero --
+O CENTROMERO DO CentIER NAS PINTURAS DA MODA (pedido de 30/10)
+
+  [x] o intervalo do CentIER (github.com/simon19891216/CentIER) vira um
+      COLCHETE FINO A DIREITA DE CADA BARRA, do inicio ao fim, FORA da barra
+      (a 4,25 unidades da borda): a pintura da ancestralidade nao e coberta.
+      Estilo escolhido pelo Yuri entre quatro (colchete, faixa atras das
+      barras, triangulos, traco no eixo), vistos numa previa. Mais um item na
+      legenda ("centromero (CentIER)") e uma frase no rodape com o intervalo
+      em Mb e o nome do arquivo. Vale para d = 1 e sem passo
+  [x] o arquivo: o <genoma>_centromere_range.txt (sem cabecalho; cromossomo,
+      inicio, fim, em pb - o formato esta no centIER.py, o README dele nao
+      diz). Nomes iguais aos record_id (o Yuri confirmou); todas as linhas do
+      registro viram colchete (--mul_cents); registro sem linha fica sem
+      marca, com aviso; o que passa do fim da barra e cortado nela, com aviso.
+      So o intervalo (o nucleo do _monomer_in_centromere.txt fica de fora,
+      escolha do Yuri)
+  [x] CENTROMEROS no config.sh (padrao, vazio = sem marca) e
+      ./kamces pintura --modo moda --centromeros <arquivo> por cima (escolha
+      do Yuri: os dois); --centromeros "" desliga numa execucao. O arquivo e
+      lido antes da fila (pintura_chromdraw.py --conferir); o driver mostra
+      quantos intervalos e quais nomes achou, e avisa quando a rodada tem mais
+      de um genoma
+  [x] conferido: 40 colchetes na posicao do eixo (diferenca maxima 0,014
+      unidade), o resto do SVG identico ao de sem centromero; driver, fila de
+      mentira e chromDraw de verdade (C++), com config, --centromeros,
+      --centromeros "", arquivo ruim (2 colunas, numero com ponto, vazio),
+      arquivo que nao existe e --modo janela
+  [ ] rodar no cluster com o arquivo de verdade: --sample 1 e conferir uma figura
+
+------------------------------------------------ pintura sem agrupar --
+A PINTURA DA MODA SEM AGRUPAMENTO, COM A PROPORCAO NO d = 1 E O EIXO EM Mb
+(pedidos de 29/10, a noite)
+
+  [x] NADA E AGRUPADO: saiu o limite de 2.000 faixas por barra (uma decisao
+      tomada sem perguntar, desfeita). Todo bloco e desenhado; so blocos
+      vizinhos com exatamente a mesma cor viram um retangulo so (o desenho e
+      o mesmo). Custo medido aqui: 5 mil blocos por barra ~3 s por figura de
+      5 barras, 20 mil ~1 min, 100 mil ~30 min
+  [x] d = 1, A PROPORCAO NA LARGURA ("meio a meio", ideia do Yuri): cada ponto
+      da barra e dividido na largura pela proporcao das ESPECIES entre as
+      janelas maiores que passam por ele (60% spontaneum e 40% barberi = 60%
+      roxo e 40% vermelho, na ordem da legenda). A transicao vira uma diagonal
+      do tamanho da janela maior. Empate e NA ficam fora da proporcao (escolha
+      do Yuri): ponto sem especie = cinza se ha empate, branco se so NA.
+      Substitui, no d = 1, a pintura "em volta do centro"
+  [x] desenhada no SVG, dentro da barra que o chromDraw desenhou (escolha do
+      Yuri: o chromDraw so pinta blocos solidos). A proporcao e a de cada
+      passo do sliding; entre dois passos, uma reta; so saem os pontos que
+      caem exatamente na reta. Conferido contra a contagem direta das janelas
+      maiores em 8.445 trechos de composicao e 16.894 bordas (0 diferencas)
+  [x] EIXO Y em Mb em todas as figuras (d = 1 e sem passo), ao lado da
+      primeira barra: marcas a cada 1, 2 ou 5 x 10^n pb, umas 10 por barra
+      (10 Mb num cromossomo de ~100 Mb)
+  [x] os trechos de composicao ficam em arrays: 5 barras de 1 milhao de linhas
+      (dado sorteado, o pior caso) em ~40 s e ~600 MB; SVG de 68 MB nesse caso
+  [ ] rodar no cluster: ./kamces pintura --modo moda --sample 1
+
+------------------------------------------------- chromDraw / sem passo --
+A PINTURA DA MODA NO chromDraw, O ROLLING-MODE SEM PASSO E A PASTA DAS
+PINTURAS (pedidos de 29/10, a tarde)
+
+  [x] AS PINTURAS EM $DATA/pintura/<conjunto>/ (PINTURA_DIR, padrao no
+      lib/common.sh: o config.sh nao precisa mudar). Vale para os tres modos
+      (janela, faixa e moda). As antigas ficam onde estavam, em
+      <graficos>/pintura, e o driver avisa
+  [x] ./kamces rolling-mode --sem-passo: BLOCOS de w janelas lado a lado,
+      sem sobreposicao (d = w). O resto do fim: com menos de w/2 janelas
+      entra no ultimo bloco; com w/2 ou mais vira um bloco proprio (com
+      --porcentagem o w e arredondado para impar, e juntar sempre dobrava o
+      ultimo bloco em metade dos registros; a 50%, alguns viravam um bloco
+      so). Todo bloco tem de w/2 a 1,5w janelas. Nome _w5_d5 / _w5pct_d5pct;
+      colunas w (quantas janelas o bloco junta) e d (o w do registro)
+  [x] o rolling_mode.py ganhou trechos() e decide(): d = 1 e sem passo sao a
+      mesma conta sobre trechos diferentes. Os 25 CSV de d = 1 do teste sairam
+      byte a byte iguais aos de antes; o sem passo bate com a regra escrita
+      por extenso em 335.221 trechos sorteados e nos CSV de verdade (Np-X Chr01
+      a 5-50%, AP85 Chr1A com w = 3, 11, 101)
+  [x] A PINTURA DA MODA AGORA E DO chromDraw (Bioconductor 3.23, versao
+      2.42.0; Janecka e Lysak): stages/pintura_chromdraw.py monta a entrada do
+      pacote (o formato de texto KARYOTYPE/CHR/BLOCK da vinheta) e acaba o
+      SVG; stages/chromdraw.R chama chromDraw::chromDraw(argc, argv) para cada
+      figura. Uma barra (um "cromossomo") por largura da moda, ate 5 por
+      figura; d = 1 e sem passo em figuras separadas. Saida em SVG; PNG junto
+      se o pacote rsvg estiver no R_ENV_DIR. O pintura_moda.R (ggplot, em
+      colunas) saiu
+  [x] O TRECHO DE CADA JANELA MAIOR NA BARRA: d = 1, do meio do caminho ate
+      o centro da anterior ao meio do caminho ate o da seguinte (cada ponto
+      com uma resposta so; a fronteira no lugar - no d = 1 isto foi trocado
+      pela proporcao na largura, acima); sem passo, o proprio trecho
+      do bloco. As pontas com a cor da primeira e da ultima. Conferido: o
+      centro de cada janela maior cai num trecho da cor dela, e o centro de
+      cada janela da tabela cai no trecho do seu bloco
+  [x] O ACABAMENTO: sem a linha preta entre blocos (com w pequeno, centenas
+      de blocos viravam listras pretas); ficam as pontas, o contorno de cada
+      barra e os nomes. Titulo, legenda (so as categorias presentes; branco =
+      sem dado) e o w de cada barra em janelas e Mb. (O limite de 2.000 faixas
+      por barra que estava aqui saiu: ver acima)
+  [x] os CSV sao lidos em fluxo, um registro por vez: 5 barras de 1 milhao de
+      linhas em 14 s e ~150 MB
+  [x] testado com o codigo C++ do proprio chromDraw 2.42.0 compilado aqui
+      (fonte: github.com/bioc/chromDraw, RELEASE_3_23), com o mesmo argv que
+      o pacote recebe: Np-X Chr01 (4 registros) e AP85 Chr1A, d = 1 e sem
+      passo, NA, especie fora da paleta, CSV com cabecalho errado, filtro de
+      janela e de scaled, chromDraw ausente (a entrada fica guardada e a
+      tarefa termina com erro); o driver e o pintura.job pela fila de mentira
+  [ ] INSTALAR O chromDraw no R_ENV_DIR, uma vez (os dois comandos estao no
+      README, secao da pintura da moda, e na mensagem de erro do chromdraw.R)
+  [ ] o chromdraw.R nao rodou (sem R aqui): rodar no cluster
+      ./kamces pintura --modo moda --sample 1
+
+-------------------------------------------------------- rolling-mode --
+A MODA MOVEL DAS VENCEDORAS (./kamces rolling-mode) E A PINTURA DELA
+(./kamces pintura --modo moda)
+
+  O QUE FALTAVA. Uma janela de 1 Mb sozinha e ruidosa: no AP85 Chr1A, que e
+  S. spontaneum puro, 15% das janelas de k=19 saem barberi. A moda movel junta
+  w janelas vizinhas da tabela do pre-rolling-mode e da a janela maior a
+  especie mais votada; com varios w de uma vez, ve-se a partir de que largura
+  os blocos param de mudar.
+
+  [x] stages/rolling_mode.py + .job, e o subcomando no driver. Le os CSV do
+      pre-rolling-mode (os mesmos eixos e o --sample); todas as janelas do
+      sliding que estiverem la entram, cada uma na sua subpasta. Um CSV por w,
+      em ROLLING_DIR/<conjunto>/<cromossomo>/w<W>_d<D>/, com o nome do CSV de
+      entrada sem o _w<W>_d<D> e com _rolling_mode_w<w>_d1
+  [x] --w e a largura da MODA, em janelas da tabela, impar (o driver recusa
+      par antes do qsub); varias de uma vez. --porcentagem: --w vira % das
+      janelas DE CADA REGISTRO (1 a 100), w = o impar mais proximo (no meio
+      do caminho, o menor), nunca mais que n. O w usado vai numa coluna: no
+      Np-X Chr01, 5% da 4.305, 4.563, 5.109 e 5.129 nos quatro registros
+  [x] PASSO d = 1, sempre (decisao de 29/10): a primeira janela maior comeca
+      na primeira janela e a ultima termina na ultima, entao nenhum trecho
+      fica sem pintura. O --d e recusado
+  [x] a moda anda dentro de cada registro do FASTA: nunca junta o fim de um
+      haplotipo com o comeco do outro
+  [x] QUEM VOTA: as janelas com especie; "empate" e NA nao votam. EMPATE NA
+      MODA (com quatro especies o w impar nao impede: [A, A, B, B, C]): vale
+      a janela do centro, se estiver entre as empatadas; se nao, "empate".
+      Nenhum voto: "empate" se houver janela empatada, NA se so houver
+      janela sem hash. Assim w = 1 devolve a entrada
+  [x] colunas: window_id (record_id_start_end), record_id, ksize, scaled, w,
+      d, start, end (o inicio da primeira janela e o fim da ultima), species
+      e vote_fraction (a fracao dos votos da mais votada)
+  [x] a conta por soma acumulada (numpy), uma passada por especie: o Np-X
+      Chr01 inteiro (382.140 janelas, cinco larguras) em ~6 s
+  [x] conferido: a conta vetorizada igual a forca bruta em 3.000 casos
+      sorteados (empate, NA, nenhuma especie, empate na moda); w = 1
+      identico a entrada no AP85 Chr1A (113.474 janelas) e no Np-X Chr01
+      (382.140), sem uma diferenca; w = 11 contra a forca bruta nos CSV de
+      verdade, sem diferenca; todo registro comeca na primeira janela e
+      termina na ultima, com n - w + 1 linhas
+  [x] O QUE O w FAZ COM UM BLOCO (duas especies, sem ruido): a janela maior
+      sai A exatamente quando a janela do centro dela esta no bloco, se o
+      bloco tiver pelo menos (w+1)/2 janelas; um bloco menor some. O w nao
+      borra a fronteira: decide o menor bloco que sobrevive. Conferido em
+      20.000 casos sorteados
+  [x] resultado no teste (k=19, sc=500, janela de 1 Mb, passo 1 kb): no AP85
+      Chr1A o ruido some ja em 5% (spontaneum 100% de 5% a 50%, a vencedora
+      com 84% dos votos, mediana); no Np-X Chr01 barberi vai de 40,7% (a
+      entrada) a 32,5% (5%), 29,3% (10%), 16,2% (20%), 5,8% (30%) e 0% (50%)
+  [x] (ja substituido pelo chromDraw, acima) stages/pintura_moda.R e o
+      --modo moda da pintura: uma figura por
+      cromossomo x registro x k x scaled x janela do sliding, uma trilha por
+      largura da moda, ate 5 por figura (mais viram _2, _3, ...). Aqui --w/--d
+      sao a janela do sliding, como nos outros modos (sem eles, todas);
+      --metricas e recusado (a moda e da contencao)
+  [x] CADA JANELA MAIOR NA COLUNA DO SEU CENTRO, como na pintura janela a
+      janela, e as pontas com a cor da primeira e da ultima janela maior.
+      Pintar cada janela maior na extensao inteira, empilhando as
+      sobrepostas, borrava as fronteiras em rampas de w janelas (e ate w = 1,
+      porque a janela de 1 Mb anda de 1 kb em 1 kb). Assim w = 1 reproduz a
+      pintura da contencao. A coluna nunca e mais estreita que o passo do
+      sliding (registro curto nao sai listrado)
+  [x] ROLLING_DIR tem padrao no lib/common.sh ($DATA/rolling_mode): o seu
+      config.sh nao precisa mudar. Fora das arvores do sliding, pelo mesmo
+      motivo do PRE_ROLLING_DIR
+  [-] (o pintura_moda.R saiu: a pintura da moda agora e do chromDraw, acima)
+  [ ] rodar o rolling-mode uma vez no cluster (--local, num qlogin)
+
+---------------------------------------------------- pre-rolling-mode --
+UMA JANELA POR LINHA, COM A ESPECIE VENCEDORA (./kamces pre-rolling-mode)
+
+  O QUE FALTAVA. O .parquet do sliding tem uma linha por janela x catalogo
+  (quatro por janela) e 33 colunas. Para a analise seguinte - a moda movel,
+  que olha a sequencia de vencedoras ao longo do cromossomo - basta uma linha
+  por janela, com a especie que ganhou.
+
+  [x] stages/pre_rolling_mode.py + .job, e o subcomando no driver. Um CSV por
+      .parquet, com o mesmo nome, em PRE_ROLLING_DIR/<conjunto>/<cromossomo>/.
+      Colunas: record_id, window_size, step, ksize, scaled (o common_scaled),
+      start, end (start_1based, end_1based), window_containment_in_reference
+      (a da vencedora) e species (a raiz do nome do catalogo, pela especie_de
+      do inteiro.py: barberi_normalizado -> barberi)
+  [x] AS REGRAS DA VENCEDORA SAO AS DA PINTURA, para a analise bater com a
+      figura: "empate" quando duas ou mais dividem exatamente o maximo (2,8%
+      das janelas do AP85 Chr1A em k=19, janela de 1 Mb; 1,1% em k=31; 0,5% em
+      k=50), NA quando a janela nao tem hash (a contencao vai como esta no
+      Parquet)
+  [x] os eixos, a janela (--w/--d) e o --sample sao os do plots e da pintura;
+      --ks e --scaleds escolhem pelo nome do arquivo; --local roda aqui, sem
+      fila, como no inteiro
+  [x] PRE_ROLLING_DIR tem padrao no lib/common.sh ($DATA/pre_rolling_mode): o
+      seu config.sh nao precisa mudar. Fica FORA das arvores do sliding de
+      proposito: la, o ./kamces limpar apaga todo CSV que tenha o .parquet ao
+      lado
+  [x] uma janela sem a linha de algum catalogo (Parquet truncado ou
+      duplicado) faz o ARQUIVO ser recusado; os outros da pasta seguem, e a
+      tarefa termina com erro. O CSV e escrito num temporario e renomeado no
+      fim
+  [x] conferido nos Parquet de verdade do AP85 Chr1A (k=19, 31 e 50; 113.474
+      janelas cada) e do Np-X Chr01 (k=19, quatro registros, 382.140 janelas)
+      contra uma conta feita a parte, em SQL: a mesma especie, a mesma
+      contencao e as mesmas colunas em todas as janelas. E nos casos de borda
+      (empate, janela sem hash, NaN, arquivo truncado, arquivo com catalogo
+      repetido, janela de outro tamanho na mesma pasta). Aqui o pyarrow foi
+      substituido por um leitor via DuckDB; no cluster roda o de verdade
+  [ ] rodar uma vez no cluster (--local, num qlogin) e abrir um CSV no R
+
+------------------------------------------------------------- memoria --
+A CACHE DOS CATALOGOS (./kamces cache)
+
+  O QUE ESTAVA ACONTECENDO. Carregar um catalogo pela API do sourmash custa,
+  medido de ponta a ponta com os quatro catalogos: 64 bytes por hash de PICO.
+  Em scaled=50 os quatro catalogos somam 1,2 bilhao de hashes - 71 GB por
+  tarefa. O log do Yuri dizia 68,8 bytes/hash: a conta fecha. Varias tarefas
+  no mesmo no, cada uma pagando isso, e o no morre.
+
+  O pico nao e dos arrays (esses custam 12-16 bytes/hash): e do dict que o
+  sourmash entrega em .hashes, mais as copias que se faziam dele.
+
+  [x] AS DUAS LISTAS QUE O ORIENTADOR APONTOU, REMOVIDAS. `list(items())` e
+      `list(raw_hashes)` materializavam uma tupla por hash so para alimentar o
+      np.fromiter. Agora o fromiter le o dict direto, em duas passadas (a ordem
+      de iteracao de um dict e estavel desde o 3.7, e ninguem escreve nele no
+      meio). Medido: pico de 64 -> 49 bytes/hash, ou 71 -> 55 GB em scaled=50
+  [x] CACHE .npy COM mmap, que e o que resolve de verdade. Cada
+      (rotulo, k, scaled) e gravado uma vez como dois .npy ordenados mais um
+      .json. Dai em diante a tarefa abre com np.load(mmap_mode="r"):
+        - nao existe dict: o pico de carga desaparece (~0 privado por tarefa)
+        - nao existe copia: os arrays ficam no page cache e TODAS as tarefas do
+          mesmo no enxergam as MESMAS paginas fisicas. Dez tarefas com o mesmo
+          catalogo custam um catalogo
+        - as somas (total_weight, squared_weight_sum) vao no .json, entao a
+          tarefa nem le os dados para comecar
+      Medido: abrir os quatro catalogos por mmap custou +0,1 MB privados.
+      Em scaled=50: 13,4 GB de paginas compartilhadas por NO, contra 71 GB
+      por TAREFA
+  [x] CORRIGIDO, e foi o Yuri que achou pelo raciocinio: o `sourmash =
+      import_sourmash()` tinha ficado DENTRO do ramo do .sig. Na via da cache o
+      nome nunca era atribuido - e ele e usado no laco que esboca CADA JANELA.
+      A tarefa morreria de UnboundLocalError na primeira janela, depois de
+      mapear o catalogo e conferir a retomada. O py_compile passa: nao e erro
+      de sintaxe.
+      A cache e dos CATALOGOS de referencia, que sao fixos. As JANELAS mudam a
+      cada passo e continuam sendo esbocadas pelo sourmash - ele e necessario
+      sempre, e agora o import vem antes de tudo (falha cedo, em vez de na
+      primeira janela)
+  [x] stages/checkvars.py: pre-voo que acha nome atribuido em SO UM ramo de um
+      if e usado depois dele. Roda no submit() e no refazer, junto com o
+      checkflags e o checkr. Achou dois falsos positivos de partida - parametro
+      de funcao reatribuido dentro do if, e nome religado por um `for`
+      posterior - e os dois entraram como excecao entendida, nao como ruido a
+      ignorar
+  [x] teste de ponta a ponta da via da cache: run_pipeline INTEIRO num FASTA de
+      300 pb, com sourmash de mentira (o lado da janela usa so
+      seq_to_hashes) e saida em .csv (sem pyarrow). 5 janelas x 2 referencias =
+      10 linhas, 33 colunas, contencao entre 0,4 e 0,6 como esperado. Era este
+      o teste que faltava: o anterior exercitava a funcao nova isolada, e por
+      isso nao passava pelo laco das janelas
+  [x] as metricas saem IDENTICAS bit a bit pela cache: 7.500 valores (500
+      janelas x 14 metricas x 4 referencias) sem uma diferenca. Os pesos vao
+      em float32, exato para abundancia ate 2^24; acima disso a cache grava
+      float64 sozinha e diz isso no .json
+  [x] a cache e TUDO OU NADA: meia cache daria o pico do sourmash de qualquer
+      jeito e misturaria dois caminhos de codigo onde o numero tem de ser igual
+  [x] validade por tamanho e mtime do .sig, mais a versao do formato: se o
+      .sig mudar, aquela entrada e ignorada e refeita. A cache nao pode ser o
+      motivo de um numero errado
+  [x] escrita atomica (temporario com o pid + os.replace), e o .json entra
+      POR ULTIMO - enquanto ele nao esta la, a cache nao existe. Duas tarefas
+      gravando a mesma entrada perdem trabalho, nunca corrompem
+  [x] ./kamces cache [--normal|--uniform|--all] [--ks] [--scaleds] [--refazer]
+      enche a cache ANTES do array pesado, com -tc 2 por padrao: o pico do
+      sourmash acontece poucas vezes e sob controle, em vez de doze vezes
+      juntas dentro do sliding. Depois dele nenhuma tarefa do sliding abre .sig
+  [x] o sliding grava a cache sozinho quando ela falta, entao esquecer o
+      ./kamces cache custa a primeira corrida, nao a correcao
+  [x] `_solta_memoria()` (gc + malloc_trim) depois da carga: o gc.collect()
+      sozinho nao devolvia a arena ao sistema, e a memoria do dict continuava
+      contando como residente pelas HORAS de varredura seguintes - era isso que
+      os vizinhos no mesmo no enxergavam
+  [x] o log agora diz "RSS agora" E "pico da carga". Antes imprimia so o pico
+      (ru_maxrss) chamando de "RSS do processo", o que fazia a varredura
+      parecer 10x mais pesada do que e
+  [x] --sem-cache desliga as duas direcoes; CACHE_NPY="" no config tambem
+  [x] CUSTO EM DISCO: 12 bytes por hash. So o scaled 500 nos 3 k sao 4 GB; os
+      quatro scaleds nos 3 k, 74 GB por conjunto de referencias. Encha por
+      demanda (--scaleds 500 primeiro) em vez de tudo de uma vez
+
+--------------------------------------------------------------------- 1 --
+CATALOGOS (catalogs-ms)
+
+  [x] uma tarefa por ACESSO, nao por especie: 78 tarefas em vez de 4
+  [x] por acesso: baixa os 2 mates -> manysketch -> apaga os FASTQ. O pico
+      de disco e um par de FASTQ, nunca a especie inteira
+  [x] ESBOÇA SO O SCALED MAIS FINO; os grossos saem por downsample depois do
+      merge. 234 chamadas de manysketch em vez de 936, 1 zip por (acesso, k)
+      em vez de 4. Merge e downsample comutam, entao o resultado e identico
+      hash a hash. MS_TODOS_SCALED=1 volta ao antigo
+  [x] -tc dimensionado pelo TETO_DISCO_GB (planejar_disco.py), com os
+      tamanhos reais do SraRunTable
+  [x] MAX_JOBS passou de 8 para 12. E o -tc PEDIDO; quem decide quantas de
+      fato rodam juntas e o MEM_FREE (24G), porque uma tarefa do sliding
+      carrega os catalogos inteiros na memoria - no scaled 200 foram ~20 GB de
+      RSS para 299 milhoes de hashes. O escalonador espaca as tarefas conforme
+      os nos aguentarem, em vez de deixar 12 brigarem por RAM
+  [x] a senha vai para um .netrc modo 600, nunca para o argv
+  [x] retomada exata: acesso com zip que ABRE e pulado sem baixar nada
+  [x] --inventario / --detalhe: o estado de cada acesso, lendo o disco
+  [x] --reparar: varre os zips, apaga vazio/truncado/temporario morto e
+      refaz so o scaled mais fino que faltar
+  [x] --so-merge --all --uniforme
+        --all      catalogo com todos os acessos
+        --uniforme subconjunto de profundidade equivalente a spontaneum,
+                   escolhido por soma-de-subconjunto EXATA (uniformizar.py),
+                   gravado com o sufixo _uniformizado
+  [x] PRE-VOO no merge: confere os dois conjuntos e todos os k antes de
+      fundir a primeira combinacao
+  [x] APAGAR_ZIPS so age se a corrida fez --uniforme E todas as saidas de
+      --all estao em disco. APAGAR_ZIPS=sempre pula as conferencias
+
+-------------------------------------------------------------- os eixos --
+DOIS EIXOS INDEPENDENTES
+
+  1) QUAIS CATALOGOS sao a referencia  (sliding, plots, pintura, hist, refs)
+       --normal   {especie}                 completos
+       --uniform  {especie}_uniformizado    profundidade = spontaneum
+       --all      os dois  (padrao)
+
+  2) QUAIS CROMOSSOMOS sao a consulta  (sliding, plots, pintura)
+       --genomas principal   os hibridos do GENOME_DIR  (padrao)
+       --genomas validacao   os cromossomos de officinarum e spontaneum, de
+                             identidade CONHECIDA - a conferencia do metodo
+       --genomas ambos       os dois
+
+  [x] as QUATRO combinacoes tem pastas separadas: INDEXES_DIR, _uniformizado,
+      _valid e _valid_uniformizado (e o mesmo nos graficos)
+  [x] o log diz quantos FASTA de CADA rotulo: "validacao: 23 FASTA (of=13
+      sp=10)". So o total era um numero cego - com a contagem por rotulo
+      voce ve na hora que uma pasta tem arquivo a mais do que espera
+  [x] DOIS FASTA COM O MESMO NOME DE SAIDA agora abortam dizendo QUAIS sao:
+      uma pasta com Chr01.fa e Chr01.fa.gz (ou .fa e .fasta) colapsa no mesmo
+      nome e as duas tarefas escreveriam o MESMO Parquet. Antes a mensagem
+      mostrava so o caminho de saida - inutil para achar a causa
+  [x] GENOME_VALID_DIRS traz pares rotulo:caminho. O rotulo vira PREFIXO do
+      nome na saida (of_Chr01, sp_Chr01): os dois conjuntos tem Chr01..Chr10
+      com o MESMO nome, e sem o prefixo uma tarefa sobrescreveria a outra
+  [x] o padrao do eixo 2 e SO o principal: a validacao e uma conferencia
+      pontual, nao algo para dobrar toda submissao sem voce pedir
+  [x] os rotulos de referencia sao resolvidos contra o disco NA SUBMISSAO e
+      vao no manifesto (5a coluna), congelados no instantaneo
+  [x] uniform: spontaneum entra na sua unica versao (ele E a referencia de
+      profundidade e nao tem _uniformizado)
+  [x] a cor de cada especie sai da RAIZ do nome, entao e a mesma nas quatro
+      combinacoes (plots.R e pintura.R)
+  [x] CORRIGIDO um erro de PARSE que eu introduzi junto com essa mudanca:
+      switch(vr, "" = "", ...) - em R um argumento de NOME VAZIO nao compila
+      ("tentativa de usar um nome de variavel com comprimento zero") e o .R
+      inteiro deixa de carregar. Estava no plots.R e no pintura.R
+  [x] stages/checkr.py: pre-voo dos .R (nome de argumento vazio, delimitador
+      desbalanceado, aspas nao fechada). O plots, o pintura e o hist rodam
+      isso ANTES do qsub - o erro custava um array inteiro para aparecer
+
+REMOVIDO: ./kamces validar
+
+  A validacao deixou de ser um CATALOGO (officinarum_valid) e passou a ser um
+  CONJUNTO DE CROMOSSOMOS de consulta. Nao ha mais o que fundir por
+  cromossomo: o merge_validacao.py e o validar.job sairam, e o hist perdeu a
+  grade de validacao (sobraram duas: especies e uniformizado).
+
+--------------------------------------------------------------------- 2 --
+SLIDING
+
+  [x] janela deslizante -> Parquet, escrito em partes, com retomada
+  [x] METRICAS: contencao (janela em referencia, referencia em janela e
+      max), jaccard, cosseno e bray-curtis - indice E distancia
+  [x] SORENSEN-DICE REMOVIDO
+  [x] CORRIGIDO, e era o que travava a recuperacao: quando TODAS as janelas ja
+      estavam calculadas, o sliding dizia "nada a acrescentar" e saia com
+      return 0 ANTES de consolidar. Se o trabalho estava nas PARTES, o
+      .parquet final nunca era gravado - e entao:
+        - o cromossomo parecia FALTANDO (nao ha arquivo final)
+        - o checar_sliding classificava RESTO (partes sem final), que e ruim
+          mas NAO apagavel, e mandava para a lista de pendentes
+        - o refazer re-submetia, a tarefa carregava as referencias (no caso do
+          Yuri, 299 milhoes de hashes, ~20 GB de RSS, 8 minutos), lia as
+          partes, dizia "nada a acrescentar" e saia sem gravar
+        - em looping, para sempre, sem nunca produzir o arquivo
+      Agora esse ramo CONSOLIDA antes de retornar. Nenhum dado se perdeu: as
+      janelas estavam todas nas partes; faltava so juntar
+  [x] CORRIGIDO: TODA linha de log saia EM DOBRO. O ProgressLogger escreve no
+      stdout e no stderr de proposito (para a linha aparecer onde voce olhar),
+      mas o sliding.job usa `#$ -j y` e o SGE aponta o .o e o .e para o MESMO
+      arquivo - as duas copias caiam no mesmo lugar. Num terminal era igual
+      (stdout e stderr sao o mesmo tty). Agora, se os dois descritores sao o
+      mesmo arquivo (dev, inode), escreve uma vez; se sao arquivos separados,
+      continua escrevendo nos dois
+  [x] nomenclatura <cromossomo>_k<k>_sc<scaled>
+  [x] ./kamces refazer REFEITO. O antigo olhava so o INDEXES_DIR e montava o
+      manifesto por conta propria - sem a coluna de referencias. Era o jeito
+      exato de refazer a arvore "uniformizado" comparando contra os catalogos
+      NORMAIS, e de deixar 400 tarefas perdidas nas outras tres arvores.
+      Agora:
+        - confere as QUATRO arvores (genoma x catalogo) por padrao
+        - o manifesto ideal sai da MESMA funcao que o sliding usa, entao a
+          lista que se refaz e exatamente a lista que se produz
+        - roda como JOB (milhares de rodapes de Parquet para abrir no
+          /Storage nao e servico de no de login)
+        - APAGA o que esta vazio, ilegivel, curto ou estranho, e as pastas
+          .parts orfas (--sem-apagar desliga)
+        - da o qsub do array do sliding sozinho: o tamanho do array so se
+          sabe depois de conferir, e o SGE precisa dele na submissao
+  [x] stages/checar_sliding.py com TRES NIVEIS de conferencia, sendo o padrao
+      o mais preciso. Onze estados: OK / AUSENTE / VAZIO / ILEGIVEL / RESTO /
+      ESQUEMA / ESTRANHO / PARAMETRO / INCOMPLETO / DUPLICADO / BURACO / CURTO
+        --rapido   so o RODAPE do Parquet - numero de linhas, conjunto de
+                   colunas e as estatisticas min/max. De graca, e ja pega
+                   ILEGIVEL, ESQUEMA, ESTRANHO e PARAMETRO (arquivo escrito
+                   com outro step/w/k/scaled, ou com esses valores VARIANDO
+                   dentro dele, que e a assinatura de arquivo costurado de
+                   duas corridas)
+        --funda    mais record_id e start_1based. A pergunta deixa de ser "o
+                   total de linhas fecha?" e passa a ser "CADA janela tem uma
+                   linha por referencia, e os inicios avancam de step em step
+                   sem furo?" -> INCOMPLETO, DUPLICADO, BURACO, com o endereco
+                   da janela errada no relatorio
+        (padrao)   mais os COMPRIMENTOS DOS FASTA, que dao o numero EXATO de
+                   janelas de cada cromossomo
+  [x] O PONTO CEGO DO MELHOR IRMAO, FECHADO. O CURTO era detectado comparando
+      com o maior arquivo do mesmo cromossomo; se TODOS estivessem curtos pela
+      mesma quantidade, concordavam entre si e nada era sinalizado. Agora o
+      esperado sai do FASTA: soma de 1 + (comprimento - w) // step por
+      registro, a mesma conta do sliding. No teste com os 12 arquivos de um
+      cromossomo truncados igualmente: melhor irmao diz OK=12, o FASTA diz
+      CURTO=12. Ler comprimento nao monta k-mer nem guarda sequencia - e
+      varredura de bytes - e o resultado fica em cache com tamanho, mtime, w e
+      step na chave, entao e pago uma vez e se invalida sozinho
+  [x] CORRIGIDO O PIOR DEFEITO DESTA SERIE: o array do sliding podia ler o
+      manifesto ERRADO. Os .job tem `#$ -V`, que faz o qsub exportar TODO o
+      ambiente de quem submete. Quem submete o array e o refazer.job, que roda
+      com um MANIFEST proprio - o manifesto IDEAL, com tudo o que deveria
+      existir. Esse MANIFEST herdado podia vencer o `-v MANIFEST=<pendentes>`
+      da linha de comando, e o resultado era silencioso:
+        - o array tinha o TAMANHO da lista de pendentes (-t 1-N)
+        - mas cada tarefa lia a linha N do manifesto IDEAL
+      Ou seja: refazia o que ja estava pronto (dai as centenas de tarefas que
+      "so consolidaram") e NUNCA chegava ao fim da lista - foi por isso que os
+      ultimos cromossomos nunca rodaram, e por isso que o indice 325 de um
+      array de 394 tarefas estava fazendo a linha 325 do manifesto ideal.
+      Tres travas agora:
+        1. KAMCES_LISTA - um nome que o pai NAO tem, entao nao pode ser
+           herdado por acidente. Os .job leem
+           MANIFEST="${KAMCES_LISTA:-$MANIFEST}", e quem define KAMCES_LISTA e
+           so o -v de quem submeteu
+        2. `unset MANIFEST` no refazer.job antes dos qsubs: sem a variavel no
+           ambiente, o -V nao tem o que vazar
+        3. KAMCES_LISTA_LINHAS: quem submete diz quantas linhas a lista tinha,
+           e a tarefa confere antes de ler. Se nao bater, ela MORRE dizendo
+           "esta tarefa leria a linha X de um arquivo que nao e a lista dela",
+           em vez de gravar um Parquet no lugar de outro
+  [x] AS PARTES SAO CONFERIDAS E CONCATENADAS, sem passar pelo sliding.
+      Antes, uma pasta .parts sem arquivo final era sempre RESTO: ia para a
+      lista do sliding, e a tarefa carregava os catalogos inteiros (dezenas de
+      GB, minutos) para no fim so juntar arquivos que ja estavam prontos.
+      Agora o checar_sliding LE as partes e separa tres casos:
+        PARTE_PRONTA  todas as janelas que o cromossomo comporta estao ali,
+                      cada uma com uma linha por referencia. Nao ha nada a
+                      calcular: vai para a lista do CONSOLIDAR
+        PARTE_SUJA    ha par (janela, referencia) repetido. O sliding RECUSA
+                      retomar dai ("duplicate comparison"), entao re-submeter
+                      so repete a morte: fica FORA da lista, com um aviso alto
+                      dizendo qual pasta apagar se voce quiser refazer do zero.
+                      Nao se apaga por conta propria - jogar fora trabalho
+                      parcial e decisao sua
+        RESTO         falta janela: trabalho legitimo pela metade, o sliding
+                      retoma dali (como antes)
+  [x] stages/consolidar.py + consolidar.job: um array SEPARADO, submetido
+      antes do sliding, uma tarefa por saida. Nao importa sourmash, nao abre
+      sketch, nao pede memoria de catalogo - so junta as partes. A funcao de
+      concatenacao NAO e nova: e a mesma parquetio.RowWriter.consolidate() que
+      roda no fim de toda tarefa bem-sucedida do sliding; o que muda e quem
+      chama e quando
+  [x] duas salvaguardas no consolidar: (1) sem pasta .parts ele nao faz nada -
+      o construtor do RowWriter CRIA a pasta, e uma .parts vazia deixada para
+      tras faria a conferencia seguinte ler RESTO onde nao havia resto;
+      (2) a troca do arquivo final e atomica (os.replace) e as partes so somem
+      depois dela, entao uma falha no meio nao perde nada
+  [x] as colunas do consolidar vem do OUTPUT_FIELDNAMES do sliding, nao de uma
+      copia: duas listas de colunas no pacote foi o defeito que um dia fez o
+      Arrow recusar a escrita
+  [x] FREIO DE MAO na limpeza: se fosse apagar mais de 25% dos arquivos que
+      EXISTEM, para, nao submete nada e pede --forcar. AUSENTE e RESTO nao
+      entram na conta (nao sao apagados). Trocar STEP no config.sh condena a
+      arvore inteira de uma vez - pode ser o que se quer, mas nao como efeito
+      colateral de editar uma linha
+  [x] uma linha [exemplo] por estado ruim, com o motivo concreto: "1 janela(s)
+      com menos de 4 referencia(s), a primeira em 701" em vez de so o numero
+  [x] --por-catalogo: UM CATALOGO ABERTO POR VEZ (ideia do orientador). Em vez
+      de um array com as quatro referencias carregadas juntas, uma CORRENTE de
+      arrays - um por (k, scaled, referencia) - encadeada com -hold_jid. Em
+      qualquer instante existe um catalogo na memoria, nao quatro.
+        - a conferencia agrupa o que falta por (k, scaled) e so entra no plano
+          o grupo que TEM pendencia. No exemplo do Yuri (falta Chr09_Hap3 em
+          k50/sc50 e k50/sc100, e Chr08_Hap8 em k31/sc50 e k50/sc50) o plano
+          abre exatamente tres grupos: k50/sc100, k31/sc50 e k50/sc50 - doze
+          passadas, e a de k50/sc50 cobre os dois cromossomos de uma vez
+        - ordem: scaled decrescente e k crescente, do catalogo mais leve para
+          o mais pesado. Os primeiros resultados aparecem rapido e o caso caro
+          fica para o fim
+        - cada passada escreve so a SUA referencia nas partes da combinacao, e
+          o array do consolidar junta o Parquet depois da quarta. O consolidar
+          de um grupo NAO bloqueia as passadas do grupo seguinte: ele nao abre
+          catalogo nenhum
+        - o plano sai em plano.json e plano.tsv (o .tsv porque quem encadeia os
+          qsub e o refazer.job, em shell, e shell nao le JSON)
+  [x] TESTADO o que decide o desenho: quatro passadas de UMA referencia dao o
+      MESMO conjunto de linhas que uma corrida com as quatro. Sem isso a ideia
+      nao serve, com isso serve
+  [x] CORRIGIDO no caminho: a retomada RECUSAVA a saida quando encontrava linha
+      de outra referencia ("reference does not belong to the current
+      --references selection"), nas duas vias - CSV e Parquet. Era o guarda
+      certo para o modo antigo e o bloqueio exato do modo novo. Agora o
+      --passada-de-catalogo faz as linhas das outras referencias serem aceitas,
+      preservadas e ignoradas na conta de completude desta passada
+  [x] UMA FLAG, NAO DUAS. Comecei com --nao-consolidar e a tolerancia de
+      referencias separadas; as duas sempre andam juntas, e duas flags que tem
+      de ser usadas em par sao uma armadilha. Virou --passada-de-catalogo, que
+      e o MODO: nao consolida E aceita as referencias das passadas anteriores
+  [x] o `< /dev/null` no qsub da corrente nao e decoracao: sem ele o qsub
+      consome a entrada padrao do laco - que e o proprio plano - e so a
+      primeira passada e submetida
+  [x] SELETIVO: por padrao confere so as arvores QUE JA EXISTEM em disco.
+      Uma arvore que voce nao rodou nao seria REFEITA, seria COMECADA - 1260
+      tarefas novas no meio das que voce quer de volta. Ela aparece no log
+      ("nao rodou ainda, pulando") e fica fora. --tudo inclui as quatro
+  [x] os DOIS EIXOS valem no refazer: --normal/--uniform/--all e
+      --genomas principal|validacao|ambos. Sem --genomas ele olha os DOIS
+      valores do eixo 2 (o sliding, ao submeter, so olha o principal:
+      escolher o que produzir e nao deixar nada para tras sao coisas
+      diferentes)
+  [x] --varrer (so relata), --sem-apagar, --estados, --tc, --sample,
+      --rapido, --funda, --forcar
+  [x] CORRIGIDO: o --varrer morria. Ele mandava estados="NADA" como sentinela,
+      isso chegava ao checar_sliding.py como `--estados NADA`, que valida o
+      nome contra a lista de estados e recusava ("estado(s) invalido(s)").
+      Quem nao submete agora e o job, por REFAZER_VARRER
+  [x] CORRIGIDO: o --estados restringia so a LISTA, e a limpeza apagava tudo
+      o que era apagavel. Um `--estados VAZIO` apagava os ILEGIVEL e os CURTO
+      e NAO os refazia - buraco no lugar de arquivo ruim, visivel so na
+      corrida seguinte. Agora restringe as duas coisas
+  [x] --sample tambem no sliding: um cromossomo sao 12 tarefas em vez de 1260
+  [x] destino repetido no manifesto aborta a submissao (duas tarefas
+      escrevendo o mesmo Parquet so apareceria como arquivo corrompido)
+  [x] CORRIGIDO no checkflags.py: as flags do Rscript (--quiet, --vanilla) do
+      hist.job eram cobradas do hist_kmers.py - um falso positivo que barrava
+      o pre-voo de TODOS os estagios
+
+--------------------------------------------------------------------- 3 --
+GRAFICOS
+
+  [x] plots.R: por cromossomo, um PNG por (metrica, escala)
+        INDICES     contencao, jaccard, cosseno, bray-curtis - bruto e log2
+        DISTANCIAS  jaccard, cosseno, bray-curtis            - bruto e log2
+  [x] O QUE FOI TROCADO ENTRA NO NOME DO ARQUIVO:
+        hist_kmers_especies.png                 padroes
+        hist_kmers_especies_log.png             HIST_ESCALA=log
+        hist_kmers_especies_ymax3e05.png        HIST_YMAX=3e5
+        hist_kmers_especies_ymax3e05_xmax600.png
+        hist_kmers_sample2_especies.png         --sample 2
+      Tres rodadas de teste gravavam no MESMO nome: sobrava a ultima, sem
+      saber qual era. O --sample entra tambem no nome da TABELA, senao uma
+      rodada amostrada sobrescrevia a completa e o --so-plot seguinte
+      desenhava o subconjunto sem avisar
+  [x] grade vazia agora AVISA ALTO, dizendo quais catalogos estao na tabela.
+      Era uma linha discreta de "pulado", e foi por isso que o
+      _uniformizado "nao saiu" sem explicacao
+  [x] o hist diz quais grades foram PEDIDAS e lista as figuras gravadas no
+      fim - "por que a outra nao saiu?" costuma ser "nao foi pedida"
+  [x] GENOME_PADRAO e GENOME_VALID_PADRAO: quais arquivos de cada pasta
+      entram. A pasta do spontaneum tem, alem dos 10 cromossomos em .fa, um
+      .fasta do Chr01 e dois de outra nomenclatura (Cr01AD-sp.fa); sem filtro
+      os quatro entravam e o Chr01 colidia consigo mesmo. Com
+      GENOME_VALID_PADRAO="Chr*.fa" entram exatamente os 10
+  [x] ./kamces hist --so-plot  reaproveita o hist_kmers.tsv e SO redesenha.
+      Abrir os .sig e a parte cara; mexer num limite de eixo nao pode custar
+      isso de novo
+  [x] o corte do eixo y tem um terceiro caso: CURVA SEM VALE. Num catalogo
+      fundido de 20 cultivares isso e o NORMAL, nao a excecao - cada uma
+      contribui a uma profundidade propria, os picos de cobertura somam
+      desalinhados e sobra um decaimento sem bump. Deixar so o balde 1 de
+      fora nao resolvia (o balde 2 vem de lei de potencia e fica a poucos por
+      cento do 1o), e o eixo continuava sendo o pico de erro. Agora o corte e
+      por ABUNDANCIA: 1,1 x o maximo a partir de HIST_ERRO_ATE (padrao 10)
+  [x] --sample: quantos, ou quais
+        ./kamces plots --sample 3              os 3 primeiros cromossomos
+        ./kamces plots --sample Chr01_Hap1     so esse
+        ./kamces plots --sample Chr01,Chr02    esses dois
+        ./kamces hist  --sample 2              os 2 primeiros CATALOGOS
+        ./kamces hist  --sample officinarum,officinarum_valid
+      Ordem alfabetica, de proposito: "os 3 primeiros" tem que dar os mesmos
+      3 toda vez. Vale para plots, pintura e hist. No hist o corte vem ANTES
+      de abrir os .sig, que e a parte cara
+  [x] --metricas / --escalas restringem o que sai
+  [x] --ks restringe QUAIS k entram na grade
+        ./kamces plots --ks "19 31"            so esses k (ou --ks 19,31)
+      Sem ele o plots.R lia todos os .parquet da pasta, inclusive os de um k
+      que ainda nao terminou (paineis faltando ou pela metade). O filtro e
+      pelo nome do arquivo, antes de abrir qualquer coisa; so numeros, e o
+      driver recusa o resto antes de submeter. As .parts de um k de fora nao
+      disparam mais o aviso de partes nao consolidadas
+  [x] hist: espectro de k-mers no formato do KAT (eixos lineares, x ate
+      99,9% acumulado, y em 1,1x o pico depois do vale de erro), em tres
+      grades: validacao, especies e uniformizado. --grades escolhe quais
+  [x] o hist VAI PARA A FILA (stages/hist.job), como o validar. Ele abre
+      catalogos de dezenas de milhoes de hashes e depois desenha figuras
+      grandes - nenhuma das duas metades e servico de no de login, onde
+      alias o modulo do sourmash nem costuma estar carregado. --local roda
+      aqui mesmo, para uma sessao interativa
+  [x] o job faz as DUAS metades numa tarefa so: hist_kmers.py escreve o TSV,
+      hist_kmers.R desenha. HIST_SAMPLE/HIST_GRADES/HIST_ESCALA/HIST_XMAX/
+      HIST_YMAX vao no -v
+  [x] o hist tem PASTA PROPRIA: HIST_DIR, padrao $DATA/hist. A tabela nao cai
+      mais no meio dos .sig e as figuras nao se misturam com os graficos por
+      cromossomo
+  [x] config.sh atualizado: KS="19 31 50", SCALEDS="50 100 200 500", e as
+      pastas do manysketch (zips_por_acesso, tmp) passaram para dentro do
+      CATALOGS_DIR
+  [x] pintura: quem ganha em cada janela, contencao crua e corrigida pela
+      linha de base
+  [x] SEM SUBTITULOS em nenhuma figura
+  [x] tema_tcc, paleta e layout preservados
+
+------------------------------------------------------------- monitorar --
+MONITORAR (./kamces monitorar)
+
+  [x] le a fila e os logs dos jobs e imprime cada erro UMA vez, com as
+      tarefas em que ele aconteceu: job.tarefa, k, scaled, amostra e, numa
+      passada do --por-catalogo, o catalogo
+        --refazer   o ultimo refazer e TUDO o que ele submeteu, inclusive o
+                    que ja saiu da fila (numa corrente, a passada que morreu
+                    ja terminou quando a seguinte roda)
+        --sliding   sliding e consolidar na fila
+        --plots     plots na fila
+        --all       tudo do KaMcEs na fila (o padrao)
+        --job N     esse job, na fila ou nao
+        --todas     sem o limite de 50 tarefas por erro
+  [x] uma mensagem por tarefa: a de quem falhou (ERROR, traceback, memory
+      allocation, Erro do R) vence o KaMcEs: do .job, que vence o sinal do
+      bash (Abortado, Morto), que vence o resto. "KaMcEs: aviso" nao e erro
+  [x] "o mesmo erro" ignora numeros, caminhos e o nome da amostra
+  [x] tarefa sem erro, sem "fim:" e fora da fila: SEM MENSAGEM, com o
+      qacct pronto. Job em Eqw: o motivo vem do qstat -j
+  [x] tarefa reagendada: so a ultima tentativa do log conta
+  [x] roda no no de login: um qstat -xml, e de cada log so o comeco e o fim
+      (16 KB + 64 KB), sem stat na pasta inteira, com nice/ionice. 1.260 logs
+      em 3,5 s e 31 MB (disco local). Sem qacct. qstat sem -xml: le a tabela
+
+------------------------------------------------------- profundidade --
+NIVEIS UNIFORMIZADOS, FILTRO E O NOVO HIST
+
+  [x] catalogs-ms --uniformizado "padrao,metade,quarto" (um, dois ou os tres)
+        padrao -> {especie}_uniformizado_{k}_scaled{N}.sig   (o de sempre)
+        metade -> {especie}_uniformizado_metade_{k}_scaled{N}.sig
+        quarto -> {especie}_uniformizado_quarto_{k}_scaled{N}.sig
+      Niveis ANINHADOS (quarto dentro de metade dentro de padrao): de um
+      nivel para o seguinte so saem acessos. Alvo da metade e do quarto = o
+      que spontaneum alcanca perto de 1/2 e 1/4 do proprio total (367,8 e
+      191,8 Gb); as outras especies ficam a +-1,5% dele. Metade e quarto
+      escolhidos JUNTOS (todos os pares dentro do padrao); os tres niveis sao
+      sempre calculados, so os pedidos sao gravados. --uniforme = padrao
+  [x] sempre do maior para o menor; so baixa FASTQ de acesso de um nivel
+      PEDIDO, sem zip fino, cujo catalogo falta (SO_ZIPS no catalogs_ms.job:
+      ignora os .sig finais da especie). Com os zips em disco e so merge, e a
+      senha nem e cobrada (ela passou para depois do inventario)
+  [x] --uniformizado sozinho cuida so dos niveis: catalogo normal que falte
+      nao manda baixar nada nesta corrida (--all junto faz os dois)
+  [x] APAGAR_ZIPS so apaga com os TRES niveis em disco (alem do --all)
+  [x] uniformizar.py --niveis; a selecao vira nivel<TAB>especie<TAB>acesso.
+      O merge aceita a de 2 colunas (instantaneo velho) como padrao
+  [x] ./kamces filtrar [--catalogos ...]: fica abundancia >= FILTRO_MIN da
+      especie (config: FILTRO_MIN="officinarum=6 robustum=6 barberi=9
+      spontaneum=10"). Saida {nome}_filtrado_{k}_scaled{N}.sig - o padrao de
+      nome que hist, derivar e sliding ja leem
+  [x] filtrar --sample: so os arquivos nomeados (nome do filtrado OU da
+      origem, com ou sem caminho e .sig; varios por virgula), ou os N
+      primeiros que faltam. Diz, nome a nome, se vai filtrar, se ja existe
+      (FORCAR=1 refaz) ou se a origem nao existe; nome que nao casa e erro
+  [x] sigfluxo.py: le e filtra .sig EM FLUXO (~100 MB de RAM, de qualquer
+      tamanho; 10 milhoes de hashes em ~7 s). md5sum recalculado como o
+      sourmash faz. Cada tarefa do filtrar.job compara este filtro com o
+      `sourmash sig filter` de verdade antes de comecar (hashes, abundancias,
+      nome e md5 identicos, ou morre sem escrever)
+  [x] hist: y = abundancia x k-mers distintos, log nos dois eixos por padrao
+      (HIST_ESCALA=linear volta aos limites do KAT). --catalogos (normal,
+      uniformizado, metade, quarto e as versoes _filtrado) e --grid tipo|
+      especie. --grades e --normal/--uniform viram --catalogos
+  [x] hist_kmers.py le so a lista de abundancias, em fluxo: o sourmash nem e
+      importado. A tabela ganhou catalogo/especie/tipo/filtrado
+  [x] HIST_SAMPLE e HIST_CATALOGOS vao ao qsub com "+": o -v corta na
+      virgula, e um --sample a,b chegava ao job como so "a"
+  [x] filtrar.job e hist.job montam os argumentos num ARGS: o checkflags.py
+      so le linhas com ARGS/python3/$STAGES, e flag em linha continuada
+      passava sem conferencia
+
+--------------------------------------------------------- hist-opcoes --
+O ESPECTRO COM OPCOES DE DESENHO
+
+  [x] hist_plano.py: o que vai em cada figura (curvas, cores, tracos,
+      limites, nomes) e decidido em Python, testavel aqui; o hist_kmers.R so
+      desenha quatro tabelas. O --local roda o proprio hist.job
+  [x] --tipo linhas (padrao) | area (veu de 10%, linhas por cima, na cor cheia)
+  [x] --paleta degrade (padrao) | contraste | okabe-ito | viridis | inferno.
+      Todas conferidas com simulacao de daltonismo e contraste >= 3:1 com o
+      branco. O degrade antigo (preto -> cor -> branco) levava metade e quarto
+      a 1,4-2,4:1: eram eles que sumiam debaixo da area
+  [x] --escalay log (padrao) | linear | ambos. O X E SEMPRE LINEAR agora; o
+      HIST_ESCALA antigo (os dois eixos) vale como --escalay
+  [x] x_max pelo pico de cobertura mais a direita da figura (sem pico: o
+      99,9% da massa). O 99,9% da massa, com o x linear, cairia perto de
+      10.000 num genoma cheio de repeticoes. (O fator, 3x aqui, virou 1,5x:
+      ver hist-filtro)
+  [x] --unidadey abundanciaxdistintos (padrao) | abundancia (k-mers distintos,
+      o espectro classico)
+  [x] --catalogos normal | filtrado | ambos (MUDOU: era a lista de tipos). Os
+      niveis foram para --niveis completo,uniformizado,metade,quarto. Pedido no
+      formato antigo responde com o comando novo equivalente, sem adivinhar
+  [x] --compara: o que vira curva (especie, nivel, filtro; ate duas, a 1a na
+      cor, a 2a no traco) e o que vira figura. --grid tipo|especie e atalho
+  [x] o filtro, quando e curva: o normal TRACEJADO e POR BAIXO, o filtrado
+      continuo por cima - onde coincidem o continuo cobre; o que sobra
+      tracejado e o que o filtro tirou. (Tracejado por cima sumia; a 35% de
+      transparencia, um tom claro caia para 1,3-1,5:1 contra o branco)
+  [x] --normaliza soma|pico, --corte (linhas do FILTRO_MIN), --especies, --ks,
+      --scaleds, --xmax, --ymax
+  [x] opcoes conferidas ANTES do qsub, pelo mesmo hist_plano.py (aceita
+      acento, maiuscula e apelidos); tudo que muda o desenho entra no nome
+  [x] hist.job: so pede python3 (nenhuma etapa importa o sourmash)
+  [x] o hist_kmers.R rodou no cluster: as figuras reais de officinarum
+      (grid especie, contraste, escalay ambos, corte) sairam
+
+------------------------------------------------------------ hist-filtro --
+SEM FILTRO x FILTRADO, E O QUE A FIGURA REAL MOSTROU
+
+  [x] --catalogos ambos sem filtrados disponiveis PARA, em vez de desenhar so
+      os normais com o nome de sempre (o aviso ficava perdido no log e
+      parecia que o --catalogos nao funcionava):
+        --so-plot e a tabela sem filtrado nenhum -> para antes do qsub, diz
+            o que a tabela tem e mostra o comando sem o --so-plot
+        sem --so-plot e nenhum _filtrado no disco -> para: ./kamces filtrar
+        so parte no disco -> segue e diz quantos achou
+        o job sem filtrado nenhum (ex.: --sample) -> erro, nao aviso
+  [x] o log diz, figura a figura, quantas curvas de cada catalogo entraram
+      ("4 sem filtro, 4 filtrada(s)" ou "... - SEM AS FILTRADAS")
+  [x] figura com sem filtro E filtrado: x_max = 5x o maior corte. As duas
+      curvas sao a mesma a direita do corte; num eixo ate ~1000 a diferenca
+      (1 a 6-10) era 1% da largura. O subtitulo avisa; --xmax N mostra o resto
+  [x] o vale de erro e procurado a partir do TOPO do pico de erro (ate
+      HIST_ERRO_ATE), nao de x=1: em massa a curva pode subir de 1 para 2, e
+      o "vale" virava o proprio x=2. Na figura real o y linear ia a 28 M pelo
+      pico de erro e o x_max saia de um pico errado ("em 330", com outro em
+      650 a direita)
+  [x] x_max = 1,5x o pico mais a direita (era 3x): com o pico achado direito,
+      3x levaria a figura real a ~1950; 1,5x mantem o enquadramento que ela ja
+      tinha (~975) e agora o subtitulo diz a verdade
+  [x] rotulos do y um a um: o format() do vetor inteiro dava "1e+02 k" e
+      "0e+00"; agora "100 k" e "0". Mais espaco entre colunas de paineis (o
+      "1000" de um encostava no "0" do outro e se lia "10000")
+  [x] subtitulo longo quebrado em linhas que cabem na largura da figura
+
+------------------------------------------------------------ hist-picos --
+OS PICOS MARCADOS
+
+  [x] cada curva ganha um circulo no 1o maximo depois do erro (o pico
+      "privado": profundidade de UMA acessao) e um triangulo no pico da
+      profundidade (o que anda com o nivel), na cor da curva, com anel branco
+      e o valor de x ao lado; ~ no rotulo quando e ombro (k alto)
+  [x] busca em log-log, em baldes de 60 por decada: o mesmo criterio para um
+      pico em 30 e outro em 650. Pico da profundidade = o maximo antes do
+      penhasco mais ingreme (inclinacao <= -3, queda curta); sem maximo, o
+      joelho do plato. Testado em curvas sinteticas com a forma da figura
+      real: tudo a menos de 15% ate ~8% de ruido por ponto
+  [x] hist_kmers_picos.tsv ao lado das figuras: os valores de todas as curvas
+      (o rotulo que encostaria em outro some na figura)
+  [x] x_max = 1,5x o pico da PROFUNDIDADE mais a direita: o maximo da massa
+      pode ser o 1o maximo (~30), e a figura acabaria antes dos picos que
+      andam com o nivel
+  [x] sem filtro x filtrado: o zoom vai ate 1,5x o 1o maximo quando ele cai
+      depois de 5x o corte (nunca alem de 10x o corte)
+  [x] --sem-picos desliga (nome com _sempicos). O aviso "SEM AS FILTRADAS" so
+      quando o filtro e curva: com --compara nivel cada figura tem um catalogo
+      so, de proposito
+
+---------------------------------------------------------- hist-viridis --
+A FAMILIA VIRIDIS INTEIRA NO --paleta
+
+  [x] viridis, magma, inferno, plasma, cividis, rocket, mako, turbo. De cada
+      mapa, os 4 tons dos niveis escolhidos por busca: maximizam o PIOR par
+      (normal e daltonismo), todos >= 3:1 contra o branco, o mais escuro com
+      L >= 0,18 e a luminosidade subindo do completo ao quarto (menos no
+      turbo, ordenado pelo matiz)
+  [x] pior par, normal/daltonismo: turbo 25,6/23,7; inferno 19,7/14,4; magma
+      18,9/13,8; rocket 17,9/12,8; mako 16,8/15,6; viridis 15,0/12,4; cividis
+      14,3/13,6; plasma 13,6/9,8 (o degrade: 11,4/10,3)
+
+------------------------------------------------------------ plots-movel --
+A LINHA DOS PLOTS VIRA MEDIANA MOVEL, COM A BANDA p25-p75
+
+  [x] --linha movel (padrao): mediana movel de 1 Mb por especie e a banda
+      p25-p75 das janelas no mesmo trecho, sem a nuvem de pontos. Grade de
+      centros a cada 1/5 da largura; cada centro junta as janelas com inicio
+      a menos de meia largura dele (quantile tipo 7)
+  [x] --linha faixa: o grafico anterior (nuvem + mediana por faixa);
+      --linha pontos: so a nuvem
+  [x] --suavizar 200kb (aceita 500, 500kb, 1mb); --sem-banda
+  [x] por que 1 Mb: cada pixel do painel ja cobre ~40 kb; com 50 kb a linha
+      saia tao serrilhada quanto a mediana por faixa
+  [x] janela sem hash (trecho de N) fica fora da mediana; centro com menos de
+      5 janelas vira buraco, e a linha e a banda quebram ali
+  [x] o que mudou entra no nome do PNG e do zip (_faixa, _pontos,
+      _movel200kb, _sem-banda): um modo nao sobrescreve o outro
+
+---------------------------------------------------------- pintura-janela --
+A PINTURA DECIDE JANELA A JANELA, UMA FIGURA POR INDICE
+
+  [x] cada janela recebe a cor da especie com o MAIOR valor do indice;
+      empate exato no maior valor = cinza; janela sem hash = em branco
+  [x] uma figura por indice: contencao, jaccard, cosine, bray_curtis
+      (--metricas escolhe; max_containment tambem vale). Distancia e
+      recusada: 1 - indice daria a mesma pintura
+  [x] uma trilha por k x scaled, todas no mesmo eixo x
+  [x] mais janelas que pixels: cada coluna (3000 na trilha) empilha as
+      vencedoras das suas janelas na proporcao em que aparecem, em vez de
+      deixar o dispositivo misturar as cores
+  [x] no log, por trilha: composicao, empate, sem dado e a concordancia
+      entre janelas a uma largura de distancia (as primeiras sem
+      sobreposicao) contra o acaso (soma dos quadrados das proporcoes)
+  [x] a grade de colunas sai do MAIOR fim de janela entre os arquivos: um
+      arquivo truncado nao encolhe as trilhas dos outros
+  [x] a pintura anterior (media por faixa, crua x corrigida) continua em
+      --modo faixa, agora em pintura_faixas.R
+
+------------------------------------------------------------- exclusivos --
+./kamces exclusivos: O QUE SO UMA ESPECIE TEM
+
+  [x] o uniformizado FILTRADO de cada especie menos os das outras, em todos
+      os k x scaled: officinarum - robustum = A, A - spontaneum = B,
+      B - barberi = officinarum_uniformizado_filtrado_exclusivos
+  [x] saida {especie}_uniformizado_filtrado_exclusivos_{k}_scaled{N}.sig, ao
+      lado dos catalogos (o padrao {nome}_{k}_scaled{N}.sig de sempre)
+  [x] spontaneum, sem _uniformizado, entra pelo spontaneum_filtrado
+  [x] EM FLUXO, numa passada: merge das listas ordenadas do .sig, ~100 MB de
+      RAM de qualquer tamanho (3 milhoes de hashes em ~5 s). O sig subtract
+      carregaria o catalogo inteiro: 18 GB por tarefa em scaled 200
+  [x] abundancias do minuendo (sig subtract --flatten -A), md5 recalculado
+      como o sourmash; k, scaled, semente ou molecula diferentes = erro
+  [x] o tamanho depois de cada passo (o A e o B, sem grava-los) no log e em
+      catalogs/exclusivos_resumo/; ./kamces exclusivos --resumo mostra a
+      tabela
+  [x] PRE-VOO em cada tarefa: a cadeia de `sourmash sig subtract` de verdade,
+      com os temporarios, em assinaturas de teste; hashes, abundancias, md5
+      e o tamanho de cada passo tem de bater, senao nada e gravado
+  [ ] o pre-voo so rodou contra um sourmash de mentira: rode --sample 1 antes
+  [x] --sample (nomes ou N), FORCAR=1, EXCLUSIVOS_TC; combinacao sem algum
+      filtrado e pulada, com o nome do que falta
+  [x] nao e o "exclusivos" removido antes (lista "fora"): e um catalogo
+
+--------------------------------------------------------- padrao-uniform --
+SO OS UNIFORMIZADOS, POR PADRAO
+
+  [x] sem flag de conjunto = --uniform (era --all): sliding, plots, pintura,
+      cache, refs, refazer, all. --normal e --all continuam valendo
+  [x] hist: niveis padrao uniformizado, metade, quarto (o completo volta com
+      --niveis completo,... ou --normal/--all)
+  [x] filtrar: padrao uniformizado, metade, quarto; no tipo uniformizado a
+      referencia (spontaneum) entra pelo normal dela e sai spontaneum_filtrado
+      (feito uma vez so se o normal tambem for pedido); o --sample aceita
+      esse nome
+  [x] catalogs-ms nao mudou: continua gerando completos e uniformizados
+
+--------------------------------------------------------------- janela --
+A JANELA NO NOME: --w E --d
+
+  [x] saida do sliding {cromossomo}_k{k}_sc{N}_w{w}_d{d}.parquet; --w e --d
+      (pb; aceitam 10kb, 1mb) no sliding, refazer, plots, pintura e all;
+      padrao WINDOW_SIZE e STEP do config
+  [x] a janela vai na LINHA do manifesto (colunas 6 e 7): o sliding.job le de
+      la, o refazer confere por ela, o instantaneo congela
+  [x] plots e pintura leem so a janela pedida e poem a janela no nome do zip
+      e dos PNG; pasta sem a janela pedida fica de fora
+  [x] refazer: arvore conta como "rodou" por janela; --exato e o melhor irmao
+      calculam as janelas esperadas por (cromossomo, w, d)
+  [x] ./kamces renomear-janelas [--aplicar]: le w e d de dentro de cada
+      .parquet (e das .parts) e renomeia; misturado, ilegivel, vazio,
+      discordante e ocupado ficam de fora, com aviso; recusa com o sliding
+      na fila (--forcar)
+  [x] monitorar entende o nome novo
+
+---------------------------------------------------------- por-catalogo --
+UM CATALOGO ABERTO POR VEZ E O PADRAO (sliding e refazer; --juntos volta)
+
+  [x] o sliding monta o plano (stages/plano_catalogo.py) e submete a corrente
+      (lib/corrente.sh, a mesma do refazer.job): uma passada por (k, scaled,
+      conjunto, referencia), do catalogo mais leve ao mais pesado
+  [x] CORRIGIDO: o plano agrupava so por (k, scaled) e dava a todo o grupo as
+      referencias da PRIMEIRA linha. Com dois conjuntos no pedido (--all, o
+      padrao antigo do refazer) uma arvore era calculada contra os catalogos
+      da outra - nome certo, conteudo errado. Agora o grupo inclui a lista de
+      referencias, e as listas tem o numero do grupo no nome
+  [x] CORRIGIDO: no modo por catalogo, as saidas com todas as janelas nas
+      .parts (PARTE_PRONTA) nunca eram consolidadas; agora o consolidar delas
+      sai antes, nos dois modos
+  [x] cada consolidar segura no ultimo passo do grupo E no consolidar
+      anterior: o ultimo job da corrente termina por ultimo, e e nele que o
+      plots do ./kamces all segura
+  [x] o driver mostra as 6 primeiras submissoes; todas em corrente.txt
+  [x] all: repassa --genomas (antes se perdia), --w/--d e --juntos
+
+--------------------------------------------------------------- sample --
+--sample N EM RODIZIO ENTRE OS ROTULOS DA VALIDACAO
+
+  [x] --genomas validacao --sample 2 = of_Chr01 e sp_Chr01 (antes: of_Chr01
+      e of_Chr02); com 3, of_Chr01, sp_Chr01, of_Chr02. Sliding, refazer,
+      plots e pintura
+
+----------------------------------------------------- exclusivos-referencia --
+--exclusivos: OS CATALOGOS EXCLUSIVOS COMO REFERENCIA
+
+  [x] terceiro conjunto do eixo 1: {especie}_uniformizado_filtrado_exclusivos,
+      em sliding, plots, pintura, refazer, cache e refs; combina com os
+      outros (--uniform --exclusivos); --all continua normal + uniform
+  [x] pastas no config: INDEXES_EXCL_DIR, INDEXES_VALID_EXCL_DIR,
+      PLOTS_EXCL_DIR, PLOTS_VALID_EXCL_DIR (padrao: as de sempre com
+      _exclusivos)
+  [x] exclusivo faltando para alguma especie = o conjunto fica de fora (a
+      janela seria pintada so entre as especies que sobraram)
+  [x] legenda: "S. officinarum (exclusivos)"
+
+------------------------------------------------------- hist-exclusivos --
+O ESPECTRO DOS EXCLUSIVOS NO HIST
+
+  [x] ./kamces hist --exclusivos; --catalogos aceita exclusivos (e listas:
+      filtrado,exclusivos). Os exclusivos sao o 3o valor do filtro:
+      sem filtro, filtrado, exclusivos - so no nivel uniformizado
+  [x] traco-ponto no traco; com o filtro na cor, quase preto numa figura de
+      uma especie e laranja numa de varias (conferidos contra as rampas: pior
+      par 11,2 sob daltonismo e 20,1 em visao normal)
+  [x] na tabela, filtrado = 2; o --so-plot confere que a tabela tem os
+      exclusivos; sem exclusivos no disco, para antes da fila
+
+---------------------------------------------------------- normalizados --
+--normalizados: OS CATALOGOS DA NORMALIZACAO DIGITAL
+
+  [x] CATALOGS_NORM_DIR no config: a pasta dos {especie}_k{K}_sc{N}_normalized.sig,
+      feitos fora do KaMcEs
+  [x] stages/normalizados.py: liga cada um em CATALOGS_DIR com o nome canonico
+      {especie}_normalizado_{k}_scaled{N}.sig (ligacao simbolica; os originais
+      nao sao tocados). Idempotente: refaz ligacao torta, tira a de catalogo
+      apagado, nunca substitui um arquivo de verdade com o mesmo nome
+  [x] quarto conjunto do eixo 1: --normalizados em sliding, plots, pintura,
+      refazer, cache e refs; pastas INDEXES_NORM_DIR, INDEXES_VALID_NORM_DIR,
+      PLOTS_NORM_DIR, PLOTS_VALID_NORM_DIR (padrao: as de sempre com
+      _normalizado); --all continua normal + uniform
+  [x] rotulo {especie}_normalizado: cache .npy propria; legenda
+      "S. officinarum (normalizado)"
+  [x] normalizado faltando para alguma especie = o conjunto fica de fora, como
+      nos exclusivos (restrinja KS/SCALEDS)
+  [x] hist: nivel normalizado (--normalizados, ou --niveis normalizado). Preto
+      com o nivel na cor (pior par 18,8 normal / 18,3 daltonismo contra todas
+      as rampas); twodash com o nivel no traco. --niveis todos continua sendo
+      os quatro de profundidade
+  [x] (mudou em filtro-ck, abaixo: o filtrar passou a filtrar os
+      normalizados, e o hist le o normalizado filtrado)
+
+------------------------------------------------------------ hist-tabela --
+./kamces hist --tabela: SO AS TABELAS, UMA POR .sig
+
+  [x] hist_kmers_{catalogo}_{k}_scaled{N}.tsv em HIST_DIR, no formato da
+      hist_kmers.tsv e com as mesmas linhas; sem figura
+  [x] uma tarefa por .sig (stages/hist_tabela.job), ate MAX_JOBS (HIST_TC
+      muda); --local roda aqui, uma depois da outra
+  [x] o pedido de sempre (--niveis, --catalogos, --exclusivos, --normalizados,
+      --sample); --especies/--ks/--scaleds dizem quais tabelas fazer
+  [x] pronta e pulada; mais velha que o .sig (catalogo refeito) e refeita;
+      FORCAR=1 refaz todas; gravacao atomica (.parcial + rename)
+  [x] .sig sem abundancia, ilegivel ou de k errado: erro da tarefa (na leitura
+      de uma vez continua so pulado)
+  [x] --so-plot junta as tabelas por .sig (stages/hist_tabelas.py): quando
+      cobrem o pedido; faltando alguma, a hist_kmers.tsv se existir, senao as
+      que houver com aviso. A juncao vai para a pasta temporaria do job - a
+      hist_kmers.tsv nunca e sobrescrita. Plano identico ao da leitura direta
+      (conferido arquivo a arquivo no harness)
+  [x] hist_kmers.py: a selecao (tipos, k, scaled, --sample) virou funcoes
+      compartilhadas com o hist_tabelas.py; a saida de sempre nao mudou
+      (conferida byte a byte contra a versao anterior)
+
+-------------------------------------------------------------- filtro-ck --
+./kamces filtrar: O CORTE CALCULADO DO ESPECTRO (completo e normalizado)
+
+  [x] corte = teto(FILTRO_FRACAO_CK x Ck), FILTRO_FRACAO_CK = 0,30; Ck = o 1o
+      maximo depois do erro (o circulo das figuras do hist, o mesmo detector),
+      na tabela do hist do menor scaled (./kamces hist --tabela). Um corte por
+      catalogo e k, o mesmo em todos os scaled (esbocos continuam aninhados)
+  [x] stages/filtro_ck.py calcula e grava o bloco FILTRO_CK no fim do
+      config.sh (entre marcas; o resto do arquivo nao e tocado; troca atomica)
+  [x] padrao do filtrar: completo e normalizado (corte calculado);
+      uniformizado, metade e quarto continuam no FILTRO_MIN (--catalogos)
+  [x] --so-calcular: so calcula, mostra e grava
+  [x] registro do corte de cada filtrado (filtrados_cortes/{filtrado}.corte,
+      gravado pela tarefa depois do .sig): no corte calculado, refaz quando o
+      corte mudou, sem registro, ou origem mais nova; no FILTRO_MIN, o que
+      existe e pulado (como antes)
+  [x] referencia: completo -> {ref}_filtrado (calculado); papel de
+      uniformizado -> {ref}_uniformizado_filtrado (FILTRO_MIN). O
+      {ref}_filtrado de antes (papel de uniformizado, sem registro) e
+      renomeado na primeira rodada - nada refeito
+  [x] hist: normalizado filtrado liberado; --corte usa o FILTRO_CK (completo e
+      normalizado) e o FILTRO_MIN (uniformizados); o completo filtrado da
+      referencia so faz o papel do uniformizado quando o corte e o mesmo
+  [x] testado no harness: 32 filtrados identicos a origem >= corte do
+      FILTRO_CK; pula, refaz com outra fracao, renomeia o da referencia
+
+---------------------------------------------------- exclusivos-por-tipo --
+./kamces exclusivos: POR ESPECIE E TIPO, COM TABELA
+
+  [x] tipos completo, uniformizado e normalizado (padrao); metade e quarto
+      com --catalogos. Cada um contra o MESMO tipo das outras especies
+  [x] {especie}{tipo}_filtrado_exclusivos_{k}_scaled{N}.sig; refeito quando
+      algum filtrado de entrada e mais novo, ou FORCAR=1
+  [x] exclusivos_tabela.job (segura no array): CATALOGS_DIR/
+      exclusivos_por_tipo.tsv - especie, tipo, k, scaled, hashes e k-mers
+      (x scaled) do filtrado e dos exclusivos, %, catalogo. O --resumo mostra
+  [x] testado no harness: minuendo e subtraendos do mesmo tipo; exclusivo
+      igual a subtracao de conjuntos com catalogos sobrepostos
+
+------------------------------------------------------------ plots-lista --
+./kamces plots --catalogos exclusivos completos normalizados
+
+  [x] --catalogos (por espaco ou virgula): exclusivos, completos (= normal),
+      normalizados, uniformizados - o mesmo que as flags; cada conjunto na
+      pasta dele
+  [x] CORRIGIDO: opcao desconhecida no plots ia para o qsub, e o plots rodava
+      com o padrao (uniformizado) sem avisar. Agora e erro, com o uso; so o
+      que nao comeca com -- (o -hold_jid do ./kamces all) segue para o qsub
+
+------------------------------------------------ exclusivos-normalizados --
+--exclusivos-normalizados: OS EXCLUSIVOS DO NORMALIZADO COMO REFERENCIA
+
+  [x] {especie}_normalizado_filtrado_exclusivos (o ./kamces exclusivos do tipo
+      normalizado) como conjunto de referencia no sliding, plots, pintura,
+      refazer, cache e refs; no plots tambem --catalogos exclusivos-normalizados
+  [x] pastas proprias: INDEXES_EXCL_NORM_DIR, PLOTS_EXCL_NORM_DIR e as _VALID_
+      (padrao: {INDEXES_DIR,PLOTS_SIM_DIR}[_valid]_exclusivos_normalizado)
+  [x] tudo ou nada em KS x SCALEDS, como os outros conjuntos; a mensagem diz o
+      que rodar (filtrar, exclusivos --catalogos normalizado) ou como restringir
+  [x] legenda dos graficos: " (exclusivos do normalizado)"
+  [x] hist: nao tem (o --exclusivos dele e o do uniformizado); pedir e erro
+  [x] testado no harness: sliding --genomas validacao --sample 2 -> 8 tarefas
+      na pasta nova; refs acha 16/16; plots nas duas pastas
+
+------------------------------------------------------ plots-indices-brutos --
+./kamces plots: O PADRAO SAO OS 4 INDICES BRUTOS
+
+  [x] sem --metricas/--escalas saem contencao, jaccard, cosseno e bray-curtis,
+      na escala normal: 4 PNG por cromossomo, em vez de 14
+  [x] distancias (jaccard_dist, cosine_dist, bray_curtis_dist) e log2 so
+      quando pedidas; o que nao foi pedido segue o padrao (--metricas sem
+      --escalas = escala normal; --escalas sem --metricas = os 4 indices)
+  [x] o sliding nao mudou: o Parquet continua com indices e distancias
+
+--------------------------------------------------------------- valid-ap85 --
+--genomas valid_AP85: A VALIDACAO E MAIS O AP85-441
+
+  [x] os cromossomos do AP85-441 (outra referencia de spontaneum, de teste) em
+      GENOME_AP85_DIR (padrao $DATA/samples/chr_AP85-441), pelo
+      GENOME_AP85_PADRAO (padrao *.fasta), com o rotulo AP85 no nome
+      (AP85_Chr1A); entram junto com os da validacao (of, sp)
+  [x] saidas nas pastas da validacao (INDEXES_VALID_*, PLOTS_VALID_*); o
+      --genomas validacao continua so of + sp (no plots e na pintura as pastas
+      AP85_* ficam de fora, e o log diz quantas)
+  [x] --sample N em rodizio of, sp, AP85: com 3, o 1o de cada; no plots e na
+      pintura o rodizio agora segue a ordem dos rotulos, e nao a alfabetica
+      (AP85_ viria antes de of_)
+  [x] valid_AP85 sem nenhum FASTA do AP85-441 e erro; sliding, refazer, plots,
+      pintura e all aceitam
+  [x] testado no harness: sliding --sample 3 -> of_Chr01, sp_Chr01,
+      AP85_Chr1A (sliding e plots); --sample 2 -> of_Chr01, sp_Chr01;
+      validacao inalterada
+
+---------------------------------------------------------------- filter-te --
+./kamces filter-TE: OS K-MERS REPETITIVOS
+
+  [x] fica SO abundancia > FILTRO_TE (padrao 100; --acima muda numa rodada),
+      o -m N+1 do sourmash sig filter, nos uniformizados e normalizados
+      (--catalogos para metade, quarto, completo)
+  [x] {nome}_filtrado_repetitivo_{k}_scaled{N}.sig ao lado da origem; a
+      referencia sai como {ref}_uniformizado_filtrado_repetitivo (do normal)
+  [x] o mesmo filtro em fluxo e o mesmo pre-voo do filtrar (filter_te.job
+      chama o filtrar.job), com nome e log proprios na fila
+  [x] registro do corte em filtrados_cortes/: pula o que ja existe com o corte
+      de agora; refaz com outro corte, sem registro ou origem mais nova;
+      FORCAR=1 refaz tudo; --sample N ou nomes (da saida ou da origem)
+  [x] o hist desenha estes arquivos (veja hist-repetitivos)
+  [x] testado no harness: 32 saidas = origem com abundancia > 100 (hashes e
+      abundancias); rodar de novo pula; --acima 200 refaz as 32
+
+-------------------------------------------------------------- repetitivos --
+--repetitivos e --repetitivos-normalizados: OS REPETITIVOS COMO REFERENCIA
+
+  [x] {especie}_uniformizado_filtrado_repetitivo e
+      {especie}_normalizado_filtrado_repetitivo (o ./kamces filter-TE) como
+      conjuntos de referencia no sliding, plots, pintura, refazer, cache e refs;
+      no plots tambem --catalogos repetitivos repetitivos-normalizados
+      (--filtrado_repetitivos tambem vale)
+  [x] pastas proprias: INDEXES_REP_DIR, INDEXES_REP_NORM_DIR, PLOTS_REP_DIR,
+      PLOTS_REP_NORM_DIR e as _VALID_ (padrao {base}[_valid]_repetitivo e
+      _repetitivo_normalizado)
+  [x] tudo ou nada em KS x SCALEDS; a mensagem diz o filter-TE que falta
+  [x] legenda dos graficos: " (repetitivos)" e " (repetitivos do normalizado)"
+  [x] hist: desenha (veja hist-repetitivos)
+  [x] CORRIGIDO: a pintura passava opcao desconhecida para o qsub e rodava com o
+      padrao sem avisar; agora e erro, com o uso (como no plots)
+  [x] as flags dos conjuntos num lugar so (eh_flag_conjunto), usado pelo
+      sem_flags_conjunto e pelo all
+  [x] testado no harness: refs 16/16 nos dois; sliding 8 + 8 tarefas nas
+      pastas novas; refazer, plots e pintura nas pastas novas
+
+-------------------------------------------------------- hist-repetitivos --
+./kamces hist --repetitivos / --repetitivos-normalizados
+
+  [x] o filtro repetitivo ({nome}_filtrado_repetitivo, do filter-TE) e o 4o
+      valor do filtro: codigo 3 na tabela; --catalogos repetitivo (aceita
+      repetitivos, te); as flags poem o nivel (uniformizado / normalizado) e o
+      filtro; em todo nivel que o filter-TE fez
+  [x] SEM TETO na tabela: o hist_kmers.py descarta acima de 10.000 nos outros
+      catalogos (nao empilha), nos repetitivos nao - a cauda e o que eles sao
+  [x] figura PROPRIA, nunca junto dos outros filtros, com _repetitivo no nome;
+      x em LOG, da menor abundancia (o corte do filter-TE) a maior (ou o
+      --xmax, se ele passar do comeco deles)
+  [x] a curva em FAIXAS de largura constante em log x (40 por decada): cada
+      ponto e a media de y por abundancia inteira da faixa (sem k-mer conta
+      zero); a primeira faixa comeca no dado, a ultima vai inteira (cortada no
+      ultimo k-mer, ela subia na ponta). Conferido: soma(media x largura) =
+      soma(y), x crescente, 400 casos aleatorios
+  [x] sem picos marcados e sem a linha do --corte nessas figuras (avisa, se
+      so os repetitivos foram pedidos); a tabela _picos.tsv nao e trocada por
+      uma vazia numa rodada so de repetitivos
+  [x] pre-voo como o dos exclusivos: quantos .sig repetitivos existem por
+      nivel, com o filter-TE que falta; --so-plot sem eles na tabela para; o
+      --tabela faz as tabelas deles
+  [x] hist_kmers.R: escalax/xmin no plano (scale_x_log10 + coord_cartesian)
+  [x] testado: plano com as tabelas reais (k=31; repetitivo = abundancia >
+      100, cauda sintetica alem de 10^4) em 9 combinacoes de opcoes, previa
+      em matplotlib; harness de ponta a ponta (--local, --tabela + --so-plot:
+      as 31 tabelas por .sig = a tabela unica, linha a linha; fila; erros);
+      confere_plano 19697 ok
+
+------------------------------------------------------------------ inteiro --
+./kamces inteiro: O CROMOSSOMO INTEIRO, SEM JANELA
+
+  [x] um esboco do cromossomo todo e, para cada catalogo, a contencao
+      |cromossomo & catalogo| / |cromossomo| em hashes distintos - a conta do
+      window_containment_in_reference, com o cromossomo no lugar da janela
+  [x] o MESMO esboco do sliding: o inteiro.py importa as funcoes do sliding.py
+      (blocos do FASTA, seq_to_hashes com o N como 0, semente dos catalogos,
+      corte do scaled, cache .npy ou .sig, compute_metrics); nenhum k-mer
+      atravessa dois registros
+  [x] os mesmos eixos: conjuntos, --genomas, --sample (em rodizio), KS x
+      SCALEDS do config (SCALEDS=500 restringe); o manifesto e o do sliding,
+      no modo inteiro (9o argumento do monta_manifesto_sliding; o sliding e o
+      refazer nao mudam)
+  [x] uma tarefa por cromossomo x k x scaled x conjunto; um TSV por tarefa em
+      INTEIRO_DIR/<conjunto>/<cromossomo>/<cromossomo>_k<k>_sc<scaled>.tsv
+      (padrao $DATA/inteiro), fora das arvores do sliding: um .tsv entre os
+      .parquet faria o limpar e o plots reclamarem
+  [x] o inteiro_tabela (-hold_jid no array) junta TODAS as tarefas ate aqui
+      em INTEIRO_DIR/inteiro.tsv, ordenada; lista as saidas DESTA submissao
+      que faltam (sai com 1); no log, o resumo por cromossomo: a contencao em
+      cada especie e a maior (empate e "empate")
+  [x] --tabela so refaz a tabela; --local roda as tarefas aqui, uma depois da
+      outra (numa sessao interativa); -hold_jid e o resto vao para o qsub;
+      opcao desconhecida e erro
+  [x] escrita atomica (temporario + os.replace) do TSV e da tabela
+  [x] testado com um sourmash de mentira (o seq_to_hashes com outro hash e as
+      mesmas regras): bate com a conta na mao (FASTA de 2 registros, N e
+      minuscula, bloco menor que o k, sequencia repetida com contagem ate 19),
+      com o sliding numa janela do tamanho do registro (contencao e hashes em
+      comum, 2 k x 2 scaled), pela cache .npy (grava na 1a, le na 2a, igual) e
+      com a compactacao forcada a toda hora; erros (FASTA ausente, scaled sem
+      catalogo) param sem gravar saida; driver no qsub falso (12 tarefas +
+      a tabela segurando no array) e --local de ponta a ponta
+  [ ] contra o sourmash de verdade: o --sample 3 primeiro
+  [ ] o manysearch do branchwater como conferencia cruzada (nao implementado)
+
+------------------------------------------------------------- plots-scaleds --
+--scaleds NO plots E NA pintura
+
+  [x] ./kamces plots --scaleds 500 (ou "200 500", 200,500): so esses scaled
+      entram na grade (as colunas do facet); o par do SCALEDS=500 ./kamces
+      sliding, que deixava os scaled de uma rodada antiga entrarem junto
+  [x] ./kamces pintura --scaleds 500: so essas trilhas, nos dois modos
+  [x] pelo NOME do arquivo, antes de abrir qualquer coisa, como o --ks (os
+      dois combinam); so numeros, conferido no driver e no R; as .parts de um
+      scaled de fora nao disparam o aviso; o nome do zip e do PNG nao muda
+  [x] o SCALEDS do ambiente nao filtra o grafico (o config sempre o define)
+  [x] testado no driver com o qsub falso (KAMCES_SCALEDS chega ao job, lista
+      normalizada, erros); o R nao roda aqui
+
+------------------------------------------------------------------ fora --
+REMOVIDOS nesta versao
+
+  [x] razoes (ratios) e tudo que dependia delas: conferir, as fases de razao
+      do reparar, a paleta de pares, a linha de referencia da razao 1
+  [x] entropia, autocorrelacao, plot-entropia, plot-autocorr
+  [x] ranking e exclusivos (o exclusivos de agora e outro: veja acima)
+  [x] a rota antiga catalogs/catalogs_merge (o catalogs.py continua, como
+      biblioteca: e dele que sai a lista de acessos por especie)
+  [x] reparar: metade dele era razao; o que sobrava do sliding ja e feito
+      pelo ./kamces refazer
+  [x] sorensen-dice

@@ -1,0 +1,14 @@
+{
+ "kmers_possiveis_k7": 16384,
+ "kmers_canonicos_k7": 8192,
+ "hashes_por_janela_10kbp": {
+  "200": 50.0,
+  "500": 20.0,
+  "1000": 10.0
+ },
+ "hashes_por_janela_1Mbp_sc500": 2000.0,
+ "janelas_por_catalogo": 1199901,
+ "linhas_total": 43196436,
+ "jaccard_esperado_k7": 0.7047611836279889,
+ "sorensen_de_jaccard_0.6": 0.7499999999999999
+}

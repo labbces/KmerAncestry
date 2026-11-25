@@ -1,0 +1,2033 @@
+{
+ "composicao|passo|Chr01|5": {
+  "cromossomos": 14,
+  "officinarum": 70.82258934937349,
+  "spontaneum": 29.0365866628851,
+  "empate": 0.14082398774141958,
+  "gbp": {
+   "officinarum": 0.7191694,
+   "spontaneum": 0.2948526,
+   "empate": 0.00143
+  }
+ },
+ "composicao|passo|Chr01|10": {
+  "cromossomos": 14,
+  "officinarum": 70.29286027946024,
+  "spontaneum": 29.707139720539757,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.7137906,
+   "spontaneum": 0.30166189,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr01|20": {
+  "cromossomos": 14,
+  "officinarum": 70.76356599644001,
+  "spontaneum": 29.23643400355999,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.7185704,
+   "spontaneum": 0.2968821,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr01|25": {
+  "cromossomos": 14,
+  "officinarum": 70.46291555203572,
+  "spontaneum": 29.53708444796428,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.71551705,
+   "spontaneum": 0.2999349,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr01|30": {
+  "cromossomos": 14,
+  "officinarum": 71.45670582411869,
+  "spontaneum": 28.54329417588131,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.72560892,
+   "spontaneum": 0.2898436,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr01|5": {
+  "cromossomos": 14,
+  "officinarum": 70.56098267388963,
+  "spontaneum": 28.960152008736085,
+  "empate": 0.4788653173742962,
+  "gbp": {
+   "officinarum": 0.7164661443222222,
+   "spontaneum": 0.2940572489555556,
+   "empate": 0.004862330066666668
+  }
+ },
+ "composicao|blocos|Chr01|10": {
+  "cromossomos": 14,
+  "officinarum": 70.75906250978008,
+  "spontaneum": 29.24093749021992,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.7184776144555556,
+   "spontaneum": 0.29690838554444443,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr01|20": {
+  "cromossomos": 14,
+  "officinarum": 69.84247002617724,
+  "spontaneum": 30.15752997382276,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.7091706627000001,
+   "spontaneum": 0.3062153373,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr01|25": {
+  "cromossomos": 14,
+  "officinarum": 74.46275207764448,
+  "spontaneum": 25.537247922355526,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.7560843598111111,
+   "spontaneum": 0.2593016401888889,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr01|30": {
+  "cromossomos": 14,
+  "officinarum": 73.44281938647525,
+  "spontaneum": 26.55718061352475,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.7457281060555556,
+   "spontaneum": 0.2696578939444444,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr02|5": {
+  "cromossomos": 14,
+  "officinarum": 65.59984661834915,
+  "spontaneum": 33.26487583225667,
+  "empate": 1.1352775493941885,
+  "gbp": {
+   "officinarum": 0.5696835,
+   "spontaneum": 0.2888795,
+   "empate": 0.009859
+  }
+ },
+ "composicao|passo|Chr02|10": {
+  "cromossomos": 14,
+  "officinarum": 66.4249047945606,
+  "spontaneum": 33.5750952054394,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5768485,
+   "spontaneum": 0.29157352,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr02|20": {
+  "cromossomos": 14,
+  "officinarum": 66.54522494615637,
+  "spontaneum": 33.45477505384363,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5778934,
+   "spontaneum": 0.29052864,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr02|25": {
+  "cromossomos": 14,
+  "officinarum": 67.23995705175743,
+  "spontaneum": 32.76004294824257,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5839266,
+   "spontaneum": 0.28449543,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr02|30": {
+  "cromossomos": 14,
+  "officinarum": 67.48875546681222,
+  "spontaneum": 32.511244533187785,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5860872,
+   "spontaneum": 0.2823348,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr02|5": {
+  "cromossomos": 14,
+  "officinarum": 63.21281243690261,
+  "spontaneum": 32.6204432748645,
+  "empate": 4.166744288232894,
+  "gbp": {
+   "officinarum": 0.548955192711111,
+   "spontaneum": 0.2832837368555555,
+   "empate": 0.036185004677777764
+  }
+ },
+ "composicao|blocos|Chr02|10": {
+  "cromossomos": 14,
+  "officinarum": 64.19040313728314,
+  "spontaneum": 33.046601389535496,
+  "empate": 2.762995473181368,
+  "gbp": {
+   "officinarum": 0.5574464185222223,
+   "spontaneum": 0.2869854166444445,
+   "empate": 0.023994582611111117
+  }
+ },
+ "composicao|blocos|Chr02|20": {
+  "cromossomos": 14,
+  "officinarum": 66.69895888964285,
+  "spontaneum": 33.30104111035715,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5792315422666666,
+   "spontaneum": 0.2891951197222222,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr02|25": {
+  "cromossomos": 14,
+  "officinarum": 67.2152924540095,
+  "spontaneum": 32.78470754599049,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.583714630688889,
+   "spontaneum": 0.28471070732222226,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr02|30": {
+  "cromossomos": 14,
+  "officinarum": 68.8993921186146,
+  "spontaneum": 31.100607881385404,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.598340235,
+   "spontaneum": 0.270085765,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr03|5": {
+  "cromossomos": 10,
+  "officinarum": 76.69044108694443,
+  "spontaneum": 23.309558913055575,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.6553819,
+   "spontaneum": 0.19919905,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr03|10": {
+  "cromossomos": 10,
+  "officinarum": 76.72742638471281,
+  "spontaneum": 23.272573615287182,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.655698,
+   "spontaneum": 0.19888299,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr03|20": {
+  "cromossomos": 10,
+  "officinarum": 76.3644405855033,
+  "spontaneum": 23.635559414496694,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.652596,
+   "spontaneum": 0.201985,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr03|25": {
+  "cromossomos": 10,
+  "officinarum": 76.30287825261736,
+  "spontaneum": 23.697121747382635,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.6520699,
+   "spontaneum": 0.2025111,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr03|30": {
+  "cromossomos": 10,
+  "officinarum": 74.90464917895436,
+  "spontaneum": 25.095350821045635,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.6401209,
+   "spontaneum": 0.2144601,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr03|5": {
+  "cromossomos": 10,
+  "officinarum": 75.21494360124562,
+  "spontaneum": 24.3707240952028,
+  "empate": 0.4143323035515768,
+  "gbp": {
+   "officinarum": 0.6427493005444445,
+   "spontaneum": 0.20826002275555555,
+   "empate": 0.0035406766999999994
+  }
+ },
+ "composicao|blocos|Chr03|10": {
+  "cromossomos": 10,
+  "officinarum": 76.3297514692481,
+  "spontaneum": 23.6702485307519,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.6522752451,
+   "spontaneum": 0.2022739084666667,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr03|20": {
+  "cromossomos": 10,
+  "officinarum": 77.78819493170545,
+  "spontaneum": 22.211805068294552,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.6647390197888889,
+   "spontaneum": 0.1898109802111111,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr03|25": {
+  "cromossomos": 10,
+  "officinarum": 74.6302570657721,
+  "spontaneum": 25.369742934227894,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.6377528617555555,
+   "spontaneum": 0.21679713824444447,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr03|30": {
+  "cromossomos": 10,
+  "officinarum": 74.879298787536,
+  "spontaneum": 25.120701212464002,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.6398810477888889,
+   "spontaneum": 0.21466895221111112,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr04|5": {
+  "cromossomos": 11,
+  "officinarum": 65.44383079502079,
+  "spontaneum": 34.23303853591558,
+  "empate": 0.32313066906362986,
+  "gbp": {
+   "officinarum": 0.5231364,
+   "spontaneum": 0.27364762,
+   "empate": 0.002583
+  }
+ },
+ "composicao|passo|Chr04|10": {
+  "cromossomos": 11,
+  "officinarum": 65.28962362753735,
+  "spontaneum": 34.71037637246264,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.52190366,
+   "spontaneum": 0.27746327,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr04|20": {
+  "cromossomos": 11,
+  "officinarum": 64.63783218471616,
+  "spontaneum": 35.36216781528384,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5166935,
+   "spontaneum": 0.2826735,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr04|25": {
+  "cromossomos": 11,
+  "officinarum": 64.08844748407178,
+  "spontaneum": 35.91155251592823,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5123019,
+   "spontaneum": 0.2870651,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr04|30": {
+  "cromossomos": 11,
+  "officinarum": 63.302162377258036,
+  "spontaneum": 36.697837622741964,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.50601659,
+   "spontaneum": 0.2933504,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr04|5": {
+  "cromossomos": 11,
+  "officinarum": 64.28617633262238,
+  "spontaneum": 33.35991119517337,
+  "empate": 2.3539124722042546,
+  "gbp": {
+   "officinarum": 0.5139100143555556,
+   "spontaneum": 0.2666824101111111,
+   "empate": 0.018817407744444452
+  }
+ },
+ "composicao|blocos|Chr04|10": {
+  "cromossomos": 11,
+  "officinarum": 64.86148631607155,
+  "spontaneum": 35.13851368392845,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5185085591444444,
+   "spontaneum": 0.2809004408555556,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr04|20": {
+  "cromossomos": 11,
+  "officinarum": 64.6255736178066,
+  "spontaneum": 35.37442638219341,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5166230997222222,
+   "spontaneum": 0.28278659337777773,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr04|25": {
+  "cromossomos": 11,
+  "officinarum": 65.5866643844251,
+  "spontaneum": 34.413335615574894,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5243056978888889,
+   "spontaneum": 0.2751033021111111,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr04|30": {
+  "cromossomos": 11,
+  "officinarum": 65.3620875004743,
+  "spontaneum": 34.63791249952569,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5225104100666667,
+   "spontaneum": 0.27689858993333333,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr05|5": {
+  "cromossomos": 11,
+  "officinarum": 69.14171489550937,
+  "spontaneum": 30.46538061184663,
+  "empate": 0.39290449264400296,
+  "gbp": {
+   "officinarum": 0.5298633827,
+   "spontaneum": 0.233469616,
+   "empate": 0.003011
+  }
+ },
+ "composicao|passo|Chr05|10": {
+  "cromossomos": 11,
+  "officinarum": 69.89221915443817,
+  "spontaneum": 30.107780845561827,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5356148,
+   "spontaneum": 0.23072916,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr05|20": {
+  "cromossomos": 11,
+  "officinarum": 70.00628531012782,
+  "spontaneum": 29.993714689872185,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.536489,
+   "spontaneum": 0.229855047,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr05|25": {
+  "cromossomos": 11,
+  "officinarum": 69.63658336369296,
+  "spontaneum": 30.363416636307043,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5336558,
+   "spontaneum": 0.232688231,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr05|30": {
+  "cromossomos": 11,
+  "officinarum": 68.9152015849174,
+  "spontaneum": 31.084798415082606,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.52812754,
+   "spontaneum": 0.2382165,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr05|5": {
+  "cromossomos": 11,
+  "officinarum": 68.17581369931975,
+  "spontaneum": 29.137352410848244,
+  "empate": 2.6868338898320108,
+  "gbp": {
+   "officinarum": 0.5224514869222222,
+   "spontaneum": 0.22328817605555557,
+   "empate": 0.020590005233333337
+  }
+ },
+ "composicao|blocos|Chr05|10": {
+  "cromossomos": 11,
+  "officinarum": 70.1389534535573,
+  "spontaneum": 29.170088507097542,
+  "empate": 0.6909580393451549,
+  "gbp": {
+   "officinarum": 0.5374951406111111,
+   "spontaneum": 0.22353884755555556,
+   "empate": 0.005295011833333332
+  }
+ },
+ "composicao|blocos|Chr05|20": {
+  "cromossomos": 11,
+  "officinarum": 70.83005053820081,
+  "spontaneum": 29.169949461799188,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5427912179888889,
+   "spontaneum": 0.2235377820111111,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr05|25": {
+  "cromossomos": 11,
+  "officinarum": 71.44935829708186,
+  "spontaneum": 28.55064170291814,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5475371529444444,
+   "spontaneum": 0.21879184705555554,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr05|30": {
+  "cromossomos": 11,
+  "officinarum": 72.06838796536618,
+  "spontaneum": 27.931612034633805,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.5522809568111111,
+   "spontaneum": 0.2140480431888889,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr06|5": {
+  "cromossomos": 9,
+  "officinarum": 53.20769270390687,
+  "spontaneum": 46.79230729609313,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.37188027,
+   "spontaneum": 0.32704173,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr06|10": {
+  "cromossomos": 9,
+  "officinarum": 52.40152739775409,
+  "spontaneum": 47.59847260224591,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.36624584,
+   "spontaneum": 0.33267623,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr06|20": {
+  "cromossomos": 9,
+  "officinarum": 50.376491924285176,
+  "spontaneum": 49.623508075714824,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3520924,
+   "spontaneum": 0.34682963,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr06|25": {
+  "cromossomos": 9,
+  "officinarum": 50.7492145582207,
+  "spontaneum": 49.2507854417793,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3546974,
+   "spontaneum": 0.34422455,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr06|30": {
+  "cromossomos": 9,
+  "officinarum": 50.908370318862474,
+  "spontaneum": 49.091629681137526,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3558098,
+   "spontaneum": 0.3431122,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr06|5": {
+  "cromossomos": 9,
+  "officinarum": 53.96659350631532,
+  "spontaneum": 45.732753150666156,
+  "empate": 0.3006533430185187,
+  "gbp": {
+   "officinarum": 0.3771676650222222,
+   "spontaneum": 0.31962209582222223,
+   "empate": 0.0021012391555555554
+  }
+ },
+ "composicao|blocos|Chr06|10": {
+  "cromossomos": 9,
+  "officinarum": 51.84080161920019,
+  "spontaneum": 48.1591983807998,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.36231069684444445,
+   "spontaneum": 0.33658030315555554,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr06|20": {
+  "cromossomos": 9,
+  "officinarum": 50.31582517636274,
+  "spontaneum": 49.684174823637264,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.35165277373333337,
+   "spontaneum": 0.3472382262666667,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr06|25": {
+  "cromossomos": 9,
+  "officinarum": 51.46937012908864,
+  "spontaneum": 48.53062987091136,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.35971479558888886,
+   "spontaneum": 0.3391762044111111,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr06|30": {
+  "cromossomos": 9,
+  "officinarum": 50.05349512994503,
+  "spontaneum": 49.94650487005497,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3498189165,
+   "spontaneum": 0.3490711721777778,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr07|5": {
+  "cromossomos": 10,
+  "officinarum": 55.81785125403324,
+  "spontaneum": 42.1013712753603,
+  "empate": 2.080777470606448,
+  "gbp": {
+   "officinarum": 0.30162568,
+   "spontaneum": 0.22750525959999998,
+   "empate": 0.011244
+  }
+ },
+ "composicao|passo|Chr07|10": {
+  "cromossomos": 10,
+  "officinarum": 56.51208584913282,
+  "spontaneum": 43.20385212534097,
+  "empate": 0.28406202552620224,
+  "gbp": {
+   "officinarum": 0.30537715,
+   "spontaneum": 0.23346279,
+   "empate": 0.001535
+  }
+ },
+ "composicao|passo|Chr07|20": {
+  "cromossomos": 10,
+  "officinarum": 55.94591015998981,
+  "spontaneum": 44.05408984001019,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.30231774,
+   "spontaneum": 0.23805731,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr07|25": {
+  "cromossomos": 10,
+  "officinarum": 55.57712535099238,
+  "spontaneum": 44.42287464900762,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.30032488,
+   "spontaneum": 0.2400501,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr07|30": {
+  "cromossomos": 10,
+  "officinarum": 55.909768216516305,
+  "spontaneum": 44.090231783483695,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.30212241,
+   "spontaneum": 0.23825259,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr07|5": {
+  "cromossomos": 10,
+  "officinarum": 53.129851996338566,
+  "spontaneum": 41.650108871423974,
+  "empate": 5.2200391322374555,
+  "gbp": {
+   "officinarum": 0.28708675915555554,
+   "spontaneum": 0.22505605276666665,
+   "empate": 0.02820644253333334
+  }
+ },
+ "composicao|blocos|Chr07|10": {
+  "cromossomos": 10,
+  "officinarum": 55.273005376283564,
+  "spontaneum": 41.8811480078664,
+  "empate": 2.845846615850022,
+  "gbp": {
+   "officinarum": 0.2986680939333333,
+   "spontaneum": 0.22630509345555555,
+   "empate": 0.015377553266666658
+  }
+ },
+ "composicao|blocos|Chr07|20": {
+  "cromossomos": 10,
+  "officinarum": 61.682716321725636,
+  "spontaneum": 38.31728367827437,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.33330255764444444,
+   "spontaneum": 0.20704744235555556,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr07|25": {
+  "cromossomos": 10,
+  "officinarum": 56.22608767979602,
+  "spontaneum": 43.77391232020398,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3038176647777778,
+   "spontaneum": 0.2365323352222222,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr07|30": {
+  "cromossomos": 10,
+  "officinarum": 56.485641999527054,
+  "spontaneum": 43.514358000472946,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.30522016654444445,
+   "spontaneum": 0.23512983345555555,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr08|5": {
+  "cromossomos": 9,
+  "officinarum": 73.87590687126684,
+  "spontaneum": 25.557758977197924,
+  "empate": 0.5663341515352466,
+  "gbp": {
+   "officinarum": 0.3409853,
+   "spontaneum": 0.11796566,
+   "empate": 0.002614
+  }
+ },
+ "composicao|passo|Chr08|10": {
+  "cromossomos": 9,
+  "officinarum": 74.77896340357024,
+  "spontaneum": 25.22103659642975,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3451535,
+   "spontaneum": 0.11641147,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr08|20": {
+  "cromossomos": 9,
+  "officinarum": 75.56768819126233,
+  "spontaneum": 24.432311808737666,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.348794,
+   "spontaneum": 0.112771,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr08|25": {
+  "cromossomos": 9,
+  "officinarum": 75.39544809506786,
+  "spontaneum": 24.604551904932134,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.347999,
+   "spontaneum": 0.113566,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr08|30": {
+  "cromossomos": 9,
+  "officinarum": 75.34176118206537,
+  "spontaneum": 24.658238817934635,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3477512,
+   "spontaneum": 0.1138138,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr08|5": {
+  "cromossomos": 9,
+  "officinarum": 72.87758283450106,
+  "spontaneum": 24.735963330180343,
+  "empate": 2.3864538353186004,
+  "gbp": {
+   "officinarum": 0.33635206354444447,
+   "spontaneum": 0.11416394433333332,
+   "empate": 0.011014205477777773
+  }
+ },
+ "composicao|blocos|Chr08|10": {
+  "cromossomos": 9,
+  "officinarum": 74.83823612426178,
+  "spontaneum": 24.78258990909242,
+  "empate": 0.37917396664579417,
+  "gbp": {
+   "officinarum": 0.3454016595666667,
+   "spontaneum": 0.11437933503333333,
+   "empate": 0.0017500054000000004
+  }
+ },
+ "composicao|blocos|Chr08|20": {
+  "cromossomos": 9,
+  "officinarum": 75.30790549280546,
+  "spontaneum": 24.692094507194533,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3475693293,
+   "spontaneum": 0.1139616707,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr08|25": {
+  "cromossomos": 9,
+  "officinarum": 76.3594428109921,
+  "spontaneum": 23.64055718900789,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3524225,
+   "spontaneum": 0.1091085,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr08|30": {
+  "cromossomos": 9,
+  "officinarum": 75.3076669678382,
+  "spontaneum": 24.692333032161795,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.34756822843333335,
+   "spontaneum": 0.11396277156666666,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr09|5": {
+  "cromossomos": 8,
+  "officinarum": 71.8800804312484,
+  "spontaneum": 23.715064134975147,
+  "empate": 4.404855433776457,
+  "gbp": {
+   "officinarum": 0.3696275,
+   "spontaneum": 0.1219495,
+   "empate": 0.022651
+  }
+ },
+ "composicao|passo|Chr09|10": {
+  "cromossomos": 8,
+  "officinarum": 74.01998724301282,
+  "spontaneum": 23.715064134975147,
+  "empate": 2.264948622012026,
+  "gbp": {
+   "officinarum": 0.3806315,
+   "spontaneum": 0.1219495,
+   "empate": 0.011647
+  }
+ },
+ "composicao|passo|Chr09|20": {
+  "cromossomos": 8,
+  "officinarum": 75.44892537940369,
+  "spontaneum": 23.715064134975147,
+  "empate": 0.8360104856211642,
+  "gbp": {
+   "officinarum": 0.3879795,
+   "spontaneum": 0.1219495,
+   "empate": 0.004299
+  }
+ },
+ "composicao|passo|Chr09|25": {
+  "cromossomos": 8,
+  "officinarum": 76.00782143329418,
+  "spontaneum": 23.715064134975147,
+  "empate": 0.277114431730672,
+  "gbp": {
+   "officinarum": 0.3908535,
+   "spontaneum": 0.1219495,
+   "empate": 0.001425
+  }
+ },
+ "composicao|passo|Chr09|30": {
+  "cromossomos": 8,
+  "officinarum": 76.18229656883717,
+  "spontaneum": 23.81770343116283,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3917507,
+   "spontaneum": 0.1224773,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr09|5": {
+  "cromossomos": 8,
+  "officinarum": 70.05929878371238,
+  "spontaneum": 23.560559001960772,
+  "empate": 6.380142214326853,
+  "gbp": {
+   "officinarum": 0.36023883865555556,
+   "spontaneum": 0.12114635116666667,
+   "empate": 0.03280613796666666
+  }
+ },
+ "composicao|blocos|Chr09|10": {
+  "cromossomos": 8,
+  "officinarum": 71.79507902149824,
+  "spontaneum": 23.55967574153018,
+  "empate": 4.645245236971576,
+  "gbp": {
+   "officinarum": 0.3691645527222222,
+   "spontaneum": 0.12114196788888888,
+   "empate": 0.023885479388888884
+  }
+ },
+ "composicao|blocos|Chr09|20": {
+  "cromossomos": 8,
+  "officinarum": 74.10861029213471,
+  "spontaneum": 23.55933475779043,
+  "empate": 2.332054950074853,
+  "gbp": {
+   "officinarum": 0.38106054543333334,
+   "spontaneum": 0.12114021457777778,
+   "empate": 0.01199123998888889
+  }
+ },
+ "composicao|blocos|Chr09|25": {
+  "cromossomos": 8,
+  "officinarum": 75.06525194004487,
+  "spontaneum": 22.044344002067536,
+  "empate": 2.8904040578875847,
+  "gbp": {
+   "officinarum": 0.3859795202555556,
+   "spontaneum": 0.11335025331111111,
+   "empate": 0.01486222643333333
+  }
+ },
+ "composicao|blocos|Chr09|30": {
+  "cromossomos": 8,
+  "officinarum": 74.92584497835654,
+  "spontaneum": 25.074155021643453,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3852627008111111,
+   "spontaneum": 0.1289292991888889,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr10|5": {
+  "cromossomos": 9,
+  "officinarum": 72.36251045539244,
+  "spontaneum": 27.507761031006023,
+  "empate": 0.1297285136015357,
+  "gbp": {
+   "officinarum": 0.3988267,
+   "spontaneum": 0.1516093,
+   "empate": 0.000715
+  }
+ },
+ "composicao|passo|Chr10|10": {
+  "cromossomos": 9,
+  "officinarum": 71.68921560074938,
+  "spontaneum": 28.310784399250615,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3951158,
+   "spontaneum": 0.15603516,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr10|20": {
+  "cromossomos": 9,
+  "officinarum": 69.26613689293363,
+  "spontaneum": 30.733863107066373,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.38176102,
+   "spontaneum": 0.16939,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr10|25": {
+  "cromossomos": 9,
+  "officinarum": 69.35606172218225,
+  "spontaneum": 30.64393827781775,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3822566,
+   "spontaneum": 0.16889436,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Chr10|30": {
+  "cromossomos": 9,
+  "officinarum": 70.82447459951992,
+  "spontaneum": 29.175525400480087,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3903498,
+   "spontaneum": 0.1608012,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr10|5": {
+  "cromossomos": 9,
+  "officinarum": 68.21352845157412,
+  "spontaneum": 27.65362484694183,
+  "empate": 4.132846701484064,
+  "gbp": {
+   "officinarum": 0.375918446,
+   "spontaneum": 0.15239656875555557,
+   "empate": 0.0227757359111111
+  }
+ },
+ "composicao|blocos|Chr10|10": {
+  "cromossomos": 9,
+  "officinarum": 70.99183661189768,
+  "spontaneum": 27.748385763400297,
+  "empate": 1.2597776247020198,
+  "gbp": {
+   "officinarum": 0.39123017776666663,
+   "spontaneum": 0.1529190737,
+   "empate": 0.006942530966666668
+  }
+ },
+ "composicao|blocos|Chr10|20": {
+  "cromossomos": 9,
+  "officinarum": 71.9554360411136,
+  "spontaneum": 28.04456395888641,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3965399320333334,
+   "spontaneum": 0.1545510679666667,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr10|25": {
+  "cromossomos": 9,
+  "officinarum": 71.2532472542145,
+  "spontaneum": 28.746752745785496,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3926696775333333,
+   "spontaneum": 0.15842054314444443,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Chr10|30": {
+  "cromossomos": 9,
+  "officinarum": 70.70603563557461,
+  "spontaneum": 29.293964364425396,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.3896545988444445,
+   "spontaneum": 0.16143640115555555,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Não fusionados|5": {
+  "cromossomos": 91,
+  "officinarum": 77.9895543424136,
+  "spontaneum": 21.12751167608447,
+  "empate": 0.8829339815019176,
+  "gbp": {
+   "officinarum": 4.5944847,
+   "spontaneum": 1.2446542355999999,
+   "empate": 0.052015
+  }
+ },
+ "composicao|passo|Não fusionados|10": {
+  "cromossomos": 91,
+  "officinarum": 78.40149473999352,
+  "spontaneum": 21.37474605698414,
+  "empate": 0.2237592030223401,
+  "gbp": {
+   "officinarum": 4.61875306,
+   "spontaneum": 1.25921928,
+   "empate": 0.013182
+  }
+ },
+ "composicao|passo|Não fusionados|20": {
+  "cromossomos": 91,
+  "officinarum": 78.52534518854,
+  "spontaneum": 21.401681001565326,
+  "empate": 0.07297380989466697,
+  "gbp": {
+   "officinarum": 4.62604953,
+   "spontaneum": 1.260806127,
+   "empate": 0.004299
+  }
+ },
+ "composicao|passo|Não fusionados|25": {
+  "cromossomos": 91,
+  "officinarum": 78.60299879814666,
+  "spontaneum": 21.37281239225938,
+  "empate": 0.024188809593959377,
+  "gbp": {
+   "officinarum": 4.63062363,
+   "spontaneum": 1.259105271,
+   "empate": 0.001425
+  }
+ },
+ "composicao|passo|Não fusionados|30": {
+  "cromossomos": 91,
+  "officinarum": 78.7425879278118,
+  "spontaneum": 21.257412072188206,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 4.63884752,
+   "spontaneum": 1.25230699,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Não fusionados|5": {
+  "cromossomos": 91,
+  "officinarum": 76.17387327433534,
+  "spontaneum": 20.95936099469631,
+  "empate": 2.866765730968345,
+  "gbp": {
+   "officinarum": 4.487376750211111,
+   "spontaneum": 1.2347087680333333,
+   "empate": 0.16888018603333332
+  }
+ },
+ "composicao|blocos|Não fusionados|10": {
+  "cromossomos": 91,
+  "officinarum": 77.68062599366745,
+  "spontaneum": 21.157693310987955,
+  "empate": 1.1616806953445995,
+  "gbp": {
+   "officinarum": 4.576142446455556,
+   "spontaneum": 1.2463933856222222,
+   "empate": 0.06843426235555555
+  }
+ },
+ "composicao|blocos|Não fusionados|20": {
+  "cromossomos": 91,
+  "officinarum": 78.8686197593127,
+  "spontaneum": 20.92782735778185,
+  "empate": 0.2035528829054505,
+  "gbp": {
+   "officinarum": 4.646127009488889,
+   "spontaneum": 1.2328521056111112,
+   "empate": 0.01199123998888889
+  }
+ },
+ "composicao|blocos|Não fusionados|25": {
+  "cromossomos": 91,
+  "officinarum": 79.21875007188088,
+  "spontaneum": 20.528961551290223,
+  "empate": 0.25228837682890093,
+  "gbp": {
+   "officinarum": 4.6667508671333335,
+   "spontaneum": 1.209354465122222,
+   "empate": 0.01486222643333333
+  }
+ },
+ "composicao|blocos|Não fusionados|30": {
+  "cromossomos": 91,
+  "officinarum": 79.51601868404181,
+  "spontaneum": 20.483981315958186,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 4.684264010711111,
+   "spontaneum": 1.206704989288889,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Fusionados|5": {
+  "cromossomos": 14,
+  "officinarum": 15.746862064174367,
+  "spontaneum": 84.07573748660985,
+  "empate": 0.1774004492157749,
+  "gbp": {
+   "officinarum": 0.1856953327,
+   "spontaneum": 0.9914656,
+   "empate": 0.002092
+  }
+ },
+ "composicao|passo|Fusionados|10": {
+  "cromossomos": 14,
+  "officinarum": 15.062610950004885,
+  "spontaneum": 84.93738904999512,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.17762629,
+   "spontaneum": 1.0016267,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Fusionados|20": {
+  "cromossomos": 14,
+  "officinarum": 12.646770981796841,
+  "spontaneum": 87.35322901820315,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.14913743,
+   "spontaneum": 1.0301156,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Fusionados|25": {
+  "cromossomos": 14,
+  "officinarum": 12.124539857011175,
+  "spontaneum": 87.87546014298883,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.142979,
+   "spontaneum": 1.036274,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Fusionados|30": {
+  "cromossomos": 14,
+  "officinarum": 11.439236145619773,
+  "spontaneum": 88.56076385438023,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.13489754,
+   "spontaneum": 1.0443555,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Fusionados|5": {
+  "cromossomos": 14,
+  "officinarum": 16.445171586350433,
+  "spontaneum": 82.53556602134391,
+  "empate": 1.0192623923056536,
+  "gbp": {
+   "officinarum": 0.19391916102222223,
+   "spontaneum": 0.9732478395444445,
+   "empate": 0.012018999433333346
+  }
+ },
+ "composicao|blocos|Fusionados|10": {
+  "cromossomos": 14,
+  "officinarum": 14.826813769084024,
+  "spontaneum": 84.42598425335594,
+  "empate": 0.7472019775600376,
+  "gbp": {
+   "officinarum": 0.17483571221111113,
+   "spontaneum": 0.9955393866777777,
+   "empate": 0.008810901111111104
+  }
+ },
+ "composicao|blocos|Fusionados|20": {
+  "cromossomos": 14,
+  "officinarum": 14.972504008885979,
+  "spontaneum": 85.02749599111402,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.17655367112222223,
+   "spontaneum": 1.0026323288777779,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Fusionados|25": {
+  "cromossomos": 14,
+  "officinarum": 15.031385558437016,
+  "spontaneum": 84.96861444156298,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.1772479941111111,
+   "spontaneum": 1.001938005888889,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Fusionados|30": {
+  "cromossomos": 14,
+  "officinarum": 12.890372987576006,
+  "spontaneum": 87.10962701242399,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 0.15200135614444443,
+   "spontaneum": 1.0271837325333333,
+   "empate": 0.0
+  }
+ },
+ "composicao|passo|Total|5": {
+  "cromossomos": 105,
+  "officinarum": 67.60827377745153,
+  "spontaneum": 31.62646616032226,
+  "empate": 0.765260062226227,
+  "gbp": {
+   "officinarum": 4.7801800327,
+   "spontaneum": 2.2361198356,
+   "empate": 0.054107
+  }
+ },
+ "composicao|passo|Total|10": {
+  "cromossomos": 105,
+  "officinarum": 67.8373837055863,
+  "spontaneum": 31.97617724805114,
+  "empate": 0.18643904636255235,
+  "gbp": {
+   "officinarum": 4.79637935,
+   "spontaneum": 2.26084598,
+   "empate": 0.013182
+  }
+ },
+ "composicao|passo|Total|20": {
+  "cromossomos": 105,
+  "officinarum": 67.53764664490132,
+  "spontaneum": 32.401550637768764,
+  "empate": 0.06080271732992644,
+  "gbp": {
+   "officinarum": 4.77518696,
+   "spontaneum": 2.290921727,
+   "empate": 0.004299
+  }
+ },
+ "composicao|passo|Total|25": {
+  "cromossomos": 105,
+  "officinarum": 67.51524624876748,
+  "spontaneum": 32.46459932419666,
+  "empate": 0.020154427035853562,
+  "gbp": {
+   "officinarum": 4.77360263,
+   "spontaneum": 2.295379271,
+   "empate": 0.001425
+  }
+ },
+ "composicao|passo|Total|30": {
+  "cromossomos": 105,
+  "officinarum": 67.51725450395006,
+  "spontaneum": 32.482745496049944,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 4.77374506,
+   "spontaneum": 2.29666249,
+   "empate": 0.0
+  }
+ },
+ "composicao|blocos|Total|5": {
+  "cromossomos": 105,
+  "officinarum": 66.21209992426226,
+  "spontaneum": 31.22926777146605,
+  "empate": 2.5586323042716903,
+  "gbp": {
+   "officinarum": 4.681295911233334,
+   "spontaneum": 2.2079566075777777,
+   "empate": 0.18089918546666667
+  }
+ },
+ "composicao|blocos|Total|10": {
+  "cromossomos": 105,
+  "officinarum": 67.19764168159364,
+  "spontaneum": 31.709805870696115,
+  "empate": 1.092552447710248,
+  "gbp": {
+   "officinarum": 4.750978158666667,
+   "spontaneum": 2.2419327723,
+   "empate": 0.07724516346666666
+  }
+ },
+ "composicao|blocos|Total|20": {
+  "cromossomos": 105,
+  "officinarum": 68.21179671846845,
+  "spontaneum": 31.61859967750011,
+  "empate": 0.1696036040314434,
+  "gbp": {
+   "officinarum": 4.822680680611111,
+   "spontaneum": 2.235484434488889,
+   "empate": 0.01199123998888889
+  }
+ },
+ "composicao|blocos|Total|25": {
+  "cromossomos": 105,
+  "officinarum": 68.51334728495954,
+  "spontaneum": 31.276441913960067,
+  "empate": 0.21021080108038595,
+  "gbp": {
+   "officinarum": 4.843998861244445,
+   "spontaneum": 2.2112924710111113,
+   "empate": 0.01486222643333333
+  }
+ },
+ "composicao|blocos|Total|30": {
+  "cromossomos": 105,
+  "officinarum": 68.40395988823502,
+  "spontaneum": 31.596040111764975,
+  "empate": 0.0,
+  "gbp": {
+   "officinarum": 4.836265366855556,
+   "spontaneum": 2.2338887218222223,
+   "empate": 0.0
+  }
+ },
+ "cromossomos|passo|5": {
+  "segmentos": 287,
+  "duas_especies": [
+   "Chr01_Copy14",
+   "Chr01_Hap2",
+   "Chr01_Hap3",
+   "Chr01_Hap4",
+   "Chr01_Hap5",
+   "Chr01_Hap6",
+   "Chr01_Hap7",
+   "Chr01_Hap9",
+   "Chr02_Hap12",
+   "Chr02_Hap3",
+   "Chr02_Hap5",
+   "Chr02_Hap6",
+   "Chr02_Hap8",
+   "Chr03_Hap10",
+   "Chr03_Hap3",
+   "Chr03_Hap4",
+   "Chr03_Hap5",
+   "Chr03_Hap7",
+   "Chr03_Hap9",
+   "Chr04_Hap10",
+   "Chr04_Hap2",
+   "Chr04_Hap4",
+   "Chr04_Hap5",
+   "Chr04_Hap6",
+   "Chr04_Hap7",
+   "Chr04_Hap9",
+   "Chr05_Hap3",
+   "Chr05_Hap7",
+   "Chr05_fusion5_7a_Hap1",
+   "Chr05_fusion5_7c_Hap9",
+   "Chr06_Hap1",
+   "Chr06_Hap6",
+   "Chr06_Hap7",
+   "Chr06_Hap9",
+   "Chr06_fusion6_5a_Hap2",
+   "Chr06_fusion6_5b_Hap3",
+   "Chr06_fusion6_5c_Hap4",
+   "Chr06_fusion6_5d_Hap5",
+   "Chr07_Hap10",
+   "Chr07_Hap3",
+   "Chr07_Hap4",
+   "Chr07_Hap5",
+   "Chr07_Hap8",
+   "Chr07_Hap9",
+   "Chr07_fusion7_5a_Hap1",
+   "Chr07_fusion7_5b_Hap2",
+   "Chr08_Hap3",
+   "Chr08_Hap4",
+   "Chr08_fusion8_9b_Hap6",
+   "Chr09_fusion9_8a_Hap2",
+   "Chr10_Hap2",
+   "Chr10_Hap3",
+   "Chr10_Hap4",
+   "Chr10_Hap6"
+  ],
+  "so_officinarum": 32,
+  "so_spontaneum": 6,
+  "uma_especie_e_empate": [
+   "Chr01_Hap10",
+   "Chr01_Hap13",
+   "Chr02_Hap13",
+   "Chr02_Hap4",
+   "Chr04_Hap3",
+   "Chr05_Hap10",
+   "Chr07_Hap7",
+   "Chr08_Hap7",
+   "Chr08_Hap8",
+   "Chr09_Hap4",
+   "Chr09_Hap5",
+   "Chr10_Hap5",
+   "Chr10_Hap7"
+  ],
+  "com_empate": [
+   "Chr01_Hap10",
+   "Chr01_Hap13",
+   "Chr02_Hap13",
+   "Chr02_Hap3",
+   "Chr02_Hap4",
+   "Chr02_Hap6",
+   "Chr04_Hap3",
+   "Chr04_Hap5",
+   "Chr05_Hap10",
+   "Chr07_Hap4",
+   "Chr07_Hap7",
+   "Chr07_fusion7_5b_Hap2",
+   "Chr08_Hap7",
+   "Chr08_Hap8",
+   "Chr09_Hap4",
+   "Chr09_Hap5",
+   "Chr10_Hap2",
+   "Chr10_Hap5",
+   "Chr10_Hap6",
+   "Chr10_Hap7"
+  ]
+ },
+ "cromossomos|passo|10": {
+  "segmentos": 219,
+  "duas_especies": [
+   "Chr01_Copy14",
+   "Chr01_Hap2",
+   "Chr01_Hap3",
+   "Chr01_Hap4",
+   "Chr01_Hap5",
+   "Chr01_Hap6",
+   "Chr01_Hap7",
+   "Chr01_Hap9",
+   "Chr02_Hap12",
+   "Chr02_Hap3",
+   "Chr02_Hap5",
+   "Chr02_Hap6",
+   "Chr02_Hap8",
+   "Chr03_Hap10",
+   "Chr03_Hap3",
+   "Chr03_Hap4",
+   "Chr03_Hap5",
+   "Chr03_Hap7",
+   "Chr03_Hap9",
+   "Chr04_Hap10",
+   "Chr04_Hap2",
+   "Chr04_Hap4",
+   "Chr04_Hap5",
+   "Chr04_Hap6",
+   "Chr04_Hap9",
+   "Chr05_Hap7",
+   "Chr05_fusion5_7a_Hap1",
+   "Chr06_Hap1",
+   "Chr06_Hap7",
+   "Chr06_Hap9",
+   "Chr06_fusion6_5a_Hap2",
+   "Chr06_fusion6_5b_Hap3",
+   "Chr06_fusion6_5c_Hap4",
+   "Chr06_fusion6_5d_Hap5",
+   "Chr07_Hap10",
+   "Chr07_Hap3",
+   "Chr07_Hap4",
+   "Chr07_Hap5",
+   "Chr07_Hap8",
+   "Chr07_fusion7_5a_Hap1",
+   "Chr07_fusion7_5b_Hap2",
+   "Chr08_Hap4",
+   "Chr08_fusion8_9b_Hap6",
+   "Chr09_fusion9_8a_Hap2",
+   "Chr10_Hap2",
+   "Chr10_Hap3",
+   "Chr10_Hap4",
+   "Chr10_Hap6"
+  ],
+  "so_officinarum": 47,
+  "so_spontaneum": 8,
+  "uma_especie_e_empate": [
+   "Chr09_Hap4",
+   "Chr09_Hap5"
+  ],
+  "com_empate": [
+   "Chr07_Hap4",
+   "Chr09_Hap4",
+   "Chr09_Hap5"
+  ]
+ },
+ "cromossomos|passo|20": {
+  "segmentos": 180,
+  "duas_especies": [
+   "Chr01_Hap3",
+   "Chr01_Hap4",
+   "Chr01_Hap6",
+   "Chr01_Hap7",
+   "Chr01_Hap9",
+   "Chr02_Hap12",
+   "Chr02_Hap5",
+   "Chr02_Hap6",
+   "Chr02_Hap8",
+   "Chr03_Hap10",
+   "Chr03_Hap3",
+   "Chr03_Hap4",
+   "Chr03_Hap5",
+   "Chr03_Hap7",
+   "Chr04_Hap2",
+   "Chr04_Hap4",
+   "Chr04_Hap9",
+   "Chr05_Hap7",
+   "Chr05_fusion5_7a_Hap1",
+   "Chr06_Hap1",
+   "Chr06_Hap7",
+   "Chr06_Hap9",
+   "Chr06_fusion6_5b_Hap3",
+   "Chr06_fusion6_5d_Hap5",
+   "Chr07_Hap10",
+   "Chr07_Hap4",
+   "Chr07_Hap5",
+   "Chr07_Hap8",
+   "Chr07_fusion7_5a_Hap1",
+   "Chr08_fusion8_9b_Hap6",
+   "Chr09_fusion9_8a_Hap2",
+   "Chr10_Hap2",
+   "Chr10_Hap3",
+   "Chr10_Hap4",
+   "Chr10_Hap6"
+  ],
+  "so_officinarum": 56,
+  "so_spontaneum": 13,
+  "uma_especie_e_empate": [
+   "Chr09_Hap5"
+  ],
+  "com_empate": [
+   "Chr09_Hap5"
+  ]
+ },
+ "cromossomos|passo|25": {
+  "segmentos": 175,
+  "duas_especies": [
+   "Chr01_Hap3",
+   "Chr01_Hap4",
+   "Chr01_Hap6",
+   "Chr01_Hap7",
+   "Chr01_Hap9",
+   "Chr02_Hap12",
+   "Chr02_Hap5",
+   "Chr02_Hap8",
+   "Chr03_Hap10",
+   "Chr03_Hap3",
+   "Chr03_Hap4",
+   "Chr03_Hap5",
+   "Chr03_Hap7",
+   "Chr04_Hap2",
+   "Chr04_Hap4",
+   "Chr04_Hap9",
+   "Chr05_Hap7",
+   "Chr05_fusion5_7a_Hap1",
+   "Chr06_Hap1",
+   "Chr06_Hap7",
+   "Chr06_Hap9",
+   "Chr06_fusion6_5b_Hap3",
+   "Chr06_fusion6_5d_Hap5",
+   "Chr07_Hap10",
+   "Chr07_Hap4",
+   "Chr07_Hap5",
+   "Chr07_Hap8",
+   "Chr08_fusion8_9b_Hap6",
+   "Chr09_fusion9_8a_Hap2",
+   "Chr10_Hap2",
+   "Chr10_Hap3",
+   "Chr10_Hap6"
+  ],
+  "so_officinarum": 57,
+  "so_spontaneum": 15,
+  "uma_especie_e_empate": [
+   "Chr09_Hap5"
+  ],
+  "com_empate": [
+   "Chr09_Hap5"
+  ]
+ },
+ "cromossomos|passo|30": {
+  "segmentos": 155,
+  "duas_especies": [
+   "Chr01_Hap3",
+   "Chr01_Hap4",
+   "Chr01_Hap6",
+   "Chr01_Hap7",
+   "Chr01_Hap9",
+   "Chr02_Hap5",
+   "Chr02_Hap8",
+   "Chr03_Hap10",
+   "Chr03_Hap3",
+   "Chr03_Hap4",
+   "Chr03_Hap5",
+   "Chr03_Hap7",
+   "Chr04_Hap2",
+   "Chr04_Hap4",
+   "Chr04_Hap9",
+   "Chr05_fusion5_7a_Hap1",
+   "Chr06_Hap1",
+   "Chr06_Hap7",
+   "Chr06_fusion6_5b_Hap3",
+   "Chr06_fusion6_5d_Hap5",
+   "Chr07_Hap10",
+   "Chr07_Hap4",
+   "Chr07_Hap5",
+   "Chr07_Hap8",
+   "Chr08_fusion8_9b_Hap6",
+   "Chr09_fusion9_8a_Hap2",
+   "Chr10_Hap2",
+   "Chr10_Hap3"
+  ],
+  "so_officinarum": 62,
+  "so_spontaneum": 15,
+  "uma_especie_e_empate": [],
+  "com_empate": []
+ },
+ "cromossomos|blocos|5": {
+  "segmentos": 274,
+  "duas_especies": [
+   "Chr01_Copy14",
+   "Chr01_Hap2",
+   "Chr01_Hap3",
+   "Chr01_Hap4",
+   "Chr01_Hap5",
+   "Chr01_Hap6",
+   "Chr01_Hap7",
+   "Chr01_Hap9",
+   "Chr02_Hap12",
+   "Chr02_Hap3",
+   "Chr02_Hap5",
+   "Chr02_Hap6",
+   "Chr02_Hap8",
+   "Chr03_Hap10",
+   "Chr03_Hap3",
+   "Chr03_Hap4",
+   "Chr03_Hap5",
+   "Chr03_Hap7",
+   "Chr03_Hap9",
+   "Chr04_Hap10",
+   "Chr04_Hap2",
+   "Chr04_Hap4",
+   "Chr04_Hap5",
+   "Chr04_Hap6",
+   "Chr04_Hap7",
+   "Chr04_Hap9",
+   "Chr05_Hap7",
+   "Chr05_fusion5_7a_Hap1",
+   "Chr06_Hap1",
+   "Chr06_Hap6",
+   "Chr06_Hap7",
+   "Chr06_Hap9",
+   "Chr06_fusion6_5a_Hap2",
+   "Chr06_fusion6_5b_Hap3",
+   "Chr06_fusion6_5c_Hap4",
+   "Chr06_fusion6_5d_Hap5",
+   "Chr07_Hap10",
+   "Chr07_Hap3",
+   "Chr07_Hap4",
+   "Chr07_Hap5",
+   "Chr07_Hap8",
+   "Chr07_fusion7_5a_Hap1",
+   "Chr07_fusion7_5b_Hap2",
+   "Chr08_Hap4",
+   "Chr08_fusion8_9b_Hap6",
+   "Chr09_fusion9_8a_Hap2",
+   "Chr10_Hap2",
+   "Chr10_Hap3",
+   "Chr10_Hap4",
+   "Chr10_Hap6"
+  ],
+  "so_officinarum": 27,
+  "so_spontaneum": 6,
+  "uma_especie_e_empate": [
+   "Chr01_Hap10",
+   "Chr01_Hap13",
+   "Chr02_Hap13",
+   "Chr02_Hap4",
+   "Chr02_Hap7",
+   "Chr02_Hap9",
+   "Chr03_Hap8",
+   "Chr04_Hap3",
+   "Chr05_Hap10",
+   "Chr05_Hap6",
+   "Chr05_fusion5_7c_Hap9",
+   "Chr07_Hap7",
+   "Chr08_Hap5",
+   "Chr08_Hap7",
+   "Chr08_Hap8",
+   "Chr09_Hap4",
+   "Chr09_Hap5",
+   "Chr09_Hap6",
+   "Chr10_Hap5",
+   "Chr10_Hap7",
+   "Chr10_Hap8",
+   "Chr10_Hap9"
+  ],
+  "com_empate": [
+   "Chr01_Hap10",
+   "Chr01_Hap13",
+   "Chr02_Hap13",
+   "Chr02_Hap3",
+   "Chr02_Hap4",
+   "Chr02_Hap6",
+   "Chr02_Hap7",
+   "Chr02_Hap9",
+   "Chr03_Hap8",
+   "Chr04_Hap3",
+   "Chr04_Hap5",
+   "Chr04_Hap6",
+   "Chr04_Hap9",
+   "Chr05_Hap10",
+   "Chr05_Hap6",
+   "Chr05_Hap7",
+   "Chr05_fusion5_7c_Hap9",
+   "Chr06_Hap9",
+   "Chr07_Hap3",
+   "Chr07_Hap4",
+   "Chr07_Hap7",
+   "Chr07_Hap8",
+   "Chr07_fusion7_5b_Hap2",
+   "Chr08_Hap5",
+   "Chr08_Hap7",
+   "Chr08_Hap8",
+   "Chr09_Hap4",
+   "Chr09_Hap5",
+   "Chr09_Hap6",
+   "Chr10_Hap2",
+   "Chr10_Hap5",
+   "Chr10_Hap6",
+   "Chr10_Hap7",
+   "Chr10_Hap8",
+   "Chr10_Hap9"
+  ]
+ },
+ "cromossomos|blocos|10": {
+  "segmentos": 200,
+  "duas_especies": [
+   "Chr01_Copy14",
+   "Chr01_Hap2",
+   "Chr01_Hap3",
+   "Chr01_Hap4",
+   "Chr01_Hap5",
+   "Chr01_Hap6",
+   "Chr01_Hap7",
+   "Chr01_Hap9",
+   "Chr02_Hap12",
+   "Chr02_Hap5",
+   "Chr02_Hap6",
+   "Chr02_Hap8",
+   "Chr03_Hap10",
+   "Chr03_Hap3",
+   "Chr03_Hap4",
+   "Chr03_Hap5",
+   "Chr03_Hap7",
+   "Chr03_Hap9",
+   "Chr04_Hap10",
+   "Chr04_Hap2",
+   "Chr04_Hap4",
+   "Chr04_Hap5",
+   "Chr04_Hap6",
+   "Chr04_Hap9",
+   "Chr05_fusion5_7a_Hap1",
+   "Chr06_Hap1",
+   "Chr06_Hap7",
+   "Chr06_Hap9",
+   "Chr06_fusion6_5a_Hap2",
+   "Chr06_fusion6_5b_Hap3",
+   "Chr06_fusion6_5d_Hap5",
+   "Chr07_Hap10",
+   "Chr07_Hap3",
+   "Chr07_Hap4",
+   "Chr07_Hap5",
+   "Chr07_Hap8",
+   "Chr07_fusion7_5a_Hap1",
+   "Chr08_Hap4",
+   "Chr08_fusion8_9b_Hap6",
+   "Chr09_fusion9_8a_Hap2",
+   "Chr10_Hap2",
+   "Chr10_Hap3",
+   "Chr10_Hap4",
+   "Chr10_Hap6"
+  ],
+  "so_officinarum": 43,
+  "so_spontaneum": 9,
+  "uma_especie_e_empate": [
+   "Chr02_Hap13",
+   "Chr02_Hap3",
+   "Chr02_Hap4",
+   "Chr02_Hap9",
+   "Chr05_Hap10",
+   "Chr07_fusion7_5b_Hap2",
+   "Chr08_Hap8",
+   "Chr09_Hap4",
+   "Chr09_Hap5"
+  ],
+  "com_empate": [
+   "Chr02_Hap13",
+   "Chr02_Hap3",
+   "Chr02_Hap4",
+   "Chr02_Hap9",
+   "Chr05_Hap10",
+   "Chr07_Hap4",
+   "Chr07_fusion7_5b_Hap2",
+   "Chr08_Hap8",
+   "Chr09_Hap4",
+   "Chr09_Hap5",
+   "Chr10_Hap2"
+  ]
+ },
+ "cromossomos|blocos|20": {
+  "segmentos": 148,
+  "duas_especies": [
+   "Chr01_Hap3",
+   "Chr01_Hap4",
+   "Chr01_Hap6",
+   "Chr01_Hap7",
+   "Chr01_Hap9",
+   "Chr02_Hap12",
+   "Chr02_Hap5",
+   "Chr02_Hap8",
+   "Chr03_Hap10",
+   "Chr03_Hap3",
+   "Chr03_Hap4",
+   "Chr03_Hap5",
+   "Chr03_Hap7",
+   "Chr04_Hap2",
+   "Chr04_Hap4",
+   "Chr04_Hap9",
+   "Chr05_fusion5_7a_Hap1",
+   "Chr06_Hap1",
+   "Chr06_Hap7",
+   "Chr06_Hap9",
+   "Chr06_fusion6_5b_Hap3",
+   "Chr06_fusion6_5d_Hap5",
+   "Chr07_Hap10",
+   "Chr07_Hap5",
+   "Chr07_Hap8",
+   "Chr07_fusion7_5a_Hap1",
+   "Chr08_fusion8_9b_Hap6",
+   "Chr09_fusion9_8a_Hap2",
+   "Chr10_Hap2",
+   "Chr10_Hap3",
+   "Chr10_Hap4"
+  ],
+  "so_officinarum": 60,
+  "so_spontaneum": 13,
+  "uma_especie_e_empate": [
+   "Chr09_Hap5"
+  ],
+  "com_empate": [
+   "Chr09_Hap5"
+  ]
+ },
+ "cromossomos|blocos|25": {
+  "segmentos": 140,
+  "duas_especies": [
+   "Chr01_Hap4",
+   "Chr01_Hap6",
+   "Chr01_Hap7",
+   "Chr01_Hap9",
+   "Chr02_Hap5",
+   "Chr02_Hap8",
+   "Chr03_Hap10",
+   "Chr03_Hap3",
+   "Chr03_Hap4",
+   "Chr03_Hap5",
+   "Chr03_Hap7",
+   "Chr04_Hap2",
+   "Chr04_Hap4",
+   "Chr05_fusion5_7a_Hap1",
+   "Chr06_Hap1",
+   "Chr06_Hap7",
+   "Chr06_Hap9",
+   "Chr06_fusion6_5b_Hap3",
+   "Chr06_fusion6_5d_Hap5",
+   "Chr07_Hap10",
+   "Chr07_Hap5",
+   "Chr07_Hap8",
+   "Chr08_fusion8_9b_Hap6",
+   "Chr09_fusion9_8a_Hap2",
+   "Chr10_Hap2",
+   "Chr10_Hap3"
+  ],
+  "so_officinarum": 62,
+  "so_spontaneum": 16,
+  "uma_especie_e_empate": [
+   "Chr09_Hap5"
+  ],
+  "com_empate": [
+   "Chr09_Hap5"
+  ]
+ },
+ "cromossomos|blocos|30": {
+  "segmentos": 135,
+  "duas_especies": [
+   "Chr01_Hap4",
+   "Chr01_Hap6",
+   "Chr01_Hap7",
+   "Chr02_Hap5",
+   "Chr02_Hap8",
+   "Chr03_Hap10",
+   "Chr03_Hap3",
+   "Chr03_Hap4",
+   "Chr03_Hap5",
+   "Chr04_Hap2",
+   "Chr04_Hap4",
+   "Chr04_Hap9",
+   "Chr05_fusion5_7a_Hap1",
+   "Chr06_Hap1",
+   "Chr06_Hap7",
+   "Chr06_fusion6_5b_Hap3",
+   "Chr06_fusion6_5d_Hap5",
+   "Chr07_Hap10",
+   "Chr07_Hap5",
+   "Chr07_Hap8",
+   "Chr08_fusion8_9b_Hap6",
+   "Chr09_fusion9_8a_Hap2",
+   "Chr10_Hap2",
+   "Chr10_Hap3"
+  ],
+  "so_officinarum": 64,
+  "so_spontaneum": 17,
+  "uma_especie_e_empate": [],
+  "com_empate": []
+ }
+}

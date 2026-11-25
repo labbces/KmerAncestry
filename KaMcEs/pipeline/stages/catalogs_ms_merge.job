@@ -1,0 +1,282 @@
+#!/bin/bash
+#$ -N kamces_cat_ms_merge
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# Junta os zips por acesso numa assinatura por (especie, k, scaled).
+#
+# Existe porque o esboço passou a ser uma tarefa POR ACESSO: 78 tarefas em vez
+# de 4, para a fila encher. Cada uma grava o seu zip e vai embora; este job,
+# encadeado por -hold_jid, faz o `sourmash sig merge` de cada especie.
+#
+# FUNDE O FINO, DERIVA O RESTO. Merge e downsample comutam: o downsample e um
+# filtro pelo VALOR do hash (guarda os < MAX/scaled) e o merge e a uniao com
+# soma de abundancias. Filtrar e depois unir da exatamente o mesmo conjunto
+# que unir e depois filtrar - a pertinencia de um hash ao conjunto grosso nao
+# depende de qual sketch ele veio. Entao derivar do catalogo fundido e
+# identico, hash a hash e abundancia a abundancia, a fundir os zips grossos -
+# e custa um downsample por (especie, k) em vez de um por (acesso, k).
+#
+# PRE-VOO. Ele NAO grava combinacao com acesso faltando, e agora nem comeca:
+# confere TODOS os conjuntos (--all e cada nivel do --uniformizado) antes de
+# fundir o primeiro. Um catalogo com 22 dos 23 acessos tem cara de completo e
+# contamina tudo o que vem depois em silencio.
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+kamces_require_python sourmash
+set -euo pipefail
+
+kamces_banner "01b merge dos catalogos (manysketch)"
+ESPECIE=$(kamces_param "$MANIFEST" 1)
+STAGES="${STAGES:-$(cd "$(dirname "$0")" && pwd)}"
+ZIPS="${CATALOGS_MS_ZIPS:-$CATALOGS_DIR/zips_por_acesso}"
+mkdir -p "$CATALOGS_DIR"
+command -v sourmash >/dev/null 2>&1 || kamces_die "'sourmash' nao esta no PATH"
+[ -n "${KS// /}" ] || kamces_die "KS esta vazio no config.sh"
+[ -n "${SCALEDS// /}" ] || kamces_die "SCALEDS esta vazio no config.sh"
+
+rm -f "$CATALOGS_DIR/${ESPECIE}_"*.parcial.sig 2>/dev/null || true
+rm -f "$CATALOGS_DIR/${ESPECIE}_uniformizado_"*.parcial.sig 2>/dev/null || true
+
+ACESSOS=()
+while IFS= read -r linha; do [ -n "$linha" ] && ACESSOS+=("$linha"); done < <(
+    STAGES="$STAGES" python3 - "$ESPECIE" <<'PY'
+import os, sys
+sys.path.insert(0, os.environ["STAGES"])
+from catalogs import samples_for_species
+for a in samples_for_species(sys.argv[1], "skip"):
+    print(a)
+PY
+)
+[ "${#ACESSOS[@]}" -gt 0 ] || kamces_die "sem lista de acessos para $ESPECIE"
+
+nome_zip() { echo "${ESPECIE}_${1}_k${2}_scaled${3}.zip"; }
+zip_de()   { echo "$ZIPS/$(nome_zip "$1" "$2" "$3")"; }
+
+# --- quais conjuntos de acessos vao ser fundidos ----------------------------
+# MODO_ALL: todos os acessos  -> {especie}_{k}_scaled{N}.sig
+# NIVEIS (--uniformizado), subconjuntos de profundidade equivalente:
+#   padrao -> {especie}_uniformizado_{k}_scaled{N}.sig
+#   metade -> {especie}_uniformizado_metade_{k}_scaled{N}.sig
+#   quarto -> {especie}_uniformizado_quarto_{k}_scaled{N}.sig
+# SEMPRE do maior para o menor. Os tres saem dos mesmos zips por acesso (os
+# niveis sao aninhados), entao nenhum depende de outro estar pronto.
+# Sem MODO_ALL nem nivel, faz --all (o comportamento de sempre).
+# O NIVEIS chega com "+" no lugar do espaco: o -v do qsub corta na virgula.
+NIVEIS="${NIVEIS:-}"; NIVEIS="${NIVEIS//+/ }"
+# MODO_UNI sem NIVEIS = o --uniforme de antes = so o padrao
+[ -n "${MODO_UNI:-}" ] && [ -z "${NIVEIS// /}" ] && NIVEIS="padrao"
+[ -z "${MODO_ALL:-}${NIVEIS// /}" ] && MODO_ALL=1
+
+sufixo_nivel() {
+    case "$1" in
+        padrao) echo "_uniformizado" ;;
+        metade) echo "_uniformizado_metade" ;;
+        quarto) echo "_uniformizado_quarto" ;;
+    esac
+}
+NIVEIS_ORD=""
+for nv in padrao metade quarto; do
+    case " $NIVEIS " in *" $nv "*) NIVEIS_ORD="${NIVEIS_ORD:+$NIVEIS_ORD }$nv" ;; esac
+done
+if [ -n "$NIVEIS_ORD" ]; then
+    [ -n "${SELECAO:-}" ] && [ -f "${SELECAO:-}" ] || kamces_die \
+        "--uniformizado precisa da lista de acessos selecionados (SELECAO vazio ou inexistente)"
+    echo "INFO [niveis] $ESPECIE: ${NIVEIS_ORD// /, } (do maior para o menor)"
+fi
+# Os acessos de um nivel, da SELECAO congelada no instantaneo. Linha de 3
+# campos = nivel, especie, acesso; a de 2 campos e o formato antigo (so o
+# padrao), aceito para nao quebrar instantaneo velho.
+acessos_do_nivel() {
+    awk -F'\t' -v n="$1" -v e="$ESPECIE" \
+        'NF>=3 && $1==n && $2==e {print $3}
+         NF==2 && n=="padrao" && $1==e {print $2}' "$SELECAO"
+}
+
+# --- o que se funde e o que se deriva ---------------------------------------
+FINO=$(printf '%s\n' $SCALEDS | sort -n | head -1)
+GROSSOS=$(printf '%s\n' $SCALEDS | sort -n | tail -n +2 | tr '\n' ' ')
+ESCALAS_MERGE="$FINO"
+if [ -n "${MS_TODOS_SCALED:-}" ]; then
+    ESCALAS_MERGE="$SCALEDS"; GROSSOS=""
+    echo "INFO [modo] MS_TODOS_SCALED=1: funde cada scaled dos zips, sem derivar"
+else
+    echo "INFO [modo] funde scaled=$FINO e deriva {${GROSSOS% }} por downsample"
+fi
+
+# --- zips que EXISTEM E ABREM ------------------------------------------------
+# Um manysketch interrompido deixa arquivo truncado: ele tem bytes, passa num
+# `[ -s ]`, e so estoura aqui dentro, no meio do merge, com a metade das
+# especies ja gravada. O zips_ok.py le o indice no fim de cada zip; a pasta
+# inteira e conferida de uma vez so.
+VALIDOS=$(python3 "$STAGES/zips_ok.py" --dir "$ZIPS" 2>/dev/null || true)
+tem_zip() {   # $1 = nome do arquivo (sem caminho)
+    case $'\n'"$VALIDOS"$'\n' in *$'\n'"$1"$'\n'*) return 0 ;; esac
+    return 1
+}
+
+# --- PRE-VOO -----------------------------------------------------------------
+# Confere os dois conjuntos ANTES de fundir qualquer coisa. So conta o que
+# ainda falta gravar: combinacao que ja existe em disco nao precisa dos zips.
+FALTAS=0
+FALTAS_TXT=""
+confere() {   # $1 = sufixo   resto = acessos
+    local sufixo="$1"; shift
+    local lista=("$@")
+    local nome="${ESPECIE}${sufixo}"
+    [ "${#lista[@]}" -gt 0 ] || return 0
+    local k sc a n_falta exemplo alvo
+    for k in $KS; do
+        # este k ainda precisa de alguma saida?
+        local precisa=""
+        for sc in $SCALEDS; do
+            alvo="$CATALOGS_DIR/${nome}_${k}_scaled${sc}.sig"
+            { [ -s "$alvo" ] && [ -z "${FORCAR:-}" ]; } || precisa=1
+        done
+        [ -n "$precisa" ] || continue
+        for sc in $ESCALAS_MERGE; do
+            n_falta=0; exemplo=""
+            for a in "${lista[@]}"; do
+                if ! tem_zip "$(nome_zip "$a" "$k" "$sc")"; then
+                    n_falta=$(( n_falta + 1 ))
+                    [ -z "$exemplo" ] && exemplo="$a"
+                fi
+            done
+            if [ "$n_falta" -gt 0 ]; then
+                FALTAS=$(( FALTAS + n_falta ))
+                FALTAS_TXT="${FALTAS_TXT}
+  $nome k=$k scaled=$sc: $n_falta de ${#lista[@]} acesso(s) sem zip valido (ex.: $exemplo)"
+            fi
+        done
+    done
+}
+[ -n "${MODO_ALL:-}" ] && confere "" "${ACESSOS[@]}"
+for nv in $NIVEIS_ORD; do
+    LISTA_NV=()
+    mapfile -t LISTA_NV < <(acessos_do_nivel "$nv")
+    confere "$(sufixo_nivel "$nv")" ${LISTA_NV[@]+"${LISTA_NV[@]}"}
+done
+
+if [ "$FALTAS" -gt 0 ]; then
+    echo "ERROR [pre-voo] $ESPECIE: nao vou fundir nada - falta zip:" >&2
+    printf '%s\n' "$FALTAS_TXT" >&2
+    echo "  Rode  ./kamces catalogs-ms --reparar  (ele varre, apaga o que esta" >&2
+    echo "  quebrado e refaz so o scaled=$FINO dos acessos que faltam) e volte aqui." >&2
+    exit 1
+fi
+echo "INFO [pre-voo] $ESPECIE: todos os zips exigidos existem e abrem"
+
+# --- merge -------------------------------------------------------------------
+FEITOS=0; PULADOS=0; DERIVADOS=0
+
+funde() {   # $1 = sufixo da especie ("" ou "_uniformizado")   resto = acessos
+    local sufixo="$1"; shift
+    local lista=("$@")
+    local nome="${ESPECIE}${sufixo}"
+    if [ "${#lista[@]}" -eq 0 ]; then
+        if [ "$ESPECIE" = "${UNIFORME_REF:-spontaneum}" ] && [ "$sufixo" = "_uniformizado" ]; then
+            echo "INFO [pula] $nome: $ESPECIE e a referencia - o catalogo normal faz o papel do uniformizado"
+        else
+            echo "INFO [pula] $nome: nenhum acesso selecionado para esta especie"
+        fi
+        return 0
+    fi
+    echo "INFO [conjunto] $nome: ${#lista[@]} acesso(s)"
+    local k sc a FINAL PARCIAL BASE ENTRADAS
+    for k in $KS; do
+        # 1. funde os zips (so o fino, ou todos com MS_TODOS_SCALED)
+        for sc in $ESCALAS_MERGE; do
+            FINAL="$CATALOGS_DIR/${nome}_${k}_scaled${sc}.sig"
+            if [ -s "$FINAL" ] && [ -z "${FORCAR:-}" ]; then
+                PULADOS=$(( PULADOS + 1 )); continue
+            fi
+            ENTRADAS=()
+            for a in "${lista[@]}"; do ENTRADAS+=("$(zip_de "$a" "$k" "$sc")"); done
+            PARCIAL="$CATALOGS_DIR/${nome}_${k}_scaled${sc}.parcial.sig"
+            echo "INFO [merge] $nome k=$k scaled=$sc <- ${#ENTRADAS[@]} acesso(s)"
+            if ! sourmash sig merge "${ENTRADAS[@]}" -k "$k" -o "$PARCIAL"; then
+                rm -f "$PARCIAL"
+                kamces_die "sig merge falhou em $nome k=$k scaled=$sc.
+  Se foi memoria, peca mais com  H_VMEM=32G ./kamces catalogs-ms --so-merge
+  (os zips por acesso estao guardados; nada precisa ser rebaixado)."
+            fi
+            [ -s "$PARCIAL" ] || { rm -f "$PARCIAL"; kamces_die "merge vazio em $nome k=$k scaled=$sc"; }
+            mv -f "$PARCIAL" "$FINAL"
+            echo "INFO [saida] $(basename "$FINAL")  ($(du -h "$FINAL" | cut -f1))"
+            FEITOS=$(( FEITOS + 1 ))
+        done
+        # 2. deriva os grossos do fundido
+        BASE="$CATALOGS_DIR/${nome}_${k}_scaled${FINO}.sig"
+        for sc in $GROSSOS; do
+            FINAL="$CATALOGS_DIR/${nome}_${k}_scaled${sc}.sig"
+            if [ -s "$FINAL" ] && [ -z "${FORCAR:-}" ]; then
+                PULADOS=$(( PULADOS + 1 )); continue
+            fi
+            [ -s "$BASE" ] || kamces_die \
+                "sem $(basename "$BASE") nao ha de onde derivar scaled=$sc"
+            PARCIAL="$CATALOGS_DIR/${nome}_${k}_scaled${sc}.parcial.sig"
+            echo "INFO [deriva] $nome k=$k scaled=$sc <- scaled=$FINO (downsample)"
+            if ! sourmash sig downsample --scaled "$sc" -k "$k" "$BASE" -o "$PARCIAL"; then
+                rm -f "$PARCIAL"
+                kamces_die "sig downsample falhou em $nome k=$k scaled=$sc"
+            fi
+            [ -s "$PARCIAL" ] || { rm -f "$PARCIAL"; kamces_die "downsample vazio em $nome k=$k scaled=$sc"; }
+            mv -f "$PARCIAL" "$FINAL"
+            echo "INFO [saida] $(basename "$FINAL")  ($(du -h "$FINAL" | cut -f1))"
+            DERIVADOS=$(( DERIVADOS + 1 ))
+        done
+    done
+}
+
+[ -n "${MODO_ALL:-}" ] && funde "" "${ACESSOS[@]}"
+for nv in $NIVEIS_ORD; do
+    LISTA_NV=()
+    mapfile -t LISTA_NV < <(acessos_do_nivel "$nv")
+    funde "$(sufixo_nivel "$nv")" ${LISTA_NV[@]+"${LISTA_NV[@]}"}
+done
+
+echo "INFO [fim] $ESPECIE: $FEITOS fundido(s), $DERIVADOS derivado(s), $PULADOS ja existiam"
+# OS ZIPS SAO A UNICA COPIA POR ACESSO, e isso ficou mais serio desde que o
+# esboço passou a gravar so o scaled fino: aquele zip e a fonte de TODOS os
+# scaled daquele acesso, e perde-lo custa um re-download de dias. Por isso o
+# APAGAR_ZIPS confere, antes de apagar, que TUDO o que sai destes zips esta
+# em disco:
+#   1. todas as saidas de --all da especie;
+#   2. os TRES niveis uniformizados (padrao, metade e quarto) - mesmo os que
+#      esta corrida nao pediu: apagar antes obrigaria a rebaixar FASTQ para o
+#      nivel que faltar.
+# APAGAR_ZIPS=sempre pula as conferencias, para quem tem certeza.
+if [ -z "${APAGAR_ZIPS:-}" ]; then
+    echo "INFO [limpa] zips por acesso MANTIDOS em $ZIPS (APAGAR_ZIPS=1 apaga)"
+else
+    FALTA_SAIDA=""
+    for k in $KS; do for sc in $SCALEDS; do
+        [ -s "$CATALOGS_DIR/${ESPECIE}_${k}_scaled${sc}.sig" ] \
+            || FALTA_SAIDA="${ESPECIE}_${k}_scaled${sc}.sig"
+    done; done
+    FALTA_NIVEL=""
+    for nv in padrao metade quarto; do
+        # a referencia nao tem _uniformizado no padrao: o normal faz o papel
+        [ "$nv" = padrao ] && [ "$ESPECIE" = "${UNIFORME_REF:-spontaneum}" ] && continue
+        for k in $KS; do for sc in $SCALEDS; do
+            [ -s "$CATALOGS_DIR/${ESPECIE}$(sufixo_nivel "$nv")_${k}_scaled${sc}.sig" ] \
+                || FALTA_NIVEL="${ESPECIE}$(sufixo_nivel "$nv")_${k}_scaled${sc}.sig"
+        done; done
+    done
+    if [ "$APAGAR_ZIPS" != "sempre" ] && [ -n "$FALTA_SAIDA" ]; then
+        echo "INFO [limpa] NAO apaguei os zips: falta $FALTA_SAIDA em disco."
+    elif [ "$APAGAR_ZIPS" != "sempre" ] && [ -n "$FALTA_NIVEL" ]; then
+        echo "INFO [limpa] NAO apaguei os zips: falta $FALTA_NIVEL em disco."
+        echo "INFO [limpa]   Os niveis uniformizados saem destes zips; sem eles, o"
+        echo "INFO [limpa]   que falta exigiria rebaixar os FASTQ. Rode o merge com"
+        echo "INFO [limpa]   --uniformizado todos, ou APAGAR_ZIPS=sempre."
+    else
+        for a in "${ACESSOS[@]}"; do for k in $KS; do for sc in $SCALEDS; do
+            rm -f "$(zip_de "$a" "$k" "$sc")"
+        done; done; done
+        echo "INFO [limpa] zips por acesso de $ESPECIE apagados (APAGAR_ZIPS=$APAGAR_ZIPS)"
+    fi
+fi
+echo "fim: $(date '+%F %T')"

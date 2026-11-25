@@ -1,0 +1,44 @@
+#!/bin/bash
+#$ -N kamces_plots
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+kamces_load_module "$MODULE_R"
+set -euo pipefail
+export R_ENV_DIR
+
+kamces_banner "04 graficos"
+IN=$(kamces_param  "$MANIFEST" 1)
+OUT=$(kamces_param "$MANIFEST" 2)
+[ -n "$IN" ] || kamces_die "linha $SGE_TASK_ID vazia em $MANIFEST"
+
+echo " entrada: $IN"
+echo " saida  : $OUT"
+mkdir -p "$OUT"
+
+# Repassados ao R por ambiente (o #$ -V ja propaga, mas explicitar deixa o
+# log dizer o que foi pedido).
+export KAMCES_METRICAS="${KAMCES_METRICAS:-}"
+export KAMCES_ESCALAS="${KAMCES_ESCALAS:-}"
+export KAMCES_KS="${KAMCES_KS:-}"
+export KAMCES_SCALEDS="${KAMCES_SCALEDS:-}"
+export KAMCES_LINHA="${KAMCES_LINHA:-}"
+export KAMCES_SUAVIZAR="${KAMCES_SUAVIZAR:-}"
+export KAMCES_BANDA="${KAMCES_BANDA:-}"
+# A janela do sliding (w, d): o plots.R le so os *_w{w}_d{d}.parquet e poe a
+# janela no nome do zip e dos PNG.
+export KAMCES_W="${KAMCES_W:-}" KAMCES_D="${KAMCES_D:-}"
+[ -n "$KAMCES_W" ] && echo " janela  : w=$KAMCES_W d=$KAMCES_D"
+[ -n "$KAMCES_METRICAS" ] && echo " metricas: $KAMCES_METRICAS"
+[ -n "$KAMCES_ESCALAS" ]  && echo " escalas : $KAMCES_ESCALAS"
+[ -n "$KAMCES_KS" ]       && echo " ks      : $KAMCES_KS"
+[ -n "$KAMCES_SCALEDS" ]  && echo " scaleds : $KAMCES_SCALEDS"
+case "${KAMCES_LINHA:-movel}" in
+    movel) echo " linha   : mediana movel de ${KAMCES_SUAVIZAR:-1000} kb${KAMCES_BANDA:+, sem banda}" ;;
+    *)     echo " linha   : $KAMCES_LINHA" ;;
+esac
+
+Rscript --quiet --vanilla "$STAGES/plots.R" "$IN" "$OUT"
+echo "fim: $(date '+%F %T')"

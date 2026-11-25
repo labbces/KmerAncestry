@@ -1,0 +1,21 @@
+#!/bin/bash
+#$ -N kamces_filter_te
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# filter-TE: os k-mers REPETITIVOS de UM catalogo - fica so abundancia > N (o
+# FILTRO_TE do config, padrao 100; o ./kamces filter-TE manda o minimo N + 1).
+# Uma tarefa por arquivo (especie x tipo x k x scaled).
+#
+# E o MESMO filtro do filtrar.job: em fluxo (~100 MB de RAM, de qualquer
+# tamanho), conferido contra o `sourmash sig filter` de verdade no comeco de
+# cada tarefa, e o corte anotado em filtrados_cortes/ depois do .sig. Este
+# arquivo so existe para o filter-TE ter nome e log proprios na fila
+# (kamces_filter_te, log/filter_te), sem repetir o filtro.
+#
+# Manifesto: entrada<TAB>saida<TAB>minimo<TAB>k<TAB>scaled<TAB>registro
+# =============================================================================
+STAGES="${STAGES:-$(cd "$(dirname "$0")" && pwd)}"
+exec bash "$STAGES/filtrar.job"

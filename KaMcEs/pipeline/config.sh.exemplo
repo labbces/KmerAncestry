@@ -1,0 +1,321 @@
+# =============================================================================
+# KaMcEs - configuracao unica
+#
+# Edite SO este arquivo. Todos os estagios o carregam automaticamente; voce
+# nunca precisa abrir os scripts para mudar um caminho.
+# =============================================================================
+
+# --- modulos do cluster ------------------------------------------------------
+MODULE_PYTHON="Python/3.13.5"
+MODULE_R="R/4.5.1"
+MODULE_SOURMASH="sourmash"
+
+# Ordem importa: os modulos sao carregados na ordem em que aparecem no job, e o
+# ULTIMO a mexer no PATH e quem define qual python3 roda. Se o modulo do
+# sourmash trouxer o proprio interpretador e ele for de outra versao, o pyarrow
+# instalado em py_pkgs nao vai importar. Rode  ./kamces doctor  para ver qual
+# python3 cada estagio realmente usa e o que ele consegue importar.
+#
+# Deixe vazio ("") para nao carregar um modulo.
+
+# --- raizes ------------------------------------------------------------------
+BASE="/Storage/data1/yuri.dantas"
+KAMCES_DIR="$BASE/scripts/KaMcEs"        # onde este pacote foi descompactado
+DATA="$BASE/data"
+PY_PKGS="$BASE/scripts/py_pkgs"          # modo antigo: pip install --target
+
+# Ambiente virtual. Se existir, tem precedencia sobre PY_PKGS e o py_pkgs sai
+# do PYTHONPATH. E o jeito confiavel de ter scipy e sourmash junto com pyarrow:
+# 'pip install --target' nao lida bem com extensoes compiladas.
+#   ./kamces setup --venv
+KAMCES_VENV="$BASE/scripts/kamces_venv"
+R_ENV_DIR="$BASE/scripts/R_env"          # ggplot2, arrow, scattermore... e o chromDraw (pintura --modo moda; ver o README)
+LOGS="$BASE/scripts/logs_kamces"
+
+# --- parametros biologicos ---------------------------------------------------
+# Os cinco valores abaixo aceitam ser sobrepostos pelo AMBIENTE:
+#     KS=50 ./kamces catalogs
+# roda so o k novo, sem editar arquivo nenhum. Sem o ${VAR:-...}, o config
+# sobrescrevia qualquer valor exportado e a variavel de ambiente era ignorada
+# em silencio - o pior tipo de "nao funcionou e nao disse por que".
+KS="${KS:-19 31 50}"                     # tamanhos de k
+SCALEDS="${SCALEDS:-50 100 200 500}"     # valores de scaled
+SPECIES="${SPECIES:-officinarum robustum spontaneum barberi}"
+WINDOW_SIZE="${WINDOW_SIZE:-10000}"      # janela deslizante (pb)
+STEP="${STEP:-100}"                      # passo entre janelas (pb)
+# Os dois sao o PADRAO: ./kamces sliding --w 20000 --d 200 roda outra janela
+# sem mexer aqui. A janela vai no nome de cada saida
+# ({cromossomo}_k{k}_sc{N}_w{w}_d{d}.parquet), e plots, pintura e refazer
+# aceitam o mesmo --w/--d para escolher qual janela ler.
+
+# --- estagio 1: catalogos ----------------------------------------------------
+CATALOGS_DIR="$DATA/samples/catalogs/final_catalogs"
+CATALOGS_PARCIAIS="$DATA/samples/catalogs/parciais"  # fatias antes do merge
+CATALOGS_MS_ZIPS="$CATALOGS_DIR/zips_por_acesso"    # um zip por (acesso, k)
+CATALOGS_MS_TMP="$CATALOGS_DIR/tmp"                 # FASTQ em transito (1 par)
+SRA_BASE_URL="${SRA_BASE_URL:-https://labbces.cena.usp.br/sra_datasets}"
+GRUPOS="${GRUPOS:-1}"                    # fatias por especie (1 = sem fatiar)
+LOTE_READS="${LOTE_READS:-1000}"         # reads por chamada de add_sequence
+# O sliding procura a referencia como {especie}_{k}_scaled{N}.sig (aceita
+# tambem _s{N}). Se os nomes ai dentro vierem do merge.sh antigo, eles NAO
+# batem - rode  ./kamces refs  para conferir antes de submeter.
+# Os FASTQ sao lidos DIRETO DA REDE, descomprimidos em memoria e descartados
+# read a read: com FASTQ_CACHE vazio nenhum .fastq.gz toca o disco. Preencha
+# so se voce ja tiver os arquivos baixados e quiser reaproveita-los.
+FASTQ_CACHE=""                           # opcional: pasta com FASTQ ja baixados
+TENTATIVAS_FASTQ="${TENTATIVAS_FASTQ:-3}"  # reabre um FASTQ que caiu no meio
+ESPERA_FASTQ="${ESPERA_FASTQ:-15}"         # segundos entre tentativas
+# Credenciais do servidor de FASTQ. NUNCA deixe a senha aqui num arquivo que
+# vai para o git ou para um zip. Exporte no seu shell:
+#     export SRA_USER=srruser
+#     export SRA_PASSWORD='...'
+SRA_USER="${SRA_USER:-srruser}"
+# Uniformizados (./kamces catalogs-ms --uniformizado padrao,metade,quarto): a
+# especie cujo total de bases e o alvo do padrao, e cujas metade e quarto sao
+# os alvos dos outros dois niveis.
+UNIFORME_REF="${UNIFORME_REF:-spontaneum}"
+# Filtro de abundancia (./kamces filtrar): fica so o k-mer com abundancia
+# >= corte (o -m do sourmash sig filter). A saida e
+# {nome}_filtrado_{k}_scaled{N}.sig, ao lado da origem. O corte depende do tipo:
+#   completo e normalizado: CALCULADO, por catalogo e k, antes de filtrar
+#       corte = teto(FILTRO_FRACAO_CK x Ck)
+#       Ck    = o 1o maximo depois do erro do espectro (o circulo das figuras
+#               do hist), na tabela do hist do menor scaled (./kamces hist --tabela)
+#     Os cortes calculados vao para o bloco FILTRO_CK, que o filtrar escreve no
+#     fim DESTE arquivo (nao edite entre as marcas).
+#   uniformizado, metade e quarto: o FILTRO_MIN, um corte por especie.
+# A referencia (UNIFORME_REF) tem os dois: o completo filtrado sai como
+# {ref}_filtrado (corte calculado) e o papel de uniformizado, como
+# {ref}_uniformizado_filtrado (FILTRO_MIN).
+FILTRO_FRACAO_CK="${FILTRO_FRACAO_CK:-0.30}"
+FILTRO_MIN="${FILTRO_MIN:-officinarum=6 robustum=6 barberi=9 spontaneum=10}"
+# K-mers REPETITIVOS (./kamces filter-TE): o avesso do filtro acima - fica SO
+# o k-mer com abundancia > FILTRO_TE (o -m FILTRO_TE+1 do sig filter), nos
+# uniformizados e nos normalizados. Sai {nome}_filtrado_repetitivo_{k}_scaled{N}.sig,
+# ao lado da origem (a referencia: {ref}_uniformizado_filtrado_repetitivo).
+# O --acima do comando muda este numero numa rodada so.
+FILTRO_TE="${FILTRO_TE:-100}"
+# Catalogos NORMALIZADOS (normalizacao digital), feitos fora do KaMcEs. Os
+# arquivos ai dentro se chamam {especie}_k{K}_sc{N}_normalized.sig. O --normalizados
+# (sliding, plots, pintura, refazer, cache, refs e hist) cria em CATALOGS_DIR uma
+# ligacao simbolica com o nome canonico {especie}_normalizado_{k}_scaled{N}.sig
+# apontando para cada um - os originais ficam onde estao, intocados.
+CATALOGS_NORM_DIR="$DATA/samples/catalogs/normalized/catalogs_normalized"
+
+# --- estagio 2: sliding window -----------------------------------------------
+GENOME_DIR="$DATA/samples/chr_SP"         # 105 FASTA, um por cromossomo/haplotipo
+# Arvore de PARQUET (pos-conversao). Nao aponte para a de CSVs: os CSVs
+# convertidos foram apagados e o refazer acharia que tudo esta ausente.
+INDEXES_DIR="$BASE/Chr_SP_indexes_parquet"
+PART_WINDOWS=20000                       # janelas por parte antes de rotacionar
+                                         # (com step=100 sao 10x mais janelas:
+                                         #  5000 gerava ~230 partes por arquivo)
+
+# O CROMOSSOMO INTEIRO contra os catalogos, sem janela (./kamces inteiro): um
+# TSV por tarefa, em INTEIRO_DIR/<conjunto>/<cromossomo>/, e a tabela unica
+# INTEIRO_DIR/inteiro.tsv. Fora das arvores do sliding de proposito.
+INTEIRO_DIR="$DATA/inteiro"
+
+# UMA JANELA POR LINHA, com a especie vencedora (./kamces pre-rolling-mode): um
+# CSV por .parquet do sliding, em PRE_ROLLING_DIR/<conjunto>/<cromossomo>/.
+# Fora das arvores do sliding de proposito: la, o ./kamces limpar apagaria os CSV.
+# (Sem esta linha no seu config.sh, o padrao e o mesmo: $DATA/pre_rolling_mode.)
+PRE_ROLLING_DIR="$DATA/pre_rolling_mode"
+
+# A MODA MOVEL das vencedoras (./kamces rolling-mode): um CSV por largura da
+# moda, em ROLLING_DIR/<conjunto>/<cromossomo>/w<W>_d<D>/ (W e D: a janela do
+# sliding). A pintura --modo moda le daqui. (Padrao: $DATA/rolling_mode.)
+ROLLING_DIR="$DATA/rolling_mode"
+
+# AS PINTURAS (./kamces pintura: janela, faixa e moda), uma pasta por conjunto:
+# PINTURA_DIR/<conjunto>/. (Padrao: $DATA/pintura.)
+PINTURA_DIR="$DATA/pintura"
+
+# O CENTROMERO na pintura --modo moda: o <genoma>_centromere_range.txt do
+# CentIER (github.com/simon19891216/CentIER), 3 colunas sem cabecalho:
+# cromossomo, inicio, fim (pb). Cada intervalo vira um colchete a direita da
+# barra do registro de MESMO NOME (o record_id dos CSV), fora dela - a pintura
+# nao e coberta. Vazio = sem marca. No comando, --centromeros <arquivo> passa
+# por cima deste, e --centromeros "" desliga numa execucao.
+#
+# UM ARQUIVO POR CROMOSSOMO, a partir do FASTA de cada um (o ./kamces acha nas
+# pastas do GENOME_DIR, GENOME_VALID_DIRS e GENOME_AP85_DIR):
+#   {cromossomo}   o nome do FASTA, sem a extensao e SEM o rotulo da validacao
+#                  (Chr01_Hap1, Chr01_of, Chr01_npXsp, AP85-441_Chr1A)
+#   {pasta_fasta}  a pasta do FASTA (chr_SP, chr_valid): UMA linha serve para o
+#                  principal e a validacao, que tem o mesmo arranjo
+#   *              o arquivo que casar (um so): o CentIER poe o nome do FASTA
+#                  INTEIRO, com a extensao, no nome do arquivo
+#                  (AP85-441_Chr1A.fasta_centromere_range.txt,
+#                  Chr01_of.fa_centromere_range.txt)
+# Cromossomo sem arquivo, ou sem FASTA (um nome antigo), fica sem marca, com
+# aviso. O que o Yuri usa:
+#   CENTROMEROS="{pasta_fasta}/Centier/{cromossomo}/*_centromere_range.txt"
+CENTROMEROS=""
+
+# O TELOMERO na pintura --modo moda: o TSV do `tidk search` (id, window,
+# forward_repeat_number, reverse_repeat_number). Cada janela com TELOMEROS_MIN
+# ou mais repeticoes, somando as duas fitas (TTTAGGG + CCCTAAA), vira um
+# triangulo preto a esquerda da barra, fora dela: nas pontas, o telomero; no
+# meio, repeticao telomerica interna. {cromossomo}, {pasta_fasta} e * como no
+# CENTROMEROS; o tidk grava <--output>_telomeric_repeat_windows.tsv na pasta
+# do --dir. No comando: --telomeros <arquivo> passa por cima; --telomeros ""
+# desliga. O que o Yuri usa:
+#   TELOMEROS="{pasta_fasta}/tidk/{cromossomo}/{cromossomo}_telomeric_repeat_windows.tsv"
+TELOMEROS=""
+TELOMEROS_MIN=100
+
+# --- estagio 4: graficos -----------------------------------------------------
+# Uma pasta por fonte.
+PLOTS_SIM_DIR="$DATA/grafs_sliding"
+
+# O espectro de k-mers tem pasta propria: a tabela e as tres figuras nao se
+# misturam nem com os catalogos nem com os graficos por cromossomo.
+HIST_DIR="$DATA/hist"
+
+# CACHE DOS CATALOGOS em .npy, para leitura por mmap. Cada (especie, k, scaled)
+# entra aqui uma vez; dai em diante as tarefas do sliding abrem por mmap, sem
+# pico de carga e COMPARTILHANDO as paginas entre as tarefas do mesmo no.
+# Custa ~16 bytes por hash em disco: em scaled=500 sao ~2 GB para os quatro
+# catalogos de um k; em scaled=50, ~19 GB. Encha por demanda (./kamces cache
+# --scaleds 500) em vez de tudo de uma vez, e apague o que nao estiver usando.
+# Vazio desliga a cache.
+CACHE_NPY="${CACHE_NPY:-$CATALOGS_DIR/cache_npy}"
+
+# Os conjuntos de referencia escrevem em pastas separadas: sao experimentos
+# diferentes e os numeros nao se comparam entre si.
+#   normal      -> INDEXES_DIR        e PLOTS_SIM_DIR
+#   uniform     -> INDEXES_UNIF_DIR   e PLOTS_UNIF_DIR
+#   exclusivos  -> INDEXES_EXCL_DIR   e PLOTS_EXCL_DIR
+#   normalizado -> INDEXES_NORM_DIR   e PLOTS_NORM_DIR
+#   exclusivos_normalizado -> INDEXES_EXCL_NORM_DIR e PLOTS_EXCL_NORM_DIR
+#   repetitivo  -> INDEXES_REP_DIR    e PLOTS_REP_DIR
+#   repetitivo_normalizado -> INDEXES_REP_NORM_DIR e PLOTS_REP_NORM_DIR
+#   validacao   -> os mesmos com _VALID_ (os cromossomos de officinarum e
+#                  spontaneum, ./kamces sliding --genomas validacao; o
+#                  --genomas valid_AP85 escreve nelas tambem, como AP85_*)
+INDEXES_UNIF_DIR="${INDEXES_DIR}_uniformizado"
+INDEXES_VALID_DIR="${INDEXES_DIR}_valid"
+INDEXES_VALID_UNIF_DIR="${INDEXES_DIR}_valid_uniformizado"
+PLOTS_UNIF_DIR="${PLOTS_SIM_DIR}_uniformizado"
+PLOTS_VALID_DIR="${PLOTS_SIM_DIR}_valid"
+PLOTS_VALID_UNIF_DIR="${PLOTS_SIM_DIR}_valid_uniformizado"
+# Contra os catalogos EXCLUSIVOS (./kamces exclusivos): ./kamces sliding
+# --exclusivos, e o mesmo --exclusivos no plots, pintura, refazer, cache e refs.
+INDEXES_EXCL_DIR="${INDEXES_DIR}_exclusivos"
+INDEXES_VALID_EXCL_DIR="${INDEXES_DIR}_valid_exclusivos"
+PLOTS_EXCL_DIR="${PLOTS_SIM_DIR}_exclusivos"
+PLOTS_VALID_EXCL_DIR="${PLOTS_SIM_DIR}_valid_exclusivos"
+# Contra os catalogos NORMALIZADOS (CATALOGS_NORM_DIR): ./kamces sliding
+# --normalizados, e o mesmo --normalizados no plots, pintura, refazer, cache e refs.
+INDEXES_NORM_DIR="${INDEXES_DIR}_normalizado"
+INDEXES_VALID_NORM_DIR="${INDEXES_DIR}_valid_normalizado"
+PLOTS_NORM_DIR="${PLOTS_SIM_DIR}_normalizado"
+PLOTS_VALID_NORM_DIR="${PLOTS_SIM_DIR}_valid_normalizado"
+# Contra os EXCLUSIVOS DO NORMALIZADO (./kamces exclusivos, tipo normalizado):
+# ./kamces sliding --exclusivos-normalizados, e o mesmo no plots, pintura,
+# refazer, cache e refs.
+INDEXES_EXCL_NORM_DIR="${INDEXES_DIR}_exclusivos_normalizado"
+INDEXES_VALID_EXCL_NORM_DIR="${INDEXES_DIR}_valid_exclusivos_normalizado"
+PLOTS_EXCL_NORM_DIR="${PLOTS_SIM_DIR}_exclusivos_normalizado"
+PLOTS_VALID_EXCL_NORM_DIR="${PLOTS_SIM_DIR}_valid_exclusivos_normalizado"
+# Contra os k-mers REPETITIVOS (./kamces filter-TE, abundancia > FILTRO_TE):
+# ./kamces sliding --repetitivos (os do uniformizado) e --repetitivos-normalizados
+# (os do normalizado), e o mesmo no plots, pintura, refazer, cache e refs.
+INDEXES_REP_DIR="${INDEXES_DIR}_repetitivo"
+INDEXES_VALID_REP_DIR="${INDEXES_DIR}_valid_repetitivo"
+PLOTS_REP_DIR="${PLOTS_SIM_DIR}_repetitivo"
+PLOTS_VALID_REP_DIR="${PLOTS_SIM_DIR}_valid_repetitivo"
+INDEXES_REP_NORM_DIR="${INDEXES_DIR}_repetitivo_normalizado"
+INDEXES_VALID_REP_NORM_DIR="${INDEXES_DIR}_valid_repetitivo_normalizado"
+PLOTS_REP_NORM_DIR="${PLOTS_SIM_DIR}_repetitivo_normalizado"
+PLOTS_VALID_REP_NORM_DIR="${PLOTS_SIM_DIR}_valid_repetitivo_normalizado"
+
+# CROMOSSOMOS DE VALIDACAO: pares rotulo:caminho, separados por espaco.
+#
+# Sao cromossomos de identidade CONHECIDA. Rodar o sliding neles e a
+# conferencia do metodo: se uma janela de officinarum nao for pintada como
+# officinarum, o problema nao esta no cromossomo hibrido.
+#
+# O rotulo vira PREFIXO do nome na saida (of_Chr01_of, sp_Chr01_npXsp) - os
+# dois conjuntos tem Chr01..Chr10, e sem o prefixo uma tarefa poderia
+# sobrescrever a outra.
+#
+# TODOS NUMA PASTA SO (desde 03/11: $DATA/samples/chr_valid, com of, sp e o
+# AP85 juntos): o par aceita um TERCEIRO campo, rotulo:caminho:padrao, com o
+# padrao DAQUELE rotulo (virgula entre varios), no lugar do GENOME_VALID_PADRAO
+# - sem ele, of e sp pegariam os arquivos um do outro. O par sem o terceiro
+# campo (rotulo:caminho) continua valendo como antes.
+GENOME_VALID_DIRS="of:$DATA/samples/chr_valid:Chr*_of.fa sp:$DATA/samples/chr_valid:Chr*_npXsp.fa"
+
+# QUAIS ARQUIVOS DE CADA PASTA. Padroes de glob separados por espaco. O
+# GENOME_VALID_PADRAO so vale para o par do GENOME_VALID_DIRS sem o terceiro
+# campo.
+#
+# (Na pasta antiga do spontaneum havia, alem dos 10 cromossomos em .fa, um
+# .fasta do Chr01 e dois arquivos de outra nomenclatura: sem filtro, o Chr01
+# aparecia duas vezes e duas tarefas escreveriam o MESMO Parquet.)
+GENOME_PADRAO="*.fa *.fasta *.fa.gz *.fasta.gz"    # pasta principal
+GENOME_VALID_PADRAO="Chr*.fa"                      # so os Chr01-10 em .fa
+
+# OUTRA REFERENCIA DE SPONTANEUM, de teste: os cromossomos do AP85-441. Entram
+# SO com --genomas valid_AP85, junto com os da validacao (of, sp), e vao para
+# as mesmas pastas (_VALID_) com o rotulo AP85 no nome (AP85_AP85-441_Chr1A...).
+# O --sample N segue o rodizio of, sp, AP85: com 3, o 1o de cada. Sem estas
+# duas linhas no config, valem estes mesmos padroes.
+#
+# Desde 03/11 os FASTA estao em chr_valid, com os da validacao, e PERDERAM o
+# .part do nome (AP85-441.part_Chr1A.fasta -> AP85-441_Chr1A.fasta): o nome na
+# saida passa a ser AP85_AP85-441_Chr1A. As saidas antigas, com .part, nao
+# casam mais - o sliding e o refazer do valid_AP85 as dao por ausentes. Para
+# po-las no padrao sem recalcular: ./kamces padronizar-nomes (previa) e depois
+# ./kamces padronizar-nomes --aplicar.
+GENOME_AP85_DIR="$DATA/samples/chr_valid"
+GENOME_AP85_PADRAO="AP85-441_Chr*A.fasta"
+
+# --- execucao ----------------------------------------------------------------
+QUEUE="all.q"
+MAX_JOBS=12                              # -tc dos arrays (tarefas simultaneas)
+# 12 e o -tc PEDIDO; quem decide quantas de fato rodam juntas e o MEM_FREE
+# abaixo. Uma tarefa do sliding carrega os catalogos inteiros na memoria (no
+# scaled 200 foram ~20 GB de RSS para 299 milhoes de hashes), entao 12 x 24G e
+# o que o escalonador tem de achar livre - ele vai espacar as tarefas conforme
+# os nos aguentarem, em vez de deixar 12 brigarem por RAM.
+                                         # Com nada consumable na fila, este e
+                                         # o UNICO controle real de quantas
+                                         # tarefas dividem um no. Dimensione
+                                         # por `qhost` (MEMTOT do no) dividido
+                                         # pelo pico de uma tarefa.
+# --- recursos pedidos ao qsub ------------------------------------------------
+# H_VMEM e RLIMIT_AS: espaco de enderecamento VIRTUAL, nao memoria residente.
+# numpy/Arrow/sourmash reservam mapeamentos virtuais grandes que nunca sao
+# tocados, entao da para bater neste limite usando pouca RAM de verdade.
+# Deixe VAZIO ("") para nao pedir limite nenhum.
+#
+# Nesta fila (all.q), conferido com `qconf -sc` e `qconf -sq all.q`:
+#   h_vmem  requestable SIM, consumable NAO, limite da fila INFINITY
+# Ou seja: a fila nao impoe teto nenhum e o SGE nao usa este valor para
+# decidir quantos jobs cabem por no. O unico teto que existia era o que o
+# proprio KaMcEs pedia aqui - era ele que produzia o
+# "ArrowMemoryError: malloc of size N failed". Por isso o padrao e vazio.
+H_VMEM=""
+
+# MEM_FREE nao limita o processo: diz ao escalonador quanta RAM o job precisa
+# encontrar livre no no. E o que espaca os jobs quando H_VMEM esta vazio; sem
+# um dos dois, o SGE empilha tarefas ate o OOM killer do Linux agir (SIGKILL
+# seco, exit 137, sem traceback). Vazio = nao pede.
+#
+# ATENCAO: nesta fila mem_free tambem NAO e consumable. Isso quer dizer que
+# ele filtra os nos pela RAM livre no instante do agendamento, mas nao
+# RESERVA nada - varias tarefas podem ser despachadas para o mesmo no e so
+# depois crescerem juntas. Sem consumable, quem de fato controla quantas
+# tarefas dividem um no e o MAX_JOBS (-tc) aqui embaixo.
+MEM_FREE="24G"
+
+# H_RT: tempo de parede maximo. Com step=100 os jobs ficam ~10x mais longos -
+# se a fila tiver um h_rt padrao curto, e ele que mata. Vazio = nao pede.
+# Nesta fila h_rt e INFINITY: nao ha o que ajustar.
+H_RT=""
+ARROW_THREADS=1                          # ver README: aborto 134
+FORMATO="parquet"                        # parquet | csv
+COMPRESSION="zstd"

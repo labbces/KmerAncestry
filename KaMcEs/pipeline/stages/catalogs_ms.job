@@ -1,0 +1,483 @@
+#!/bin/bash
+#$ -N kamces_cat_ms
+#$ -S /bin/bash
+#$ -cwd
+#$ -V
+#$ -j y
+# =============================================================================
+# Catalogos pela via manysketch: baixa um acesso, esboca, apaga, proximo.
+#
+# POR QUE ESTA VIA EXISTE. O caminho em Python soma k-mer a k-mer pela API do
+# sourmash, e o custo de cada insercao cresce com o tamanho do sketch. Em
+# scaled=1000 isso nao aparece; em scaled=50 o sketch chega a dezenas de
+# milhoes de hashes e a corrida vira quadratica. O manysketch faz a mesma
+# conta em Rust, multithread.
+#
+# UM ZIP POR (ACESSO, SCALED), E NAO UM ZIP COM TUDO. Nao e desperdicio, e
+# obrigatorio: `sourmash sig merge` seleciona por -k e NAO tem --scaled. Um
+# zip com os cinco scaled do mesmo k deixaria o merge ambiguo - ele juntaria
+# os cinco sketches e rebaixaria tudo para o scaled mais grosso, em silencio.
+#
+# O DISCO. Nunca ha mais de UM acesso em FASTQ: baixa os dois mates, esboca,
+# apaga. O pico e um par de arquivos, nao a especie inteira.
+#
+# A SENHA. Nunca em argv (visivel no `ps`) nem em arquivo do repositorio. Vai
+# para um .netrc modo 600 apagado por trap ate se o job morrer.
+# =============================================================================
+. "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
+kamces_require_python sourmash
+set -euo pipefail
+
+kamces_banner "01 catalogos (manysketch + sig merge)"
+ESPECIE=$(kamces_param "$MANIFEST" 1)
+# Campo 2 opcional: UM acesso. Presente = esta tarefa cuida so dele e nao faz
+# merge (quem junta e o catalogs_ms_merge, encadeado). Ausente = comportamento
+# antigo, a especie inteira numa tarefa so.
+ACESSO_UNICO=$(kamces_param_opt "$MANIFEST" 2)
+: "${SRA_PASSWORD:?exporte SRA_PASSWORD antes de submeter (nunca no config.sh)}"
+: "${SRA_USER:?defina SRA_USER no config.sh}"
+: "${CATALOGS_DIR:?CATALOGS_DIR nao definido - confira o config.sh}"
+[ -n "${KS// /}" ] || kamces_die "KS esta vazio no config.sh"
+[ -n "${SCALEDS// /}" ] || kamces_die "SCALEDS esta vazio no config.sh"
+
+# MODO REPARO. Chega por -v e vale MAIS que o config, que ja foi lido acima.
+# Serve a um caso so: acessos que ficaram para tras (manysketch falhou, zip
+# vazio, zip que nunca apareceu). Ai queremos APENAS o scaled mais fino - o
+# unico que exige reler o FASTQ - porque os grossos saem dele por downsample,
+# sem rede. O MODO_REPARO tambem faz o job ignorar o .sig final da especie:
+# ele existe (a especie "terminou"), mas foi construido sem estes acessos.
+if [ -n "${SCALEDS_FORCA:-}" ]; then
+    SCALEDS="$SCALEDS_FORCA"
+    echo "INFO [reparo] SCALEDS restrito a {$SCALEDS} (os grossos saem por downsample)"
+fi
+[ -n "${MODO_REPARO:-}" ] && echo "INFO [reparo] ignorando o .sig final: refaco o zip que falta"
+# SO_ZIPS: o --uniformizado pediu um nivel (metade, quarto...) que usa este
+# acesso, e o zip fino dele nao existe. Os .sig finais da especie existem -
+# sem esta chave a tarefa sairia dizendo "nada a baixar" e o merge do nivel
+# morreria sem o zip.
+[ -n "${SO_ZIPS:-}" ] && echo "INFO [niveis] ignorando os .sig finais: um nivel uniformizado pedido precisa do zip deste acesso"
+
+# STAGES vem do lib/common.sh e tambem por -v; a terceira fonte e a propria
+# pasta deste arquivo, para o caso de o job ser chamado a mao.
+STAGES="${STAGES:-$(cd "$(dirname "$0")" && pwd)}"
+
+BASE_URL="${SRA_BASE_URL:-https://labbces.cena.usp.br/sra_datasets}"
+MAQUINA="$(printf '%s' "$BASE_URL" | sed -E 's#^https?://##; s#[:/].*$##')"
+ZIPS="${CATALOGS_MS_ZIPS:-$CATALOGS_DIR/zips_por_acesso}"
+TMP_BASE="${CATALOGS_MS_TMP:-$CATALOGS_DIR/tmp}"
+TMP="$TMP_BASE/$ESPECIE.${JOB_ID:-0}.${SGE_TASK_ID:-0}.$$"
+mkdir -p "$CATALOGS_DIR" "$ZIPS" "$TMP" || kamces_die "nao consegui criar as pastas de saida"
+
+limpa() { rm -rf "$TMP"; }
+trap limpa EXIT INT TERM
+
+# SO OS TEMPORARIOS DESTA TAREFA. Com uma tarefa por acesso, varias tarefas
+# da MESMA especie correm ao mesmo tempo; um `rm .${ESPECIE}_*.parcial.zip`
+# apagaria o temporario que a tarefa vizinha esta escrevendo naquele instante.
+# O manysketch continua gravando no inode ja removido, o arquivo nunca
+# reaparece, e o `mv` seguinte derruba a tarefa sob `set -e`. E a explicacao
+# mais provavel dos acessos que "deram erro no manysketch" sem motivo visivel.
+if [ -n "${ACESSO_UNICO:-}" ]; then
+    rm -f "$ZIPS/.${ESPECIE}_${ACESSO_UNICO}_"*.parcial.zip 2>/dev/null || true
+else
+    rm -f "$ZIPS/.${ESPECIE}_"*.parcial.zip "$CATALOGS_DIR/${ESPECIE}_"*.parcial.sig 2>/dev/null || true
+fi
+
+# SOBRAS DE TMP. O `trap` limpa em EXIT/INT/TERM, mas um `qdel` manda SIGKILL,
+# que nao pode ser capturado: os FASTQ em transito ficam para tras (ate ~2 GB
+# por tarefa). Toda partida varre as pastas temporarias desta especie com mais
+# de um dia - nunca a da tarefa atual, que ainda nem existe neste ponto.
+if [ -d "$TMP_BASE" ]; then
+    VELHAS=$(find "$TMP_BASE" -maxdepth 1 -type d -name "${ESPECIE}.*" -mtime +0 2>/dev/null || true)
+    if [ -n "$VELHAS" ]; then
+        echo "INFO [limpa] removendo sobra(s) de tmp de corrida(s) anterior(es):"
+        printf '%s\n' "$VELHAS" | while read -r d; do
+            [ -n "$d" ] && echo "  $(du -sh "$d" 2>/dev/null | cut -f1)  $d" && rm -rf "$d"
+        done
+    fi
+fi
+
+# --- 0. as ferramentas estao ai? ---------------------------------------------
+command -v sourmash >/dev/null 2>&1 || kamces_die \
+    "o executavel 'sourmash' nao esta no PATH. Carregue o modulo antes."
+
+# O branchwater usa rayon. Sem limite ele pega TODOS os cores do no.
+#
+# CUIDADO COM O NSLOTS. Uma submissao sem ambiente paralelo (-pe) recebe
+# NSLOTS=1, e usar isso como numero de threads deixa o manysketch MONOTHREAD -
+# 48x mais lento no cluster do Yuri, e sem nenhum aviso. NSLOTS so vale como
+# limite quando e maior que 1, ou seja, quando a fila reservou cores de fato.
+# Fora disso, nao limitamos nada (o comportamento que produziu os catalogos
+# ate aqui) e o ajuste fino fica no MS_THREADS.
+if [ -n "${MS_THREADS:-}" ]; then
+    export RAYON_NUM_THREADS="$MS_THREADS"
+    echo "INFO [cpu] RAYON_NUM_THREADS=$RAYON_NUM_THREADS (MS_THREADS)"
+elif [ "${NSLOTS:-1}" -gt 1 ] 2>/dev/null; then
+    export RAYON_NUM_THREADS="$NSLOTS"
+    echo "INFO [cpu] RAYON_NUM_THREADS=$RAYON_NUM_THREADS (NSLOTS da fila)"
+else
+    echo "INFO [cpu] sem limite de threads: o manysketch usa os cores do no."
+    echo "INFO [cpu] com muitas tarefas simultaneas, use MS_THREADS=8 para nao brigar."
+fi
+
+# --- credenciais fora do argv ------------------------------------------------
+NETRC="$TMP/.netrc"
+( umask 077; printf 'machine %s login %s password %s\n' \
+    "$MAQUINA" "$SRA_USER" "$SRA_PASSWORD" > "$NETRC" )
+
+# Escolhe o baixador e monta as opcoes que ESTA versao aceita. O
+# --retry-all-errors so existe no curl >= 7.71; passa-lo a um curl velho
+# aborta na primeira chamada.
+BAIXADOR=""
+if command -v curl >/dev/null 2>&1; then
+    BAIXADOR="curl"
+    CURL_OPTS=(--netrc-file "$NETRC" --fail --silent --show-error --location
+               --retry 8 --retry-delay 15 --continue-at -)
+    # `curl --help all` so existe no curl novo; o velho quer `--help` puro.
+    if { curl --help all 2>/dev/null || curl --help 2>/dev/null; } \
+         | grep -q -- "--retry-all-errors"; then
+        CURL_OPTS+=(--retry-all-errors)
+    fi
+elif command -v wget >/dev/null 2>&1; then
+    BAIXADOR="wget"      # wget le o .netrc do HOME, por isso o HOME trocado
+else
+    kamces_die "nem curl nem wget no PATH - nao ha como baixar os FASTQ"
+fi
+echo "INFO [rede] baixador: $BAIXADOR"
+[ -n "${TETO_DISCO_GB:-}" ] && echo "INFO [disco] teto do estagio: ${TETO_DISCO_GB} GB (o -tc foi dimensionado por ele)"
+
+baixa_para() {   # $1 = url   $2 = arquivo de saida
+    if [ "$BAIXADOR" = "curl" ]; then
+        curl "${CURL_OPTS[@]}" --output "$2" "$1"
+    else
+        HOME="$TMP" wget --quiet --continue --tries=8 --waitretry=15 \
+             --output-document="$2" "$1"
+    fi
+}
+
+cabeca_bytes() {  # tamanho remoto, sem baixar; vazio se nao der
+    # A resposta e capturada ANTES do awk. Fazendo curl|awk direto, um curl que
+    # falha ainda deixava o awk imprimir "0", e o `|| echo 0` de quem chamava
+    # somava outro: TAM virava "0\n0" e o teste numerico explodia com
+    # "syntax error in expression".
+    local resposta
+    if [ "$BAIXADOR" = "curl" ]; then
+        resposta=$(curl --netrc-file "$NETRC" --fail --silent --location \
+                        --head "$1" 2>/dev/null) || return 1
+    else
+        resposta=$(HOME="$TMP" wget --quiet --spider --server-response "$1" 2>&1) \
+            || return 1
+    fi
+    printf '%s' "$resposta" | tr -d '\r' \
+        | awk 'tolower($1)=="content-length:"{n=$2} END{if (n+0 > 0) print n+0}'
+}
+
+# --- 1. o que falta ----------------------------------------------------------
+FALTAM=()
+for k in $KS; do for sc in $SCALEDS; do
+    if [ -s "$CATALOGS_DIR/${ESPECIE}_${k}_scaled${sc}.sig" ] \
+       && [ -z "${FORCAR:-}" ] && [ -z "${MODO_REPARO:-}" ] && [ -z "${SO_ZIPS:-}" ]; then
+        :
+    else
+        FALTAM+=("$k:$sc")
+    fi
+done; done
+if [ "${#FALTAM[@]}" -eq 0 ]; then
+    echo "INFO [skip] $ESPECIE: todas as combinacoes ja existem, nada a baixar"
+    exit 0
+fi
+# O QUE E LIDO DO FASTQ, E O QUE SAI DE GRACA.
+#
+# Um sketch scaled=50 guarda os hashes < MAX/50; o pedaco dele abaixo de
+# MAX/200 E, hash a hash, o sketch scaled=200 do mesmo material. Entao so o
+# scaled MAIS FINO precisa passar pelo manysketch - e o unico que le o FASTQ.
+# Os grossos saem por downsample DEPOIS do merge, uma vez por (especie, k),
+# em vez de uma vez por (acesso, k): com 78 acessos e 3 scaled grossos, sao
+# 12 downsamples em vez de 936, e o disco guarda 1 zip por acesso em vez de 4.
+#
+# MS_TODOS_SCALED=1 volta ao comportamento antigo (um manysketch por scaled),
+# para quem quiser cada assinatura esbocada direto dos reads.
+FINO=$(printf '%s\n' $SCALEDS | sort -n | head -1)
+ESBOCAR=()
+if [ -n "${MS_TODOS_SCALED:-}" ]; then
+    ESBOCAR=("${FALTAM[@]}")
+    echo "INFO [plano] MS_TODOS_SCALED=1: um manysketch por scaled, sem derivar nada"
+else
+    for k in $(printf '%s\n' "${FALTAM[@]}" | cut -d: -f1 | sort -un); do
+        ESBOCAR+=("$k:$FINO")
+    done
+fi
+KS_FALTA=$(printf '%s\n' "${ESBOCAR[@]}" | cut -d: -f1 | sort -un | tr '\n' ' ')
+SC_FALTA=$(printf '%s\n' "${ESBOCAR[@]}" | cut -d: -f2 | sort -un | tr '\n' ' ')
+echo "INFO [plano] $ESPECIE: ${#FALTAM[@]} combinacao(oes) a gerar,"\
+     "${#ESBOCAR[@]} delas lendo FASTQ"
+echo "INFO [plano] esboço: k={${KS_FALTA% }}  scaled={${SC_FALTA% }}"
+
+# --- 2. acessos --------------------------------------------------------------
+ACESSOS=()
+while IFS= read -r linha; do [ -n "$linha" ] && ACESSOS+=("$linha"); done < <(
+    STAGES="$STAGES" python3 - "$ESPECIE" <<'PY'
+import os, sys
+sys.path.insert(0, os.environ["STAGES"])
+from catalogs import samples_for_species
+for a in samples_for_species(sys.argv[1], "skip"):
+    print(a)
+PY
+)
+[ "${#ACESSOS[@]}" -gt 0 ] || kamces_die \
+    "nao consegui a lista de acessos de $ESPECIE (STAGES=$STAGES)"
+TODOS_ACESSOS=("${ACESSOS[@]}")
+
+if [ -n "${ACESSO_UNICO:-}" ]; then
+    # Confere que o acesso pedido pertence mesmo a especie - um manifesto
+    # desalinhado gravaria o zip com o nome errado, e isso contamina o merge.
+    achou=""
+    for a in "${TODOS_ACESSOS[@]}"; do [ "$a" = "$ACESSO_UNICO" ] && achou=1; done
+    [ -n "$achou" ] || kamces_die \
+        "o acesso $ACESSO_UNICO nao esta na lista de $ESPECIE - manifesto desalinhado"
+    ACESSOS=("$ACESSO_UNICO")
+    # Diz QUAL acesso e, e nao "1 de N" - a forma antiga dava a impressao de
+    # que a tarefa ia processar os N.
+    pos=0; for a in "${TODOS_ACESSOS[@]}"; do
+        pos=$(( pos + 1 )); [ "$a" = "$ACESSO_UNICO" ] && break
+    done
+    echo "INFO [plano] $ESPECIE: esta tarefa cuida SO do acesso $ACESSO_UNICO"\
+         "(o ${pos}o dos ${#TODOS_ACESSOS[@]} da especie)"
+else
+    echo "INFO [plano] $ESPECIE: ${#ACESSOS[@]} acesso(s) unicos (duplicatas removidas)"
+fi
+
+# --- 3. PRE-VOO --------------------------------------------------------------
+# Vale ouro: valida parametros, nome do arquivo de saida, merge E credenciais
+# antes de baixar um gigabyte. Sem isto um erro de sintaxe so aparece DEPOIS
+# do download - foi o que aconteceu duas vezes.
+echo "INFO [pre-voo] conferindo sourmash e credenciais antes de baixar"
+MAIOR_K=$(printf '%s\n' $KS_FALTA | sort -n | tail -1)
+python3 - "$TMP" "$MAIOR_K" <<'PY'
+import gzip, random, sys
+random.seed(1)
+n = max(150, int(sys.argv[2]) + 20)
+for mate in (1, 2):
+    with gzip.open(f"{sys.argv[1]}/teste_{mate}.fastq.gz", "wt") as fh:
+        for i in range(500):
+            s = "".join(random.choice("ACGT") for _ in range(n))
+            fh.write(f"@t{i}\n{s}\n+\n{'I' * n}\n")
+PY
+printf 'name,read1,read2\nteste,%s,%s\n' \
+    "$TMP/teste_1.fastq.gz" "$TMP/teste_2.fastq.gz" > "$TMP/teste.csv"
+PRIMEIRO_SC=$(printf '%s\n' $SC_FALTA | head -1)
+if ! sourmash scripts manysketch "$TMP/teste.csv" \
+        -p "k=${MAIOR_K},scaled=${PRIMEIRO_SC},abund,dna" \
+        -o "$TMP/.teste.parcial.zip" > "$TMP/preflight.log" 2>&1; then
+    sed 's/^/  /' "$TMP/preflight.log" >&2
+    kamces_die "o manysketch recusou esta chamada - corrija antes de baixar nada"
+fi
+[ -s "$TMP/.teste.parcial.zip" ] || kamces_die "pre-voo: manysketch nao gravou o zip"
+cp "$TMP/.teste.parcial.zip" "$TMP/.teste2.zip"
+if ! sourmash sig merge "$TMP/.teste.parcial.zip" "$TMP/.teste2.zip" \
+        -k "$MAIOR_K" -o "$TMP/teste.parcial.sig" >> "$TMP/preflight.log" 2>&1; then
+    sed 's/^/  /' "$TMP/preflight.log" >&2
+    kamces_die "o sig merge recusou esta chamada - corrija antes de baixar nada"
+fi
+[ -s "$TMP/teste.parcial.sig" ] || kamces_die "pre-voo: sig merge nao gravou nada"
+rm -f "$TMP"/teste_*.fastq.gz "$TMP/teste.csv" "$TMP"/.teste*.zip "$TMP/teste.parcial.sig"
+
+# Credenciais e espaco: pergunta o tamanho do primeiro FASTQ (HEAD, sem baixar).
+PRIMEIRO="${ACESSOS[0]}"
+TAM=$(cabeca_bytes "$BASE_URL/${PRIMEIRO}_1.fastq.gz" 2>/dev/null || true)
+TAM="${TAM//[^0-9]/}"
+if [ -z "$TAM" ] || [ "$TAM" -le 0 ]; then
+    kamces_die "nao consegui consultar $BASE_URL/${PRIMEIRO}_1.fastq.gz.
+  Isto costuma ser SRA_USER/SRA_PASSWORD errados, ou o servidor fora do ar."
+fi
+PRECISO_MB=$(( TAM * 3 / 1000000 ))
+LIVRE_MB=$(df -Pm "$TMP" 2>/dev/null | awk 'NR==2{print $4+0}')
+LIVRE_MB="${LIVRE_MB//[^0-9]/}"; LIVRE_MB="${LIVRE_MB:-0}"
+echo "INFO [pre-voo] credenciais ok; 1 FASTQ ~ $(( TAM / 1000000 )) MB;"\
+     "livre em disco: ${LIVRE_MB} MB"
+if [ "${LIVRE_MB:-0}" -lt "$PRECISO_MB" ]; then
+    kamces_die "espaco insuficiente: um par de FASTQ precisa de ~${PRECISO_MB} MB
+  livres (com folga) e ha ${LIVRE_MB} MB em $(dirname "$TMP")."
+fi
+echo "INFO [pre-voo] ok: sourmash, credenciais e disco conferidos"
+
+# UM ZIP POR (ACESSO, k, SCALED). O k entra no NOME, e nao so no conteudo,
+# por causa de um jeito silencioso de dar errado: se o zip fosse
+# {acesso}_scaled{sc} e voce acrescentasse k=50 ao config depois, o zip antigo
+# (com k=19 e 31 dentro) continuaria existindo, seria pulado como "ja feito",
+# e o merge de k=50 iria procurar um sketch que nunca foi calculado. Com o k no
+# nome, cada combinacao que falta tem um arquivo proprio e a retomada e exata.
+zip_de() { echo "$ZIPS/${ESPECIE}_${1}_k${2}_scaled${3}.zip"; }
+
+echo "INFO [plano] $(( ${#ACESSOS[@]} * ${#ESBOCAR[@]} )) chamada(s) de manysketch"\
+     "no total (${#ESBOCAR[@]} por acesso; cada uma rele o FASTQ local)"
+
+# --- 4. baixa -> esboca -> apaga, um acesso por vez ---------------------------
+# O relogio existe para responder "quanto vai demorar" com dado, e nao com
+# estimativa: depois do PRIMEIRO acesso ja sai uma projecao do total.
+T0=$SECONDS
+FEITOS=0
+i=0
+for ACESSO in "${ACESSOS[@]}"; do
+    i=$(( i + 1 ))
+    T_ACESSO=$SECONDS
+
+    # ZIP PRONTO E ZIP QUE ABRE, e nao zip com bytes. Um manysketch
+    # interrompido deixa arquivo truncado: ele passa num `[ -s ]`, seria
+    # pulado aqui como se estivesse pronto, e so estouraria la na frente, no
+    # sig merge. O zips_ok.py le o indice no fim de cada zip.
+    PRECISA=()
+    CAND=()
+    for par in "${ESBOCAR[@]}"; do
+        CAND+=("$(zip_de "$ACESSO" "${par%%:*}" "${par##*:}")")
+    done
+    VALIDOS=""
+    [ "${#CAND[@]}" -gt 0 ] && VALIDOS=$(python3 "$STAGES/zips_ok.py" "${CAND[@]}" 2>/dev/null || true)
+    for par in "${ESBOCAR[@]}"; do
+        k="${par%%:*}"; sc="${par##*:}"
+        Z="$(zip_de "$ACESSO" "$k" "$sc")"
+        ja=""
+        case $'\n'"$VALIDOS"$'\n' in *$'\n'"$Z"$'\n'*) ja=1 ;; esac
+        { [ -n "$ja" ] && [ -z "${FORCAR:-}" ]; } || PRECISA+=("$par")
+    done
+    if [ "${#PRECISA[@]}" -eq 0 ]; then
+        echo "INFO [skip] ($i/${#ACESSOS[@]}) $ACESSO: zips ja existem"
+        continue
+    fi
+
+    # ESPERA POR ESPACO. O -tc ja foi dimensionado para o pior caso caber no
+    # teto, mas o disco e compartilhado: outra coisa pode ter enchido. Antes de
+    # comecar o download, conferimos o espaco REAL e esperamos se preciso, em
+    # vez de baixar pela metade e morrer.
+    PRECISA_MB=$(( $(cabeca_bytes "$BASE_URL/${ACESSO}_1.fastq.gz" 2>/dev/null || echo 0) * 3 / 1000000 ))
+    [ "${PRECISA_MB:-0}" -gt 0 ] || PRECISA_MB=120000    # sem HEAD: assume 120 GB
+    ESPERAS=0
+    while :; do
+        LIVRE_MB=$(df -Pm "$TMP" 2>/dev/null | awk 'NR==2{print $4+0}')
+        LIVRE_MB="${LIVRE_MB//[^0-9]/}"; LIVRE_MB="${LIVRE_MB:-0}"
+        [ "$LIVRE_MB" -ge "$PRECISA_MB" ] && break
+        ESPERAS=$(( ESPERAS + 1 ))
+        if [ "$ESPERAS" -gt 240 ]; then     # 240 x 5 min = 20 h
+            kamces_die "$ACESSO: esperei 20h por ${PRECISA_MB} MB livres e so ha ${LIVRE_MB} MB.
+  Libere espaco (ou baixe o TETO_DISCO_GB) e re-submeta: nada do que ja foi
+  esbocado sera refeito."
+        fi
+        [ "$ESPERAS" = 1 ] && echo "INFO [espaco] $ACESSO precisa de ~${PRECISA_MB} MB e ha ${LIVRE_MB} MB; esperando..."
+        sleep 300
+    done
+    [ "$ESPERAS" -gt 0 ] && echo "INFO [espaco] $ACESSO: liberou depois de $(( ESPERAS * 5 )) min"
+
+    R1="$TMP/${ACESSO}_1.fastq.gz"
+    R2="$TMP/${ACESSO}_2.fastq.gz"
+    for MATE in 1 2; do
+        ALVO="$TMP/${ACESSO}_${MATE}.fastq.gz"
+        rm -f "$ALVO"          # nada de retomar sobra de outra corrida
+        echo "INFO [baixa] ($i/${#ACESSOS[@]}) ${ACESSO}_${MATE}"
+        baixa_para "$BASE_URL/${ACESSO}_${MATE}.fastq.gz" "$ALVO" \
+            || kamces_die "falha ao baixar ${ACESSO}_${MATE}"
+        [ -s "$ALVO" ] || kamces_die "${ACESSO}_${MATE} veio vazio"
+        # Um .gz truncado faz o manysketch parar no meio sem dizer que parou.
+        gzip -t "$ALVO" 2>/dev/null \
+            || kamces_die "${ACESSO}_${MATE} chegou corrompido (gzip -t reprovou)"
+    done
+
+    CSV="$TMP/${ACESSO}.csv"
+    printf 'name,read1,read2\n%s,%s,%s\n' "$ACESSO" "$R1" "$R2" > "$CSV"
+
+    for par in "${PRECISA[@]}"; do
+        k="${par%%:*}"; sc="${par##*:}"
+        Z="$(zip_de "$ACESSO" "$k" "$sc")"
+        # O temporario TEM que terminar em .zip: o manysketch recusa qualquer
+        # outra extensao ("Error: Output must be a zip file").
+        PARCIAL="$ZIPS/.${ESPECIE}_${ACESSO}_k${k}_scaled${sc}.parcial.zip"
+        rm -f "$PARCIAL"
+        echo "INFO [sketch] ($i/${#ACESSOS[@]}) $ACESSO k=$k scaled=$sc"
+        sourmash scripts manysketch "$CSV" \
+            -p "k=${k},scaled=${sc},abund,dna" -o "$PARCIAL" \
+            || kamces_die "manysketch falhou em $ACESSO k=$k scaled=$sc"
+        [ -s "$PARCIAL" ] || kamces_die "manysketch nao gravou nada ($ACESSO, k=$k, scaled=$sc)"
+        mv -f "$PARCIAL" "$Z"
+    done
+
+    rm -f "$R1" "$R2" "$CSV"
+    FEITOS=$(( FEITOS + 1 ))
+    DT=$(( SECONDS - T_ACESSO ))
+    MEDIA=$(( (SECONDS - T0) / (FEITOS > 0 ? FEITOS : 1) ))
+    FALTA_H=$(( MEDIA * (${#ACESSOS[@]} - i) / 3600 ))
+    FALTA_M=$(( MEDIA * (${#ACESSOS[@]} - i) % 3600 / 60 ))
+    echo "INFO [tempo] $ACESSO levou ${DT}s; media ${MEDIA}s/acesso;"\
+         "faltam $(( ${#ACESSOS[@]} - i )) acesso(s) ~ ${FALTA_H}h${FALTA_M}m"
+done
+
+# --- 5. merge por (k, scaled) ------------------------------------------------
+if [ -n "${ACESSO_UNICO:-}" ] || [ -n "${MODO_REPARO:-}" ] || [ -n "${SO_ZIPS:-}" ]; then
+    echo "INFO [fim] acesso ${ACESSO_UNICO:-(todos)} pronto; o merge fica para o"\
+         "catalogs_ms_merge, que espera todas as tarefas da especie"
+    echo "fim: $(date '+%F %T')"
+    exit 0
+fi
+
+# FUNDE O FINO, DERIVA O RESTO. Merge e downsample comutam: o downsample e um
+# filtro pelo VALOR do hash (guarda os < MAX/scaled) e o merge e a uniao com
+# soma de abundancias. Filtrar e depois unir da o mesmo conjunto que unir e
+# depois filtrar - a pertinencia de um hash ao conjunto grosso nao depende de
+# qual sketch ele veio. Entao derivar do catalogo fundido e identico, hash a
+# hash e abundancia a abundancia, a fundir os zips grossos.
+GROSSOS=$(printf '%s\n' $SCALEDS | sort -n | tail -n +2 | tr '\n' ' ')
+[ -n "${MS_TODOS_SCALED:-}" ] && GROSSOS=""
+
+for k in $(printf '%s\n' "${FALTAM[@]}" | cut -d: -f1 | sort -un); do
+    if [ -n "${MS_TODOS_SCALED:-}" ]; then ALVOS="$SCALEDS"; else ALVOS="$FINO"; fi
+    for sc in $ALVOS; do
+        ENTRADAS=()
+        for a in "${ACESSOS[@]}"; do
+            Z="$(zip_de "$a" "$k" "$sc")"
+            [ -s "$Z" ] || kamces_die "faltou $Z - nao vou gravar catalogo incompleto"
+            ENTRADAS+=("$Z")
+        done
+        FINAL="$CATALOGS_DIR/${ESPECIE}_${k}_scaled${sc}.sig"
+        PARCIAL_SIG="$CATALOGS_DIR/${ESPECIE}_${k}_scaled${sc}.parcial.sig"
+        if [ -s "$FINAL" ] && [ -z "${FORCAR:-}" ]; then
+            echo "INFO [skip] $(basename "$FINAL") ja existe"
+        else
+            echo "INFO [merge] $ESPECIE k=$k scaled=$sc <- ${#ENTRADAS[@]} acesso(s)"
+            # Cada zip tem UM scaled, entao -k basta para escolher um unico
+            # sketch. As abundancias sao somadas.
+            if ! sourmash sig merge "${ENTRADAS[@]}" -k "$k" -o "$PARCIAL_SIG"; then
+                rm -f "$PARCIAL_SIG"
+                kamces_die "sig merge falhou em k=$k scaled=$sc.
+  Se a causa foi memoria, peca mais com  H_VMEM=32G ./kamces catalogs-ms
+  (os zips por acesso estao guardados; nada precisa ser rebaixado)."
+            fi
+            [ -s "$PARCIAL_SIG" ] || { rm -f "$PARCIAL_SIG"; kamces_die "merge vazio em k=$k scaled=$sc"; }
+            mv -f "$PARCIAL_SIG" "$FINAL"
+            echo "INFO [saida] $(basename "$FINAL")  ($(du -h "$FINAL" | cut -f1))"
+        fi
+    done
+    BASE="$CATALOGS_DIR/${ESPECIE}_${k}_scaled${FINO}.sig"
+    for sc in $GROSSOS; do
+        FINAL="$CATALOGS_DIR/${ESPECIE}_${k}_scaled${sc}.sig"
+        if [ -s "$FINAL" ] && [ -z "${FORCAR:-}" ]; then
+            echo "INFO [skip] $(basename "$FINAL") ja existe"; continue
+        fi
+        [ -s "$BASE" ] || kamces_die "sem $(basename "$BASE") nao da para derivar scaled=$sc"
+        PARCIAL_SIG="$CATALOGS_DIR/${ESPECIE}_${k}_scaled${sc}.parcial.sig"
+        echo "INFO [deriva] $ESPECIE k=$k scaled=$sc <- scaled=$FINO (downsample)"
+        if ! sourmash sig downsample --scaled "$sc" -k "$k" "$BASE" -o "$PARCIAL_SIG"; then
+            rm -f "$PARCIAL_SIG"; kamces_die "sig downsample falhou em k=$k scaled=$sc"
+        fi
+        [ -s "$PARCIAL_SIG" ] || { rm -f "$PARCIAL_SIG"; kamces_die "downsample vazio em k=$k scaled=$sc"; }
+        mv -f "$PARCIAL_SIG" "$FINAL"
+        echo "INFO [saida] $(basename "$FINAL")  ($(du -h "$FINAL" | cut -f1))"
+    done
+done
+
+if [ -n "${APAGAR_ZIPS:-}" ]; then
+    for a in "${ACESSOS[@]}"; do for par in "${FALTAM[@]}"; do
+        rm -f "$(zip_de "$a" "${par%%:*}" "${par##*:}")"
+    done; done
+    echo "INFO [limpa] zips por acesso apagados (APAGAR_ZIPS=1)"
+else
+    echo "INFO [limpa] zips por acesso mantidos em $ZIPS (APAGAR_ZIPS=1 apaga)"
+fi
+echo "fim: $(date '+%F %T')"

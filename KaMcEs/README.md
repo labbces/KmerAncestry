@@ -20,7 +20,6 @@ Este README foi escrito para quem nunca usou o KaMcEs. A [parte 1](#1-antes-de-c
 10. [Pôster](#10-pôster)
 11. [Pinturas cromossômicas prontas (`pinturas/`)](#11-pinturas-cromossômicas-prontas)
 12. [Problemas comuns](#12-problemas-comuns)
-13. [Limitações conhecidas e o que não está aqui](#13-limitações-conhecidas-e-o-que-não-está-aqui)
 
 ---
 
@@ -691,24 +690,3 @@ Para qualquer erro, `./kamces monitorar` mostra cada mensagem uma vez, com as ta
 
 ---
 
-## 13. Limitações conhecidas e o que não está aqui
-
-### Limitações
-
-- `sour_test.sh` e `frac_min_test.sh` convertem o tempo com `$2-60` em vez de `$2*60` quando a execução passa de 1 hora. Os 52 tempos do Sourmash em `custo_computacional.csv` têm esse efeito e estão subestimados.
-- O `kamces` cita `bench.py`, `bench_ms.py` e `cache_catalogos.job`, que não fazem parte desta versão: os comandos `bench`, `bench-ms` e `cache` não funcionam.
-- Na pintura com passo, a borda de um trecho só com empate sai como uma diagonal que não está nos dados. Em 20%, só ocorre no Chr09_Hap5, que o `11_figuras18_19.py` redesenha.
-- As pinturas dos 14 cromossomos fusionados não trazem centrômero; a Figura 19 usa os do resumo do cluster.
-- *S. robustum* uniformizado não passa na regra do pico; o valor de 6x foi escolhido à mão.
-- O catálogo completo de *S. barberi* em *k* = 31 e *scaled* = 200 tem um problema conhecido e é o usado na Figura 17.
-- O nome dos arquivos de pintura de validação não informa o catálogo; são os de repetitivos uniformizados.
-
-### O que não está aqui
-
-| Item | Motivo |
-|---|---|
-| Remoção de adaptadores e normalização digital com khmer | feitas fora do KaMcEs; scripts não localizados |
-| Sintenia com o GENESPACE | scripts não localizados |
-| CentIER e tidk | programas externos; o KaMcEs só lê as saídas |
-| Catálogos, Parquet e tabelas completas | tamanho; ficam no cluster |
-| Montagem da SP80-3280 e genomas de validação | ver as referências no TCC |

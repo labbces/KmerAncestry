@@ -89,7 +89,7 @@ def figura19(seg, marcas, w, especies, destino, com_empate=False, faixas=None, b
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{Ht}" viewBox="0 0 {W} {Ht}"><rect width="{W}" height="{Ht}" fill="white"/>']
     for g in range(1, 11):
         ox, oy = ((g - 1) % 3) * (pw + 40) + 60, ((g - 1) // 3) * ph + 50
-        o.append(texto(ox, oy - 15, f"Grupo {g}", 22, 'font-weight="bold"'))
+        o.append(texto(ox, oy - 15, f"Cromossomo {g}", 22, 'font-weight="bold"'))
         for t in range(0, int(LMAX) + 1, 50):
             y = oy + t * sc
             o.append(f'<line x1="{ox - 12}" y1="{y:.1f}" x2="{ox - 6}" y2="{y:.1f}" stroke="#333"/>')

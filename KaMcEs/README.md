@@ -549,6 +549,27 @@ bash rodar_44.sh submeter               # tudo
 
 **Saída:** `DATA/resumo_44/resumo_44.tar.gz`. Descompacte em `analises/dados/resumo_44/`.
 
+### Tabela dos catálogos (`cluster/tabela_catalogos/`)
+
+Conta, para a Tabela 7, os *k-mers* de cada catálogo da Figura 10 (completo, uniformizado e normalizado; *k* = 50 e *scaled* = 500 por padrão) e as leituras e bases dos FASTQ da normalização digital. Os `.sig` são lidos em fluxo pelo `sigfluxo.py` do pipeline, sem teto de abundância, com memória constante. Leituras e bases do completo e do uniformizado não são contadas aqui: vêm do SraRunTable (`analises/dados/sra_runinfo.tsv`).
+
+| Arquivo | Função |
+|---|---|
+| `rodar_tabela.sh` | `conferir` (lista o que vai ser lido, sem submeter), `testar` e `submeter` |
+| `tabela_catalogos.job` | uma tarefa por `.sig` ou FASTQ ou, com `JUNTAR=1`, o passo final |
+| `tabela_catalogos.py` | subcomandos `conferir`, `tarefa` e `juntar` |
+
+```bash
+cd cluster/tabela_catalogos
+export KAMCES=/caminho/do/pipeline      # a pasta com o config.sh
+bash rodar_tabela.sh conferir           # confira os catálogos e os FASTQ normalizados
+# se os FASTQ normalizados não forem achados:
+# export NORM_FASTQ_DIRS="/pasta/dos/normalizados"
+bash rodar_tabela.sh submeter
+```
+
+**Saída:** `DATA/tabela_catalogos/tabela_catalogos.tar.gz`. Copie `final/catalogos_*.tsv` para `analises/dados/tabela_catalogos/`.
+
 ---
 
 ## 9. Figuras, tabelas e números do TCC
@@ -592,14 +613,16 @@ Rscript 03_figura09_custo.R
 | `02_figura02_pedigree.py` | Figura 2: pedigree da SP80-3280, em duas paletas | `pedigree_dados.py` e `dados/pedigree/layout.svg` |
 | `03_figura09_custo.R` | Figura 9 e as razões da seção 4.1 (`custo_razoes_k.csv`, `custo_razoes_input.csv`) | `dados/custo_computacional.csv` |
 | `04_figura10_histogramas.R` | Figura 10: espectros de *k-mers* | `dados/hist/hist.tsv` |
-| `05_tabela07.py` | Tabela 7: primeiro pico, limiar e fração de *k-mers* de erro | `dados/hist/` |
-| `06_figuras11_14_tabela08.R` | Figuras 11 a 14 e Tabela 8: exclusivos, acerto, margem e curvas | `dados/data_cena.csv` e `dados/resumo_validacao/` |
+| `05_tabela07.py` | Tabela 8: primeiro pico, limiar e fração de *k-mers* de erro (o nome do arquivo é da numeração antiga) | `dados/hist/` |
+| `06_figuras11_14_tabela08.R` | Figuras 11 a 14 e Tabela 9: exclusivos, acerto, margem e curvas | `dados/data_cena.csv` e `dados/resumo_validacao/` |
 | `07_figuras15_17.py` | Figuras 15 a 17: recortes das grades de índices | `dados/grades/` |
 | `08_extrai_validacao.py` | fração de cada espécie nas pinturas de validação (`pinturas_validacao*.csv`) | `../pinturas/validacao/` |
-| `09_tabela09.py` | Tabela 9: acerto da validação depois da moda | as tabelas do 08 |
-| `10_tabela10.py` | Tabela 10: composição da SP80-3280 por grupo de homologia | `../pinturas/SP80-3280/` e `dados/resumo_44/` |
+| `09_tabela09.py` | Tabela 10: acerto da validação depois da moda | as tabelas do 08 |
+| `10_tabela10.py` | Tabela 11: composição da SP80-3280 por grupo de homologia | `../pinturas/SP80-3280/` e `dados/resumo_44/` |
 | `11_figuras18_19.py` | Figuras 18 e 19: as pinturas de um cromossomo e dos 105 | `../pinturas/SP80-3280/`, `dados/resumo_44/` e as tabelas do 10 |
 | `12_contas_secao44.py` | contas da seção 4.4 (`contas_secao44.json`) | nada |
+| `13_figura_cariotipo_r570.py` | Figura 21: as pinturas dos 67 cromossomos da R570, com os parâmetros da Figura 19, e a composição por cromossomo e por grupo (`composicao_r570_*.csv`) | `../pinturas/R570/` |
+| `14_tabela07_catalogos.py` | Tabela 7: leituras, bases e *k-mers* de cada catálogo | `dados/sra_runinfo.tsv` e `dados/tabela_catalogos/` |
 | `comum.py`, `comum_figuras.py`, `pedigree_dados.py` | funções e dados usados pelos outros | – |
 
 Opções:
@@ -626,6 +649,7 @@ Opções:
 | 18 | `figura18_pinturas_chr03_hap5.png` | `11_figuras18_19.py` |
 | 19 | `figura19_cariotipo_w20_passo.png` (a do TCC) e `..._blocos.png` | `11_figuras18_19.py` |
 | 20 | `figura20_sintenia_r570.png` e `.pdf` | GENESPACE; sem script |
+| 21 | `figura_r570_cariotipo_w20_passo.png` | `13_figura_cariotipo_r570.py` |
 
 ### Como os números foram obtidos
 

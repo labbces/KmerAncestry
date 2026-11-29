@@ -1,0 +1,23 @@
+#!/bin/bash
+#$ -S /bin/bash
+#$ -cwd
+#$ -j y
+# Uma tarefa por linha do manifesto (um .sig ou um FASTQ) ou, com JUNTAR=1, o passo final.
+# O rodar_tabela.sh submete; KAMCES, DIRTAB e SAIDATAB vem do -v.
+export KAMCES_DIR="$KAMCES" KAMCES_LIB="$KAMCES/lib"
+. "$KAMCES/lib/common.sh"
+# o .sig e lido em fluxo pelo sigfluxo do KaMcEs: nem o sourmash e preciso
+kamces_require_python
+set -euo pipefail
+export KAMCES_DIR CATALOGS_DIR CATALOGS_NORM_DIR SPECIES UNIFORME_REF
+export KS_TAB="${KS_TAB:-50}" SC_TAB="${SC_TAB:-500}" NORM_FASTQ_DIRS="${NORM_FASTQ_DIRS:-}" NORM_FASTQ_GLOBS="${NORM_FASTQ_GLOBS:-}"
+
+if [ "${JUNTAR:-0}" = 1 ]; then
+    python3 "$DIRTAB/tabela_catalogos.py" juntar --saida "$SAIDATAB"
+    cp "$DIRTAB/tabela_catalogos.py" "$SAIDATAB/final/"
+    tar czf "$SAIDATAB/tabela_catalogos.tar.gz" -C "$SAIDATAB" final
+    ls -lh "$SAIDATAB/tabela_catalogos.tar.gz"
+else
+    python3 "$DIRTAB/tabela_catalogos.py" tarefa --saida "$SAIDATAB" --linha "$SGE_TASK_ID"
+fi
+echo "fim: $(date '+%F %T')"

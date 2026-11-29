@@ -72,10 +72,13 @@ def texto(x, y, t, tam, extra=""):
     return f'<text x="{x:.1f}" y="{y:.1f}" font-family="Helvetica" font-size="{tam}" {extra}>{t}</text>'
 
 
-def figura19(seg, marcas, w, especies, destino, com_empate=False, faixas=None, bw=16):
+def figura19(seg, marcas, w, especies, destino, com_empate=False, faixas=None, bw=16,
+             grupo_de=lambda c: int(c[3:5]), ordem_de=ordem, rotulo_de=rotulo):
     """Um painel por grupo de homologia; seg e marcas são as tabelas do 10.
 
     Com faixas = {cromossomo: [(espécie, pontos), ...]}, desenha a pintura com passo no lugar dos blocos.
+    grupo_de, ordem_de e rotulo_de dão o grupo, a ordem no painel e o rótulo de cada cromossomo
+    (o padrão é o da SP80-3280; a R570 passa os seus).
     """
     L = {c: float(m["comprimento_mb"]) for c, m in marcas.items()}
     LMAX = max(L.values())
@@ -83,7 +86,7 @@ def figura19(seg, marcas, w, especies, destino, com_empate=False, faixas=None, b
     sc = H / LMAX
     grupos = collections.defaultdict(list)
     for c in L:
-        grupos[int(c[3:5])].append(c)
+        grupos[grupo_de(c)].append(c)
     pw, ph = max(map(len, grupos.values())) * (bw + gap) + 90, H + 150
     W, Ht = 3 * pw + 80, 4 * ph + 30
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{Ht}" viewBox="0 0 {W} {Ht}"><rect width="{W}" height="{Ht}" fill="white"/>']
@@ -96,7 +99,7 @@ def figura19(seg, marcas, w, especies, destino, com_empate=False, faixas=None, b
             o.append(texto(ox - 16, y + 5, t, 13, 'text-anchor="end" fill="#333"'))
         o.append(f'<line x1="{ox - 6}" y1="{oy}" x2="{ox - 6}" y2="{oy + LMAX * sc:.1f}" stroke="#333"/>')
         o.append(texto(ox - 45, oy + H / 2, "posição (Mb)", 14, f'fill="#333" text-anchor="middle" transform="rotate(-90 {ox - 45} {oy + H / 2})"'))
-        for i, c in enumerate(sorted(grupos[g], key=ordem)):
+        for i, c in enumerate(sorted(grupos[g], key=ordem_de)):
             x, m = ox + 10 + i * (bw + gap), marcas[c]
             for esp, pts in (faixas or {}).get(c, []):
                 p = " ".join(f"{x + fx * bw:.2f},{oy + fy * L[c] * sc:.2f}" for fx, fy in pts)
@@ -113,7 +116,7 @@ def figura19(seg, marcas, w, especies, destino, com_empate=False, faixas=None, b
                 y = oy + float(t) * sc
                 o.append(f'<polygon points="{x - 7},{y - 3:.1f} {x - 1},{y:.1f} {x - 7},{y + 3:.1f}" fill="black"/>')
             ly, lx = oy + L[c] * sc + 8, x + bw / 2 + 4
-            o.append(texto(lx, ly, rotulo(c), 12, f'text-anchor="end" transform="rotate(-90 {lx} {ly:.1f})"'))
+            o.append(texto(lx, ly, rotulo_de(c), 12, f'text-anchor="end" transform="rotate(-90 {lx} {ly:.1f})"'))
     lx, ly = pw + 160, 3 * ph + 80
     for e in especies:
         o.append(f'<rect x="{lx}" y="{ly}" width="24" height="24" fill="{COR[e]}" stroke="black"/>')

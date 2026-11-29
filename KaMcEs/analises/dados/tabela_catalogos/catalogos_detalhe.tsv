@@ -1,0 +1,17 @@
+tipo	especie	fonte	k	scaled	arquivo	hashes	soma_abund	leituras	bases	erro
+completo	officinarum	sig	50	500	/Storage/data1/yuri.dantas/data/samples/catalogs/final_catalogs/officinarum_50_scaled500.sig	192031050	3185425958			
+completo	robustum	sig	50	500	/Storage/data1/yuri.dantas/data/samples/catalogs/final_catalogs/robustum_50_scaled500.sig	129866942	2452039227			
+completo	spontaneum	sig	50	500	/Storage/data1/yuri.dantas/data/samples/catalogs/final_catalogs/spontaneum_50_scaled500.sig	77598802	1037654176			
+completo	barberi	sig	50	500	/Storage/data1/yuri.dantas/data/samples/catalogs/final_catalogs/barberi_50_scaled500.sig	210650843	3090068791			
+uniformizado	officinarum	sig	50	500	/Storage/data1/yuri.dantas/data/samples/catalogs/final_catalogs/officinarum_uniformizado_50_scaled500.sig	80167700	1036261027			
+uniformizado	robustum	sig	50	500	/Storage/data1/yuri.dantas/data/samples/catalogs/final_catalogs/robustum_uniformizado_50_scaled500.sig	64990926	1049484805			
+uniformizado	spontaneum	sig	50	500	/Storage/data1/yuri.dantas/data/samples/catalogs/final_catalogs/spontaneum_50_scaled500.sig	77598802	1037654176			
+uniformizado	barberi	sig	50	500	/Storage/data1/yuri.dantas/data/samples/catalogs/final_catalogs/barberi_uniformizado_50_scaled500.sig	85932954	1034564143			
+normalizado	officinarum	sig	50	500	/Storage/data1/yuri.dantas/data/samples/catalogs/final_catalogs/officinarum_normalizado_50_scaled500.sig	11723490	54596251			
+normalizado	robustum	sig	50	500	/Storage/data1/yuri.dantas/data/samples/catalogs/final_catalogs/robustum_normalizado_50_scaled500.sig	13123096	63582338			
+normalizado	spontaneum	sig	50	500	/Storage/data1/yuri.dantas/data/samples/catalogs/final_catalogs/spontaneum_normalizado_50_scaled500.sig	15571563	73794949			
+normalizado	barberi	sig	50	500	/Storage/data1/yuri.dantas/data/samples/catalogs/final_catalogs/barberi_normalizado_50_scaled500.sig	14450935	68647767			
+normalizado	barberi	fastq			/Storage/data1/yuri.dantas/data/samples/catalogs/normalized/data_normalized/barberi.normalized.interleaved.fastq.gz			348935434	51435299990	
+normalizado	officinarum	fastq			/Storage/data1/yuri.dantas/data/samples/catalogs/normalized/data_normalized/officinarum.normalized.interleaved.fastq.gz			279278974	40995703827	
+normalizado	robustum	fastq			/Storage/data1/yuri.dantas/data/samples/catalogs/normalized/data_normalized/robustum.normalized.interleaved.fastq.gz			320504158	47500895499	
+normalizado	spontaneum	fastq			/Storage/data1/yuri.dantas/data/samples/catalogs/normalized/data_normalized/spontaneum.normalized.interleaved.fastq.gz			372858132	55180221237	

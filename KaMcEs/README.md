@@ -670,6 +670,7 @@ Rscript 03_figura09_custo.R
 | `12_contas_secao44.py` | contas da seção 4.4 (`contas_secao44.json`) | nada |
 | `13_figura_cariotipo_r570.py` | Figura 21: as pinturas dos 67 cromossomos da R570, com os parâmetros da Figura 19, e a composição por cromossomo e por grupo (`composicao_r570_*.csv`) | `../pinturas/R570/` |
 | `14_tabela07_catalogos.py` | Tabela 7: leituras, bases e *k-mers* de cada catálogo | `dados/sra_runinfo.tsv` e `dados/tabela_catalogos/` |
+| `15_figura_cariotipo_r570_vencedora.py` | o cariótipo da R570 com a vencedora de cada janela, sem suavizar (`pintura --modo vencedora --so-of-sp`), no desenho da Figura 21, e a composição por cromossomo (`composicao_r570_vencedora.csv`) | `../pinturas/R570_vencedora/` (comprimento, centrômero e telômeros de `../pinturas/R570/`) |
 | `comum.py`, `comum_figuras.py`, `pedigree_dados.py` | funções e dados usados pelos outros | – |
 
 Opções:
@@ -697,6 +698,7 @@ Opções:
 | 19 | `figura19_cariotipo_w20_passo.png` (a do TCC) e `..._blocos.png` | `11_figuras18_19.py` |
 | 20 | `figura20_sintenia_r570.png` e `.pdf` | GENESPACE; sem script |
 | 21 | `figura_r570_cariotipo_w20_passo.png` | `13_figura_cariotipo_r570.py` |
+| – | `figura_r570_cariotipo_vencedora.png` (R570 sem suavizar; fora do TCC) | `15_figura_cariotipo_r570_vencedora.py` |
 
 ### Como os números foram obtidos
 

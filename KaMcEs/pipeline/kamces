@@ -137,6 +137,14 @@
 #                          # --porcentagem, w% das janelas do registro) fica
 #                          # com a especie mais votada; passo d = 1, sem trecho
 #                          # sem pintura. Um CSV por w, em ROLLING_DIR
+#    ./kamces signal --repetitivos --ks 50 --scaleds 500 --w 1mb --d 1kb
+#                          # o SINAL da segmentacao: contencao(spontaneum) -
+#                          # contencao(officinarum) por janela, so com janelas
+#                          # sem sobreposicao (--passo-sinal); em RUPTURAS_DIR/sinal
+#    ./kamces rupture --repetitivos --ks 50 --scaleds 500 --pen "1 2 5 10 20"
+#                          # os PONTOS DE TROCA do sinal (ruptures: Pelt + L2),
+#                          # um resultado por beta; em RUPTURAS_DIR/pontos.
+#                          # A 1a rodada dos dois cria as pastas de RUPTURAS_DIR
 #    ./kamces rolling-mode ... --sem-passo --w "5 10 20"
 #                          # BLOCOS de w janelas lado a lado, sem sobreposicao
 #                          # (d = w); um resto de w/2 janelas ou mais vira
@@ -2709,6 +2717,246 @@ cmd_rolling_mode() {
 
 
 
+# ------------------------------------------------------- signal e rupture --
+# A SEGMENTACAO COM O RUPTURES (pedido do Yuri, 14/12), em duas etapas:
+#   ./kamces signal   o sinal: por janela, contencao(spontaneum) -
+#                     contencao(officinarum), so com janelas sem sobreposicao
+#                     (uma a cada --passo-sinal pb; padrao = o tamanho da janela)
+#   ./kamces rupture  os pontos de troca do sinal: Pelt + custo L2 (ruptures,
+#                     KernelCPD linear), um resultado por beta da penalidade
+# As saidas ficam em RUPTURAS_DIR (padrao $DATA/rupturas):
+#   sinal/<conjunto>/<cromossomo>/<nome>_p<passo>_sinal.tsv
+#   pontos/<conjunto>/<cromossomo>/<nome>_p<passo>_rupturas.tsv
+#   calibracao/   a verdade conhecida (a R570) e as metricas, na etapa seguinte
+#   figuras/      as figuras das segmentacoes
+# A primeira rodada confere essas pastas e cria as que faltam.
+RUPTURAS_SUBPASTAS="sinal pontos calibracao figuras"
+prepara_rupturas() {
+    local d criadas=() ja=()
+    if [ ! -d "$RUPTURAS_DIR" ]; then
+        mkdir -p "$RUPTURAS_DIR" || kamces_die "nao consegui criar $RUPTURAS_DIR"
+        note "rupturas: criei a pasta $RUPTURAS_DIR"
+    fi
+    for d in $RUPTURAS_SUBPASTAS; do
+        if [ -d "$RUPTURAS_DIR/$d" ]; then
+            ja+=("$d")
+        else
+            mkdir -p "$RUPTURAS_DIR/$d" || kamces_die "nao consegui criar $RUPTURAS_DIR/$d"
+            criadas+=("$d")
+        fi
+    done
+    if [ ! -f "$RUPTURAS_DIR/LEIAME.txt" ]; then
+        cat > "$RUPTURAS_DIR/LEIAME.txt" <<'LEIA'
+KaMcEs - a segmentacao com o ruptures (./kamces signal e ./kamces rupture)
+
+sinal/<conjunto>/<cromossomo>/   o sinal de cada .parquet do sliding:
+                                 diff = contencao(spontaneum) - contencao(officinarum),
+                                 janelas sem sobreposicao (_p<passo>_sinal.tsv)
+pontos/<conjunto>/<cromossomo>/  os segmentos que o ruptures achou, um bloco por
+                                 beta da penalidade (_rupturas.tsv)
+calibracao/                      a ancestralidade conhecida (R570) e as metricas
+                                 de cada beta, para escolher o beta
+figuras/                         as figuras das segmentacoes
+
+<conjunto> segue os nomes das outras arvores (repetitivo, valid_repetitivo...).
+Criado pelo ./kamces; nada aqui e apagado por ele.
+LEIA
+        criadas+=("LEIAME.txt")
+    fi
+    if [ ${#criadas[@]} -gt 0 ]; then
+        note "rupturas: criei em $RUPTURAS_DIR: ${criadas[*]}"
+    fi
+    [ ${#ja[@]} -gt 0 ] && note "rupturas: ja existiam: ${ja[*]}"
+    return 0
+}
+sinal_de() {
+    local nome; nome="$(_sufixo_par "$1" "$2")"; nome="${nome#_}"
+    printf '%s/sinal/%s' "$RUPTURAS_DIR" "${nome:-normal}"
+}
+pontos_de() {
+    local nome; nome="$(_sufixo_par "$1" "$2")"; nome="${nome#_}"
+    printf '%s/pontos/%s' "$RUPTURAS_DIR" "${nome:-normal}"
+}
+# "19 31" ou "19,31" -> "19 31", e so numeros
+_lista_num() {
+    local x; x="$(printf '%s' "${1//,/ }" | tr -s ' ' | sed 's/^ //; s/ $//')"
+    case "$x" in *[!0-9\ ]*) return 1 ;; esac
+    printf '%s' "$x"
+}
+# o mesmo, aceitando decimais (os beta da penalidade)
+_lista_dec() {
+    local x; x="$(printf '%s' "${1//,/ }" | tr -s ' ' | sed 's/^ //; s/ $//')"
+    case "$x" in ''|*[!0-9.\ ]*) return 1 ;; esac
+    printf '%s' "$x"
+}
+
+#   ./kamces signal --repetitivos --ks 50 --scaleds 500 --w 1mb --d 1kb
+#   ./kamces signal ... --passo-sinal 500kb   uma janela a cada 500 kb
+#   ./kamces signal ... --local               aqui, sem fila
+cmd_signal() {
+    local amostra="" w="" d="" local_="" passo=""
+    local ks="${KAMCES_KS:-}" scaleds="${KAMCES_SCALEDS:-}"
+    local conjs; conjs="$(conjuntos_de "$@")"
+    local gens;  gens="$(genomas_de "$@")"
+    local args; mapfile -t args < <(sem_flags_conjunto "$@")
+    set -- ${args[@]+"${args[@]}"}
+    local uso='uso: ./kamces signal [--genomas principal|validacao|valid_AP85|ambos]
+                        [--sample N|nomes] [--ks "50"] [--scaleds 500] [--w N] [--d N]
+                        [--passo-sinal N] [--local]
+  o sinal da segmentacao: contencao(spontaneum) - contencao(officinarum) por
+  janela, so com janelas sem sobreposicao (uma a cada --passo-sinal pb; padrao:
+  o tamanho da janela). Sai em RUPTURAS_DIR/sinal/<conjunto>/<cromossomo>/
+  (os conjuntos: --uniform, --normal, --exclusivos, --normalizados,
+   --exclusivos-normalizados, --repetitivos, --repetitivos-normalizados, --all)'
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            --sample)  amostra="${2:-}"; [ $# -ge 2 ] && shift 2 || shift ;;
+            --ks)      [ $# -ge 2 ] || kamces_die "--ks precisa da lista: --ks 50"; ks="$2"; shift 2 ;;
+            --scaleds|--scaled)
+                       [ $# -ge 2 ] || kamces_die "--scaleds precisa da lista: --scaleds 500"; scaleds="$2"; shift 2 ;;
+            --w|--janela) [ $# -ge 2 ] || kamces_die "--w precisa do tamanho da janela (pb)"; w="$2"; shift 2 ;;
+            --w=*)     w="${1#*=}"; shift ;;
+            --d|--passo) [ $# -ge 2 ] || kamces_die "--d precisa do passo (pb)"; d="$2"; shift 2 ;;
+            --d=*)     d="${1#*=}"; shift ;;
+            --passo-sinal)
+                       [ $# -ge 2 ] || kamces_die "--passo-sinal precisa de um tamanho (pb, 1mb...)"; passo="$2"; shift 2 ;;
+            --passo-sinal=*) passo="${1#*=}"; shift ;;
+            --local)   local_=1; shift ;;
+            --*) kamces_die "opcao desconhecida em signal: $1
+  $uso" ;;
+            *) break ;;
+        esac
+    done
+    janela_pronta "$w" "$d"
+    ks="$(_lista_num "$ks")" || kamces_die "--ks aceita so numeros (--ks 50)"
+    scaleds="$(_lista_num "$scaleds")" || kamces_die "--scaleds aceita so numeros (--scaleds 500)"
+    if [ -n "$passo" ]; then
+        passo="$(_pb_de "$passo")" || kamces_die "--passo-sinal: '$passo' nao e um tamanho em pb"
+        [ $(( passo % JANELA_D )) -eq 0 ] || kamces_die "--passo-sinal ($passo pb) tem de ser multiplo do passo do sliding ($JANELA_D pb)"
+    fi
+    prepara_rupturas
+    local m="$MANIFEST_DIR/signal.tsv"
+    : > "$m"
+    local c g src dst
+    for g in $gens; do for c in $conjs; do
+        src="$(indices_de "$c" "$g")"; dst="$(sinal_de "$c" "$g")"
+        if [ ! -d "$src" ]; then note "$g x $c: $src nao existe, pulando"; continue; fi
+        monta_manifesto_parquet "$src" "$dst" "$m" "$amostra" "$g x $c" "$JANELA_SUF" "$g"
+        note "$g x $c: saida em $dst/<cromossomo>/"
+    done; done
+    local n; n=$(wc -l < "$m" | tr -d ' ')
+    [ "$n" -gt 0 ] || kamces_die "nenhuma pasta com .parquet de w=$JANELA_W d=$JANELA_D (outra janela: --w/--d)"
+    say "signal: $n cromossomo(s), diff = contencao(spontaneum) - contencao(officinarum)"
+    note "janela: w=$JANELA_W d=$JANELA_D; no sinal, uma janela a cada ${passo:-$JANELA_W} pb$([ -z "$passo" ] && echo ' (sem sobreposicao)')"
+    [ -n "$ks" ]      && note "ks     : $ks"
+    [ -n "$scaleds" ] && note "scaleds: $scaleds"
+    export KAMCES_W="$JANELA_W" KAMCES_D="$JANELA_D" KAMCES_KS="$ks" KAMCES_SCALEDS="$scaleds" \
+           KAMCES_PASSO_SINAL="$passo"
+    if [ -n "$local_" ]; then
+        note "--local: $n cromossomo(s) aqui mesmo, um depois do outro"
+        local i falhas=0
+        for i in $(seq 1 "$n"); do
+            env MANIFEST="$m" KAMCES_LISTA="$m" KAMCES_LISTA_LINHAS="$n" SGE_TASK_ID="$i" \
+                bash "$HERE/stages/signal.job" || falhas=$((falhas + 1))
+        done
+        [ "$falhas" -eq 0 ] || kamces_die "$falhas de $n cromossomo(s) falharam (veja acima)"
+        note "pronto: os sinais estao em $RUPTURAS_DIR/sinal"
+        return 0
+    fi
+    local j; j=$(submit signal "$n" "$m" "$@")
+    jid_ok "$j" "signal"
+    note "job $j; os sinais saem em $RUPTURAS_DIR/sinal"
+}
+
+#   ./kamces rupture --repetitivos --ks 50 --scaleds 500 --pen "1 2 5 10 20"
+#   ./kamces rupture ... --min-seg 2mb     o menor segmento
+#   ./kamces rupture ... --w 1mb --d 1kb   so os sinais dessa janela do sliding
+cmd_rupture() {
+    local amostra="" w="" d="" local_="" pen="" minseg="0"
+    local ks="${KAMCES_KS:-}" scaleds="${KAMCES_SCALEDS:-}"
+    local conjs; conjs="$(conjuntos_de "$@")"
+    local gens;  gens="$(genomas_de "$@")"
+    local args; mapfile -t args < <(sem_flags_conjunto "$@")
+    set -- ${args[@]+"${args[@]}"}
+    local uso='uso: ./kamces rupture --pen "1 2 5 10 20" [--min-seg 2mb]
+                        [--genomas principal|validacao|valid_AP85|ambos] [--sample N|nomes]
+                        [--ks "50"] [--scaleds 500] [--w N --d N] [--local]
+  os pontos de troca dos sinais do ./kamces signal: Pelt + custo L2 (ruptures),
+  registro a registro. --pen: os beta (pen = beta * ln n, no sinal padronizado
+  pelo ruido; 2 = BIC), um resultado por beta. Sai em
+  RUPTURAS_DIR/pontos/<conjunto>/<cromossomo>/
+  (os conjuntos: --uniform, --normal, --exclusivos, --normalizados,
+   --exclusivos-normalizados, --repetitivos, --repetitivos-normalizados, --all)'
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            --pen|--beta)
+                       [ $# -ge 2 ] || kamces_die "--pen precisa dos beta: --pen \"1 2 5 10\""; pen="$2"; shift 2 ;;
+            --pen=*)   pen="${1#*=}"; shift ;;
+            --min-seg) [ $# -ge 2 ] || kamces_die "--min-seg precisa de um tamanho (pb, 2mb...)"; minseg="$2"; shift 2 ;;
+            --min-seg=*) minseg="${1#*=}"; shift ;;
+            --sample)  amostra="${2:-}"; [ $# -ge 2 ] && shift 2 || shift ;;
+            --ks)      [ $# -ge 2 ] || kamces_die "--ks precisa da lista: --ks 50"; ks="$2"; shift 2 ;;
+            --scaleds|--scaled)
+                       [ $# -ge 2 ] || kamces_die "--scaleds precisa da lista: --scaleds 500"; scaleds="$2"; shift 2 ;;
+            --w|--janela) [ $# -ge 2 ] || kamces_die "--w precisa do tamanho da janela (pb)"; w="$2"; shift 2 ;;
+            --w=*)     w="${1#*=}"; shift ;;
+            --d|--passo) [ $# -ge 2 ] || kamces_die "--d precisa do passo (pb)"; d="$2"; shift 2 ;;
+            --d=*)     d="${1#*=}"; shift ;;
+            --local)   local_=1; shift ;;
+            --*) kamces_die "opcao desconhecida em rupture: $1
+  $uso" ;;
+            *) break ;;
+        esac
+    done
+    [ -n "$pen" ] || kamces_die "diga os beta da penalidade: --pen \"1 2 5 10 20\"
+  $uso"
+    pen="$(_lista_dec "$pen")" || kamces_die "--pen aceita so numeros positivos (--pen \"0.5 1 2 5\")"
+    local b
+    for b in $pen; do
+        awk -v b="$b" 'BEGIN { exit !(b + 0 > 0) }' || kamces_die "--pen: $b nao e positivo"
+    done
+    minseg="$(_pb_de "$minseg")" || kamces_die "--min-seg: nao e um tamanho em pb (use 2000000, 2mb...)"
+    ks="$(_lista_num "$ks")" || kamces_die "--ks aceita so numeros (--ks 50)"
+    scaleds="$(_lista_num "$scaleds")" || kamces_die "--scaleds aceita so numeros (--scaleds 500)"
+    local jw="" jd=""
+    if [ -n "$w$d" ]; then janela_pronta "$w" "$d"; jw="$JANELA_W"; jd="$JANELA_D"; fi
+    prepara_rupturas
+    local m="$MANIFEST_DIR/rupture.tsv"
+    : > "$m"
+    local c g src dst
+    for g in $gens; do for c in $conjs; do
+        src="$(sinal_de "$c" "$g")"; dst="$(pontos_de "$c" "$g")"
+        if [ ! -d "$src" ]; then note "$g x $c: $src nao existe (rode antes o ./kamces signal), pulando"; continue; fi
+        monta_manifesto_parquet "$src" "$dst" "$m" "$amostra" "$g x $c" "" "$g" .tsv 1
+        note "$g x $c: saida em $dst/<cromossomo>/"
+    done; done
+    local n; n=$(wc -l < "$m" | tr -d ' ')
+    [ "$n" -gt 0 ] || kamces_die "nenhuma pasta com sinal (rode antes ./kamces signal)"
+    say "rupture: $n cromossomo(s), Pelt + custo L2 (ruptures) sobre o diff"
+    note "beta: $pen (pen = beta * ln n, com o sinal dividido pelo ruido; 2 = BIC)"
+    note "menor segmento: $minseg pb (no minimo 2 janelas do sinal)"
+    [ -n "$jw" ]      && note "janela do sliding: w=$jw d=$jd"
+    [ -n "$ks" ]      && note "ks     : $ks"
+    [ -n "$scaleds" ] && note "scaleds: $scaleds"
+    note "o pacote ruptures precisa estar no python das tarefas (./kamces setup ... ruptures; veja o README)"
+    export KAMCES_PEN="$pen" KAMCES_MIN_SEG="$minseg" KAMCES_W="$jw" KAMCES_D="$jd" \
+           KAMCES_KS="$ks" KAMCES_SCALEDS="$scaleds"
+    if [ -n "$local_" ]; then
+        note "--local: $n cromossomo(s) aqui mesmo, um depois do outro"
+        local i falhas=0
+        for i in $(seq 1 "$n"); do
+            env MANIFEST="$m" KAMCES_LISTA="$m" KAMCES_LISTA_LINHAS="$n" SGE_TASK_ID="$i" \
+                bash "$HERE/stages/rupture.job" || falhas=$((falhas + 1))
+        done
+        [ "$falhas" -eq 0 ] || kamces_die "$falhas de $n cromossomo(s) falharam (veja acima)"
+        note "pronto: os segmentos estao em $RUPTURAS_DIR/pontos"
+        return 0
+    fi
+    local j; j=$(submit rupture "$n" "$m" "$@")
+    jid_ok "$j" "rupture"
+    note "job $j; os segmentos saem em $RUPTURAS_DIR/pontos"
+}
+
 # --------------------------------------------------------------------- refs --
 # ------------------------------------------------------------------ derivar --
 # Roda no NO DE LOGIN, em segundos: so le .sig do disco e grava .sig no disco.
@@ -4508,6 +4756,8 @@ case "${1:-}" in
     pintura)     shift; cmd_pintura "$@" ;;
     pre-rolling-mode) shift; cmd_pre_rolling_mode "$@" ;;
     rolling-mode) shift; cmd_rolling_mode "$@" ;;
+    signal)      shift; cmd_signal "$@" ;;
+    rupture)     shift; cmd_rupture "$@" ;;
     cache)       shift; cmd_cache "$@" ;;
     refs)        shift; cmd_refs "$@" ;;
     derivar)     shift; cmd_derivar "$@" ;;

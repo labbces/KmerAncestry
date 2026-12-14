@@ -65,6 +65,9 @@ PRE_ROLLING_DIR="${PRE_ROLLING_DIR:-${DATA:-.}/pre_rolling_mode}"
 # O ./kamces rolling-mode (a moda movel das vencedoras): um CSV por largura
 # da moda, em ROLLING_DIR/<conjunto>/<cromossomo>/w<W>_d<D>/.
 ROLLING_DIR="${ROLLING_DIR:-${DATA:-.}/rolling_mode}"
+# A segmentacao com o ruptures (./kamces signal e ./kamces rupture): sinal/,
+# pontos/, calibracao/ e figuras/ dentro dela (a primeira rodada cria).
+RUPTURAS_DIR="${RUPTURAS_DIR:-${DATA:-.}/rupturas}"
 # As pinturas (./kamces pintura, os tres modos): uma pasta por conjunto, em
 # PINTURA_DIR/<conjunto>/. Antes ficavam dentro da pasta de graficos.
 PINTURA_DIR="${PINTURA_DIR:-${DATA:-.}/pintura}"

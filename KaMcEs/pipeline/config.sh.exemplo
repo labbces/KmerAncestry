@@ -127,6 +127,13 @@ PRE_ROLLING_DIR="$DATA/pre_rolling_mode"
 # sliding). A pintura --modo moda le daqui. (Padrao: $DATA/rolling_mode.)
 ROLLING_DIR="$DATA/rolling_mode"
 
+# A SEGMENTACAO COM O RUPTURES (./kamces signal e ./kamces rupture): o sinal em
+# RUPTURAS_DIR/sinal/, os segmentos em RUPTURAS_DIR/pontos/, e calibracao/ e
+# figuras/ para as etapas seguintes. A primeira rodada cria as pastas. Troque
+# junto com as outras pastas de saida quando mudar de cultivar (SP80, R570).
+# (Padrao: $DATA/rupturas.)
+RUPTURAS_DIR="$DATA/rupturas"
+
 # AS PINTURAS (./kamces pintura: janela, faixa e moda), uma pasta por conjunto:
 # PINTURA_DIR/<conjunto>/. (Padrao: $DATA/pintura.)
 PINTURA_DIR="$DATA/pintura"

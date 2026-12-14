@@ -48,6 +48,8 @@ export SRA_PASSWORD='...'          # nunca guarde no config.sh
 ./kamces pre-rolling-mode          # ③ uma janela por linha, com a espécie vencedora (CSV)
 ./kamces rolling-mode --w "1 5 11" # ③ a moda móvel das vencedoras (--porcentagem: w em %; --sem-passo: blocos)
 ./kamces pintura --modo moda       # ③ a pintura da moda no chromDraw: até 5 larguras por figura (SVG)
+./kamces signal                    # ③ o sinal diff = contenção(sp) − contenção(of), sem sobreposição
+./kamces rupture --pen "1 2 5"     # ③ os pontos de troca do sinal (ruptures, custo L2), um conjunto por beta
 ./kamces pintura --modo moda --centromeros genoma.fa_centromere_range.txt
                                    # ③ a mesma, com o centrômero do CentIER (colchete ao lado da barra)
 ./kamces pintura --modo moda --telomeros tidk_telomeric_repeat_windows.tsv
@@ -90,6 +92,8 @@ KaMcEs/
 │   ├── pintura_faixas.R        ③ a pintura anterior, por faixa (--modo faixa)
 │   ├── pre_rolling_mode.py + .job  ③ uma janela por linha, com a espécie vencedora (CSV)
 │   ├── rolling_mode.py + .job  ③ a moda móvel das vencedoras (CSV por largura)
+│   ├── sinal.py + signal.job   ③ o sinal diff de cada janela (TSV)
+│   ├── ruptura.py + rupture.job  ③ os segmentos do sinal, um bloco por beta (TSV)
 │   ├── pintura_chromdraw.py    ③ a pintura da moda (--modo moda): monta a entrada do chromDraw e acaba o SVG
 │   ├── chromdraw.R             ③ chama o pacote chromDraw (Bioconductor) para cada figura
 │   ├── filtrar.job / filtrar_sig.py   filtro de abundancia (sig filter, em fluxo)
@@ -124,6 +128,8 @@ KaMcEs/
 | ③ vencedoras | `pre_rolling_mode/uniformizado/Chr01_Hap1/Chr01_Hap1_k31_sc200_w10000_d100.csv` | uma linha por janela, com a espécie de maior contenção |
 | ③ moda móvel | `rolling_mode/uniformizado/Chr01_Hap1/w10000_d100/Chr01_Hap1_k31_sc200_rolling_mode_w5_d1.csv` (sem passo: `…_w5_d5.csv`) | uma linha por janela maior (ou bloco), com a espécie mais votada |
 | ③ pintura da moda | `pintura/uniformizado/Chr01_Hap1_k31_sc200_w10000_d100_pintura_moda.svg` (sem passo: `…_pintura_moda_sem_passo.svg`) | chromDraw: uma barra por largura da moda, até 5 por figura |
+| ③ sinal | `rupturas/sinal/repetitivo/Chr01_Hap1/Chr01_Hap1_k50_sc500_w1000000_d1000_p1000000_sinal.tsv` | uma linha por janela do sinal: as duas contenções e o `diff` |
+| ③ segmentos | `rupturas/pontos/repetitivo/Chr01_Hap1/Chr01_Hap1_k50_sc500_w1000000_d1000_p1000000_rupturas.tsv` | os segmentos de cada beta, com o rótulo |
 
 A nomenclatura é `<cromossomo>_k<k>_sc<scaled>_w<w>_d<d>.parquet`, dentro de
 uma pasta por cromossomo/haplótipo: a dos seus CSVs mais a **janela** (tamanho
@@ -2665,6 +2671,70 @@ janela acima do corte, o rodapé diz isso.
   tem umas 1.400 repetições, e 100 são ~700 pb de repetição. Janelas vizinhas
   acima do corte fazem triângulos que se sobrepõem (um bloco de 10 kb tem 0,1
   unidade de altura num cromossomo de 100 Mb).
+
+### `./kamces signal` e `./kamces rupture` — onde a ancestralidade muda
+
+A moda móvel suaviza as vencedoras; aqui o caminho é outro: procurar os
+**pontos de troca** de um sinal contínuo. O sinal é a diferença das contenções
+de cada janela, `diff = contenção(spontaneum) − contenção(officinarum)`: acima
+de zero, a janela puxa para *S. spontaneum*; abaixo, para *S. officinarum*.
+Por enquanto só a diferença (escolha do Yuri, 14/12); outros sinais podem
+entrar como colunas novas.
+
+```bash
+./kamces setup --venv-sourmash ruptures     # uma vez (o modo de instalação de sempre)
+./kamces signal  --repetitivos --ks 50 --scaleds 500 --w 1mb --d 1kb
+./kamces rupture --repetitivos --ks 50 --scaleds 500 --pen "1 2 5 10 20" --min-seg 2mb
+```
+
+**As pastas.** Tudo em `RUPTURAS_DIR` (padrão `$DATA/rupturas`, no
+`lib/common.sh`). A primeira rodada do `signal` ou do `rupture` confere se as
+pastas existem e cria as que faltam, com um `LEIAME.txt`; as seguintes dizem
+"ja existiam". Nada ali é apagado pelo `kamces`.
+
+```
+rupturas/
+├── LEIAME.txt
+├── sinal/<conjunto>/<cromossomo>/    …_p<passo>_sinal.tsv
+├── pontos/<conjunto>/<cromossomo>/   …_rupturas.tsv
+├── calibracao/                       a ancestralidade conhecida (R570) e as métricas por beta
+└── figuras/
+```
+
+**O sinal (`stages/sinal.py`).** Lê os Parquet do `sliding` (os mesmos eixos,
+`--w/--d`, `--ks`, `--scaleds` e `--sample` do `pre-rolling-mode`). Com passo
+de 1 kb, as janelas de 1 Mb vizinhas dividem 99,9% da sequência: o sinal
+seria quase constante de uma janela para a outra e o ruído, correlacionado.
+Por isso o sinal usa só janelas **sem sobreposição**: uma a cada `w` pb
+(`--passo-sinal` muda isso; tem de ser múltiplo do passo do `sliding`).
+Colunas: `record_id, window_size, step, ksize, scaled, start, end,
+cont_officinarum, cont_spontaneum, diff, window_hash_count`. Janela sem hash:
+NA. O Parquet tem de ter um catálogo de cada uma das duas espécies, senão é
+recusado.
+
+**Os segmentos (`stages/ruptura.py`).** Para cada registro do FASTA:
+
+1. tira as janelas NA;
+2. divide o `diff` pelo ruído, σ = 1,4826 · MAD(Δdiff)/√2 (o MAD das
+   diferenças entre janelas vizinhas não enxerga os degraus, só o ruído);
+3. procura a segmentação ótima com custo L2 (`KernelCPD` com núcleo linear,
+   a busca exata do Pelt em C) e penalidade `pen = beta · ln n`, para cada
+   beta do `--pen` (`beta = 2` é o BIC). Com o sinal em unidades de ruído, o
+   mesmo beta vale para cromossomos e *k* diferentes;
+4. `--min-seg` (pb) é o menor segmento; no mínimo 2 janelas do sinal.
+
+Saída, uma linha por segmento e por beta: `record_id, beta, pen, n_trocas,
+segmento, start, end, n_janelas, media_officinarum, media_spontaneum,
+media_diff, rotulo`. O rótulo é o sinal da média do `diff` (spontaneum,
+officinarum ou empate). Os limites entre segmentos ficam no meio do caminho
+entre os centros das duas janelas vizinhas, então os segmentos cobrem o
+registro sem sobrepor.
+
+**A calibração.** O beta não se escolhe no olho: na R570, cuja ancestralidade
+é conhecida, roda-se uma grade de beta e compara-se cada segmentação com a
+verdade (pontos de troca achados dentro de uma tolerância, pb rotulados
+certo); nos genomas puros da validação o certo é zero trocas. O beta escolhido
+ali é o que vai para a SP80-3280. A pasta `calibracao/` é para isso.
 
 ### Desenhando só uma métrica
 

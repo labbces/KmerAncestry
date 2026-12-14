@@ -1,5 +1,5 @@
 KaMcEs
-build: 2026-12-14 18:00 UTC
+build: 2026-12-14 21:00 UTC
 
 O pipeline tem TRES estagios:
 
@@ -8,8 +8,33 @@ O pipeline tem TRES estagios:
   3. plots         graficos por cromossomo
 
 Mais o que orbita esses tres: cache, hist, filtrar, exclusivos, pintura,
-pre-rolling-mode, rolling-mode, inteiro, derivar, refazer, renomear-janelas,
+pre-rolling-mode, rolling-mode, signal, rupture, inteiro, derivar, refazer, renomear-janelas,
 refs, doctor, status, monitorar, limpar, clean-parts, bench, bench-ms, setup.
+
+------------------------------------------------- signal / rupture --
+./kamces signal E ./kamces rupture: OS PONTOS DE TROCA DO SINAL (14/12, noite)
+
+  [x] signal (stages/sinal.py + signal.job): o sinal de cada janela,
+      diff = contencao(spontaneum) - contencao(officinarum), dos Parquet do
+      sliding; so janelas sem sobreposicao (uma a cada w pb; --passo-sinal,
+      multiplo do passo do sliding). NA quando a janela nao tem hash
+  [x] rupture (stages/ruptura.py + rupture.job): KernelCPD do ruptures com
+      nucleo linear (custo L2, busca exata) sobre o diff dividido pelo ruido
+      (sigma robusto pelo MAD das diferencas vizinhas); pen = beta * ln n, uma
+      segmentacao por beta do --pen; --min-seg em pb (minimo 2 janelas).
+      Rotulo pelo sinal da media do diff; limites no meio entre os centros
+  [x] RUPTURAS_DIR (padrao $DATA/rupturas): a primeira rodada confere e cria
+      sinal/, pontos/, calibracao/, figuras/ e um LEIAME.txt; as seguintes
+      dizem que ja existiam
+  [x] ruptures: ./kamces setup --venv-sourmash ruptures (sem ele, a tarefa
+      para com a mensagem de como instalar)
+  [x] testado aqui (sem pyarrow e sem ruptures: um ruptures de mentira com a
+      segmentacao exata L2): a poda das janelas, o passo invalido, NA, o
+      Parquet sem spontaneum recusado, os segmentos sem sobreposicao, dois
+      blocos achados certo; o driver cria as pastas na 1a rodada e diz
+      "ja existiam" na 2a, monta os manifestos e passa beta e min-seg
+  [ ] instalar o ruptures e rodar na R570 com uma grade de beta
+  [ ] calibrar o beta contra a ancestralidade conhecida da R570
 
 ------------------------------------------- vencedora sem suavizar --
 PRE-ROLLING-MODE --so-of-sp E PINTURA --modo vencedora (14/12)

@@ -257,6 +257,32 @@ No `rolling-mode`, o `--w` são as **larguras da moda**, não a janela do `slidi
 >
 > **Sem suavização** (desde 14/12): com `--so-of-sp`, o `pre-rolling-mode` deixa só *S. officinarum* e *S. spontaneum* disputarem cada janela (*S. robustum* e *S. barberi* ficam de fora), e a `pintura --modo vencedora` pinta esses CSV direto, sem moda e sem a divisão pela proporção: cada janela do `sliding` pinta o próprio passo (do centro dela, meio passo para cada lado) com a vencedora. Os CSV vão para `PRE_ROLLING_DIR/<conjunto>_of_sp/` e os SVG (`…_pintura_vencedora.svg`) para `PINTURA_DIR/<conjunto>_of_sp/`; os de sempre não são tocados. Com passo de 1 kbp a barra tem muitos blocos, e o chromDraw demora mais (cerca de 5 min com 100 mil blocos).
 
+### Passo 8. Pontos de troca da ancestralidade (`signal` e `rupture`)
+
+Em vez de suavizar as vencedoras, procura onde o sinal muda de nível. O sinal de cada janela é a **diferença** entre as contenções: `diff = contenção(spontaneum) − contenção(officinarum)` (positivo, mais *spontaneum*; negativo, mais *officinarum*). O `rupture` segmenta esse sinal com o pacote [ruptures](https://centre-borelli.github.io/ruptures-docs/) (custo L2, a busca exata do `KernelCPD` com núcleo linear), para cada valor da penalidade.
+
+```bash
+# uma vez: o ruptures no python das tarefas (o mesmo modo de instalação de antes)
+./kamces setup --venv-sourmash ruptures
+
+# o sinal (sem sobreposição: uma janela a cada w pb; --passo-sinal muda isso)
+./kamces signal --repetitivos --ks 50 --scaleds 500 --w 1mb --d 1kb
+
+# os segmentos, para vários beta de uma vez (pen = beta × ln n; 2 = BIC)
+./kamces rupture --repetitivos --ks 50 --scaleds 500 --pen "1 2 5 10 20" --min-seg 2mb
+```
+
+A primeira rodada confere e cria as pastas em `RUPTURAS_DIR` (padrão `$DATA/rupturas`), com um `LEIAME.txt`; as seguintes só dizem que elas já existiam:
+
+| Pasta | O que tem |
+|---|---|
+| `sinal/<conjunto>/<cromossomo>/` | `…_p<passo>_sinal.tsv`: uma linha por janela, com as duas contenções e o `diff` (NA quando a janela não tem *hash*) |
+| `pontos/<conjunto>/<cromossomo>/` | `…_rupturas.tsv`: os segmentos de cada beta, com início, fim, número de janelas, médias e o rótulo pelo sinal da média do `diff` |
+| `calibracao/` | a ancestralidade conhecida (R570) e as métricas de cada beta |
+| `figuras/` | as figuras das segmentações |
+
+Antes de dividir pela penalidade, o sinal é dividido pelo ruído (σ robusto, pelo MAD das diferenças entre janelas vizinhas); assim o mesmo beta serve para cromossomos e *k* diferentes. O `--min-seg` é o menor segmento, em pb (no mínimo 2 janelas do sinal). Como as outras pastas de saída, troque `RUPTURAS_DIR` no `config.sh` ao mudar de cultivar.
+
 ### Atalho
 
 `./kamces all` encadeia os passos 1, 5 e 6 com `-hold_jid` (cada etapa espera a anterior). É útil quando a configuração já está validada.
@@ -285,6 +311,8 @@ Rode sempre de dentro de `pipeline/`. Todos leem o `config.sh`.
 | `pintura` | pinturas por janela, por faixa, da moda móvel ou da vencedora sem suavizar | `--modo janela\|faixa\|moda\|vencedora`, `--metricas`, `--centromeros`, `--telomeros`, `--so-of-sp` (vencedora) |
 | `pre-rolling-mode` | a espécie vencedora de cada janela, em CSV | `--w`, `--d`, `--ks`, `--scaleds`, `--so-of-sp`, `--local` |
 | `rolling-mode` | a moda móvel das vencedoras | `--w "..."` (larguras), `--porcentagem`, `--sem-passo`, `--local` |
+| `signal` | o sinal `diff` (spontaneum − officinarum) de cada janela, sem sobreposição; cria as pastas de `RUPTURAS_DIR` | `--w`, `--d`, `--ks`, `--scaleds`, `--passo-sinal`, `--local` |
+| `rupture` | os pontos de troca do sinal (ruptures, custo L2), um conjunto de segmentos por beta | `--pen "..."` (obrigatório), `--min-seg`, `--ks`, `--scaleds`, `--local` |
 | `all` | catálogos, janela deslizante e gráficos encadeados | as do `sliding` |
 | `refazer` | confere as saídas do `sliding`, apaga o que quebrou e re-submete | `--varrer` (só relata), `--sem-apagar`, `--estados`, `--rapido`, `--funda` |
 | `monitorar` | lista os erros dos jobs, cada um uma vez | `--sliding`, `--plots`, `--refazer`, `--job N`, `--todas` |
@@ -348,6 +376,18 @@ python3 stages/pre_rolling_mode.py --pasta INDEXES_DIR/Chr01_Hap1 --saida PRE_RO
 ```bash
 python3 stages/rolling_mode.py --pasta PRE_ROLLING_DIR/Chr01_Hap1 --saida ROLLING_DIR/Chr01_Hap1 --w 5 10 20 --porcentagem
 python3 stages/rolling_mode.py --pasta PRE_ROLLING_DIR/Chr01_Hap1 --saida ROLLING_DIR/Chr01_Hap1 --w 5 10 20 --porcentagem --sem-passo
+```
+
+**`stages/sinal.py`**: o sinal `diff` de cada Parquet da pasta de um cromossomo.
+
+```bash
+python3 stages/sinal.py --pasta INDEXES_DIR/Chr01_Hap1 --saida RUPTURAS_DIR/sinal/repetitivo/Chr01_Hap1 --w 1000000 --d 1000 --ks 50 --scaleds 500
+```
+
+**`stages/ruptura.py`**: os segmentos de cada sinal da pasta, um bloco por beta.
+
+```bash
+python3 stages/ruptura.py --pasta RUPTURAS_DIR/sinal/repetitivo/Chr01_Hap1 --saida RUPTURAS_DIR/pontos/repetitivo/Chr01_Hap1 --pen 1 2 5 10 20 --min-seg 2000000
 ```
 
 **`stages/pintura_chromdraw.py`** + **`stages/chromdraw.R`**: as pinturas da moda móvel. O Python monta a entrada do chromDraw, chama o `chromdraw.R` e acaba o SVG.
@@ -454,6 +494,7 @@ Cada `.job` é uma tarefa do SGE e lê uma linha do manifesto que o `kamces` mon
 | `inteiro.job`, `inteiro_tabela.job` | `inteiro` | cromossomo inteiro e a tabela final |
 | `plots.job` | `plots` | gráficos de um cromossomo |
 | `pre_rolling_mode.job`, `rolling_mode.job` | `pre-rolling-mode`, `rolling-mode` | vencedoras e moda móvel de um cromossomo |
+| `signal.job`, `rupture.job` | `signal`, `rupture` | sinal e pontos de troca de um cromossomo |
 | `pintura.job` | `pintura` | pinturas de um cromossomo |
 | `padronizar_nomes.job` | `padronizar-nomes` | renomeação das saídas antigas |
 | `doctor.job` | `doctor` | diagnóstico do ambiente |

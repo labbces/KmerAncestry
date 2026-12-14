@@ -41,11 +41,14 @@ echo " saida  : $OUT"
 [ -n "$W" ] && echo " janela : w=$W d=$D"
 [ -n "${KAMCES_KS:-}" ]      && echo " ks     : $KAMCES_KS"
 [ -n "${KAMCES_SCALEDS:-}" ] && echo " scaleds: $KAMCES_SCALEDS"
+[ -n "${KAMCES_DISPUTA:-}" ]  && echo " disputa: $KAMCES_DISPUTA (as outras especies ficam de fora)"
 
 ARGS=(--pasta "$IN" --saida "$OUT" --especies $SPECIES)
 [ -n "$W" ] && [ -n "$D" ] && ARGS+=(--w "$W" --d "$D")
 [ -n "${KAMCES_KS:-}" ]      && ARGS+=(--ks $KAMCES_KS)
 [ -n "${KAMCES_SCALEDS:-}" ] && ARGS+=(--scaleds $KAMCES_SCALEDS)
+# --so-of-sp: so essas especies disputam cada janela
+[ -n "${KAMCES_DISPUTA:-}" ] && ARGS+=(--disputa $KAMCES_DISPUTA)
 
 python3 "$STAGES/pre_rolling_mode.py" "${ARGS[@]}"
 echo "fim: $(date '+%F %T')"

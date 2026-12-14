@@ -993,8 +993,125 @@ def monta_figuras(pasta: Path, saida: Path, tmp: Path, centromeros: tuple = None
     return figuras, ruins
 
 
+# --------------------------------------------------- a vencedora, sem moda --
+# ./kamces pintura --modo vencedora (pedido do Yuri, 14/12): os CSV do
+# pre-rolling-mode, uma linha por janela do sliding, pintados SEM suavizar.
+# Cada janela e um ponto no seu centro e pinta o proprio passo: do meio do
+# caminho ate o centro da janela anterior ao meio do caminho ate o da seguinte
+# (centro +- D/2). A primeira vai ate 0 e a ultima ate o fim da ultima janela,
+# como nas outras pinturas. Sem moda e sem divisao pela proporcao: a cor e a
+# vencedora da janela (empate = cinza, NA = branco). Vizinhas da mesma cor
+# viram um bloco so.
+# <cromossomo>_k<k>_sc<N>_w<W>_d<D>.csv (o nome do pre-rolling-mode)
+PADRAO_PRE = re.compile(r"^(?P<base>.+)_k(?P<k>\d+)_sc(?P<sc>\d+)_w(?P<W>\d+)_d(?P<D>\d+)\.csv$")
+COLS_PRE = ("record_id", "start", "end", "species")
+
+
+def le_vencedoras(arq: Path, W: int) -> dict:
+    """Um CSV do pre-rolling-mode, em fluxo: por registro, os blocos da barra
+    (no formato do le_resumo sem passo) e o resumo para o log."""
+    def centro(a):
+        return a + (W - 1) / 2
+
+    out: dict = {}
+    with arq.open(encoding="utf-8", newline="") as fh:
+        leitor = csv.reader(fh)
+        cab = next(leitor, None)
+        if cab is None or any(c not in cab for c in COLS_PRE):
+            raise ValueError(f"as colunas nao sao as do pre-rolling-mode ({cab})")
+        i_rec, i_ini, i_fim, i_esp = (cab.index(c) for c in COLS_PRE)
+        rec = res = ant = None
+        x_ini = 0
+
+        def poe(x0, x1, esp):
+            if x1 <= x0:
+                return
+            bl = res["blocos"]
+            if bl and bl[-1][2] == esp and bl[-1][1] == x0:
+                bl[-1] = (bl[-1][0], x1, esp)             # mesma cor: um bloco so
+            else:
+                bl.append((x0, x1, esp))
+
+        def fecha():
+            if res is not None:
+                res["L"] = ant[1]
+                poe(x_ini, ant[1], ant[2])                 # a ultima vai ate o fim
+
+        for c in leitor:
+            if not c:
+                continue
+            a, b = int(c[i_ini]), int(c[i_fim])
+            esp = None if c[i_esp] in SEM_DADO else c[i_esp]
+            if c[i_rec] != rec:
+                fecha()
+                if c[i_rec] in out:
+                    raise ValueError(f"o registro {c[i_rec]} aparece em dois trechos do arquivo")
+                rec, x_ini = c[i_rec], 0                   # a primeira vem do 0 (a ponta)
+                res = out[rec] = {"blocos": [], "L": 0, "n": 0, "w": 1, "cont": {},
+                                  "vao": array.array("d"), "vfs": array.array("d")}
+            else:
+                if a <= ant[0]:
+                    raise ValueError(f"as janelas de {rec} nao estao em ordem de inicio")
+                lim = int(math.floor((centro(ant[0]) + centro(a)) / 2 + 0.5))
+                poe(x_ini, lim, ant[2])
+                x_ini = max(x_ini, lim)
+            ant = (a, b, esp)
+            res["n"] += 1
+            res["cont"][esp or "NA"] = res["cont"].get(esp or "NA", 0) + 1
+            res["vao"].append(b - a + 1)
+        fecha()
+    return out
+
+
+def monta_vencedora(pasta: Path, saida: Path, tmp: Path, centromeros: tuple = None,
+                    telomeros: tuple = None) -> list:
+    """Como o monta_figuras, para a pasta do cromossomo na arvore do
+    pre-rolling-mode: uma figura por registro x k x scaled x janela do
+    sliding, com uma barra."""
+    nome_chr = pasta.name
+    jw, jd = os.environ.get("KAMCES_W", "").strip(), os.environ.get("KAMCES_D", "").strip()
+    scaleds = set(os.environ.get("KAMCES_SCALEDS", "").replace(",", " ").split())
+    if any(not s.isdigit() for s in scaleds):
+        raise SystemExit(f"ERROR [{nome_chr}] KAMCES_SCALEDS aceita so numeros ({scaleds})")
+    arqs = []
+    for arq in sorted(pasta.glob("*.csv")):
+        m = PADRAO_PRE.match(arq.name)
+        if arq.name.startswith(".") or m is None:
+            continue
+        if jw and jd and (m["W"], m["D"]) != (jw, jd):
+            continue
+        if scaleds and m["sc"] not in scaleds:
+            continue
+        arqs.append((arq, int(m["k"]), int(m["sc"]), int(m["W"]), int(m["D"])))
+    if not arqs:
+        raise SystemExit(f"ERROR [{nome_chr}] nenhum CSV do pre-rolling-mode em {pasta}"
+                         + (f" da janela w{jw}_d{jd}" if jw and jd else "")
+                         + (f" de scaled {','.join(sorted(scaleds))}" if scaleds else ""))
+    figuras, ruins, lidos = [], 0, []
+    for arq, k, sc, W, D in arqs:
+        try:
+            lidos.append((le_vencedoras(arq, W), k, sc, W, D))
+        except (OSError, ValueError, IndexError, UnicodeDecodeError) as exc:
+            ruins += 1
+            log(nome_chr, f"RECUSADO: {arq.name}: {exc}", "ERROR")
+    # o registro vai no nome quando o FASTA tem mais de um (decidido pela pasta)
+    varios = len({r for d, *_ in lidos for r in d}) > 1
+    for dados, k, sc, W, D in lidos:
+        for rec in dados:
+            fig = _figura(nome_chr, rec, varios, k, sc, True, W, D, f"w{W}_d{D}",
+                          [{"wv": 1, "pct": False}], [dados], None, saida,
+                          centromeros, telomeros, vencedora=True)
+            if fig is None:
+                continue
+            fig["tmp"] = tmp / f"f{len(figuras) + 1}"
+            (fig["tmp"] / "out").mkdir(parents=True)
+            escreve_entrada(fig["tmp"], fig["barras"], fig["L"], fig["cores"])
+            figuras.append(fig)
+    return figuras, ruins
+
+
 def _figura(nome_chr, rec, varios, k, sc, sem_passo, W, D, janela, pagina, dados, pg, saida,
-            centromeros=None, telomeros=None):
+            centromeros=None, telomeros=None, vencedora=False):
     partes = [d.get(rec) for d in dados]
     L = max((p["L"] for p in partes if p), default=0)
     if L <= 0:
@@ -1020,7 +1137,7 @@ def _figura(nome_chr, rec, varios, k, sc, sem_passo, W, D, janela, pagina, dados
             tel_pos, tel_resumo = telomeros_da_barra(tel_info, L)
     barras, presentes, tem_na = [], set(), False
     for t, res in zip(pagina, partes):
-        rot = f"w={t['wv']}{'%' if t['pct'] else ''}"
+        rot = "vencedora" if vencedora else f"w={t['wv']}{'%' if t['pct'] else ''}"
         if not res:
             log(f"{nome_chr} {rec}", f"k={k} sc={sc} {rot}: nenhuma janela maior neste "
                                      "registro (menos janelas que w) - barra de fora", "WARN")
@@ -1039,7 +1156,9 @@ def _figura(nome_chr, rec, varios, k, sc, sem_passo, W, D, janela, pagina, dados
                        f"{sum(len(ys) for _c, ys, _f in trechos)} vertice(s) no desenho")
         w_usado = res["w"]
         cobre = statistics.median(res["vao"])
-        if sem_passo:
+        if vencedora:
+            sob = [f"janela de {tamanho(cobre)}", f"passo de {legivel_pb(D)}"]
+        elif sem_passo:
             sob = [f"blocos de {milhar(w_usado)}", f"janelas ({tamanho(cobre)})"]
         elif t["pct"]:
             sob = [f"{milhar(w_usado)} janelas", tamanho(cobre)]
@@ -1051,7 +1170,8 @@ def _figura(nome_chr, rec, varios, k, sc, sem_passo, W, D, janela, pagina, dados
         log(f"{nome_chr} {rec}",
             f"k={k} sc={sc} {rot}{' sem passo' if sem_passo else ''} | "
             + " | ".join(f"{e} {virgula(100 * c / n)}%" for e, c in sorted(res["cont"].items()))
-            + f" | proporcao da vencedora sp x of (mediana) {virgula(100 * statistics.median(vfs)) + '%' if vfs else '?'}"
+            + ("" if vencedora else
+               f" | proporcao da vencedora sp x of (mediana) {virgula(100 * statistics.median(vfs)) + '%' if vfs else '?'}")
             + f" | {desenho}")
     if not barras:
         log(f"{nome_chr} {rec}", f"k={k} sc={sc}: nenhuma barra - figura pulada", "WARN")
@@ -1073,7 +1193,13 @@ def _figura(nome_chr, rec, varios, k, sc, sem_passo, W, D, janela, pagina, dados
     ponto = " \u00b7 "     # fora das chaves: f-string com barra invertida so no Python 3.12+
     titulo = f"{nome_chr}{ponto + rec if varios else ''} \u2014 k = {k}{ponto}sc = {sc}"
     jan = f"janelas do sliding de {legivel_pb(W)} com passo de {legivel_pb(D)}"
-    if sem_passo:
+    if vencedora:
+        subtitulo = f"vencedora de cada janela, sem suavizar \u00b7 {jan}"
+        regra = ("A barra \u00e9 o registro inteiro. Cada janela do sliding pinta o pr\u00f3prio passo "
+                 "(do centro dela, meio passo para cada lado) com a esp\u00e9cie vencedora do "
+                 "pre-rolling-mode: a de maior conten\u00e7\u00e3o naquela janela. Sem moda e sem "
+                 "propor\u00e7\u00e3o: nada \u00e9 suavizado.")
+    elif sem_passo:
         subtitulo = f"moda em blocos lado a lado, sem passo \u00b7 {jan}"
         regra = ("Cada barra \u00e9 o registro inteiro, com uma largura w da moda. A tabela \u00e9 cortada em "
                  "blocos de w janelas, sem sobreposi\u00e7\u00e3o, e cada bloco pinta o pr\u00f3prio trecho com a "
@@ -1088,11 +1214,19 @@ def _figura(nome_chr, rec, varios, k, sc, sem_passo, W, D, janela, pagina, dados
                  "(60% spontaneum e 40% officinarum = 60% da largura roxa e 40% verde), na ordem da legenda, "
                  "e a transi\u00e7\u00e3o aparece como uma diagonal. Empate e NA n\u00e3o entram na propor\u00e7\u00e3o: "
                  "cinza = s\u00f3 janelas empatadas no ponto; branco = sem dado.")
-    rodape = [regra, "Cada janela grande vai para a maior propor\u00e7\u00e3o entre S. spontaneum e "
+    rodape = [regra, ("Vencedora = maior conten\u00e7\u00e3o entre os cat\u00e1logos que disputaram a "
+                      "janela; conten\u00e7\u00f5es iguais = empate (cinza); janela sem hash = branco. "
+                      "Desenho: chromDraw (Janecka e Lysak).")] if vencedora else [
+                     regra, "Cada janela grande vai para a maior propor\u00e7\u00e3o entre S. spontaneum e "
                      "S. officinarum (as colunas prop_ do rolling-mode: a fra\u00e7\u00e3o dos votos, "
                      "sem empate e NA); S. robustum e S. barberi n\u00e3o pintam. Propor\u00e7\u00f5es "
                      "iguais = empate (cinza); ningu\u00e9m votou = branco, ou cinza se havia janela "
                      "empatada. Desenho: chromDraw (Janecka e Lysak)."]
+    disputa = os.environ.get("KAMCES_DISPUTA", "").split()
+    if vencedora and disputa:
+        rodape.insert(1, "S\u00f3 " + " e ".join(f"S. {e}" for e in disputa)
+                      + " disputaram cada janela (pre-rolling-mode --so-of-sp); os outros "
+                        "cat\u00e1logos ficaram de fora.")
     if cen:
         meia_risca = "\u2013"   # fora das chaves (barra invertida so no Python 3.12+)
         trechos_cen = ", ".join(mb_intervalo(a, b, meia_risca) for a, b in cen)
@@ -1116,8 +1250,11 @@ def _figura(nome_chr, rec, varios, k, sc, sem_passo, W, D, janela, pagina, dados
                           f"{motivo} neste registro ({arq_tel}).")
         log(f"{nome_chr} {rec}", f"k={k} sc={sc}{' sem passo' if sem_passo else ''} | "
                                  f"telomero (tidk, >= {minimo}): {tel_resumo}")
-    nome = (f"{nome_chr}{'_' + rec if varios else ''}_k{k}_sc{sc}_{janela}_pintura_moda"
-            f"{'_sem_passo' if sem_passo else ''}{'_' + str(pg) if pg else ''}")
+    if vencedora:
+        nome = f"{nome_chr}{'_' + rec if varios else ''}_k{k}_sc{sc}_{janela}_pintura_vencedora"
+    else:
+        nome = (f"{nome_chr}{'_' + rec if varios else ''}_k{k}_sc{sc}_{janela}_pintura_moda"
+                f"{'_sem_passo' if sem_passo else ''}{'_' + str(pg) if pg else ''}")
     return {"nome": nome, "destino": saida / f"{nome}.svg", "L": L, "barras": barras,
             "cores": cores, "cores_rgb": cores_rgb, "titulo": titulo, "subtitulo": subtitulo,
             "legenda": legenda, "rodape": rodape, "centromeros": cen,
@@ -1242,6 +1379,10 @@ def main(argv=None) -> int:
     p.add_argument("--telomeros-min", type=int, default=None,
                    help="o corte do tidk: repeticoes por janela, as duas fitas somadas "
                         "(padrao: KAMCES_TELOMEROS_MIN, ou 100)")
+    p.add_argument("--vencedora", action="store_true",
+                   help="a pasta e a do cromossomo na arvore do pre-rolling-mode: cada janela "
+                        "pinta o proprio passo com a vencedora, sem moda (./kamces pintura "
+                        "--modo vencedora)")
     p.add_argument("--conferir", action="store_true",
                    help="so le os arquivos e diz o que achou (o pre-voo do ./kamces)")
     p.add_argument("--lista", help="no --conferir com {cromossomo}/{pasta_fasta}: o manifesto "
@@ -1279,7 +1420,8 @@ def main(argv=None) -> int:
     tmp = Path(tempfile.mkdtemp(prefix=".chromdraw.", dir=saida))
     manter = False
     try:
-        figuras, ruins = monta_figuras(pasta, saida, tmp, cen, tel)
+        monta = monta_vencedora if args.vencedora else monta_figuras
+        figuras, ruins = monta(pasta, saida, tmp, cen, tel)
         if not figuras:
             log(pasta.name, f"nenhuma figura saiu de {pasta}", "ERROR")
             return 1

@@ -715,7 +715,7 @@ inteiro_de() {
 # apaga todo CSV que tenha o .parquet ao lado.
 pre_rolling_de() {
     local nome; nome="$(_sufixo_par "$1" "$2")"; nome="${nome#_}"
-    printf '%s/%s' "$PRE_ROLLING_DIR" "${nome:-normal}"
+    printf '%s/%s%s' "$PRE_ROLLING_DIR" "${nome:-normal}" "${OFSP_SUF:-}"
 }
 # O ./kamces rolling-mode (a moda movel das vencedoras): a mesma arrumacao,
 # dentro de ROLLING_DIR, com uma subpasta por janela do sliding (w<W>_d<D>)
@@ -729,7 +729,23 @@ rolling_de() {
 # <pasta de graficos>/pintura.
 pintura_de() {
     local nome; nome="$(_sufixo_par "$1" "$2")"; nome="${nome#_}"
-    printf '%s/%s' "$PINTURA_DIR" "${nome:-normal}"
+    printf '%s/%s%s' "$PINTURA_DIR" "${nome:-normal}" "${OFSP_SUF:-}"
+}
+
+# --so-of-sp (pre-rolling-mode e pintura --modo vencedora, 14/12): so
+# officinarum e spontaneum disputam cada janela. Os CSV e as pinturas vao para
+# arvores proprias, com _of_sp no nome da pasta do conjunto; as de sempre nao
+# sao tocadas. Quem chama declara `local OFSP_SUF="" DISPUTA=""` e chama esta
+# funcao quando a flag vem.
+liga_of_sp() {
+    local e
+    for e in officinarum spontaneum; do
+        case " $SPECIES " in *" $e "*) ;; *)
+            kamces_die "--so-of-sp: $e nao esta no SPECIES do config.sh ($SPECIES)" ;;
+        esac
+    done
+    OFSP_SUF="_of_sp"
+    DISPUTA="officinarum spontaneum"
 }
 
 # OS FASTA DE UM EIXO 2, como linhas "rotulo<TAB>caminho".
@@ -2216,14 +2232,18 @@ cmd_pintura() {
     local gens;  gens="$(genomas_de "$@")"
     local args; mapfile -t args < <(sem_flags_conjunto "$@")
     set -- ${args[@]+"${args[@]}"}
-    local uso='uso: ./kamces pintura [--modo janela|faixa|moda] [--metricas contencao,jaccard,...]
+    local OFSP_SUF="" DISPUTA=""
+    local uso='uso: ./kamces pintura [--modo janela|faixa|moda|vencedora] [--metricas contencao,jaccard,...]
                         [--genomas principal|validacao|valid_AP85|ambos] [--sample N|nomes]
                         [--scaleds 500] [--w N] [--d N]
                         [--centromeros <arquivo>] [--telomeros <arquivo>]
   --modo moda: a pintura dos CSV do ./kamces rolling-mode no chromDraw, ate 5
   larguras da moda por figura (SVG); --w/--d escolhem a janela do sliding
   (sem eles, todas)
-  --centromeros <arquivo>: so na moda; o <genoma>_centromere_range.txt do
+  --modo vencedora: os CSV do ./kamces pre-rolling-mode no chromDraw, sem
+  suavizar: cada janela do sliding pinta o proprio passo com a vencedora;
+  --so-of-sp le os do pre-rolling-mode --so-of-sp (<conjunto>_of_sp/)
+  --centromeros <arquivo>: so na moda e na vencedora; o <genoma>_centromere_range.txt do
   CentIER vira um colchete a direita de cada barra, fora dela (padrao: o
   CENTROMEROS do config.sh; --centromeros "" desliga nesta execucao)
   --telomeros <arquivo>: so na moda; o TSV do tidk search vira um triangulo
@@ -2267,6 +2287,7 @@ cmd_pintura() {
                        tel="$2"; tel_dado=1; shift 2 ;;
             --telomeros=*|--telomero=*)
                        tel="${1#*=}"; tel_dado=1; shift ;;
+            --so-of-sp) liga_of_sp; shift ;;
             # opcao desconhecida e erro, como no plots: antes ela seguia para
             # o qsub, e a pintura rodava com o padrao (o uniformizado) sem avisar
             --*) kamces_die "opcao desconhecida em pintura: $1
@@ -2280,17 +2301,22 @@ cmd_pintura() {
     [ -n "$w$d" ] && janela_dada=1
     janela_pronta "$w" "$d"
     case "$modo" in
-        janela|faixa|moda) ;;
-        *) kamces_die "--modo aceita janela, faixa ou moda (recebi: $modo)" ;;
+        janela|faixa|moda|vencedora) ;;
+        *) kamces_die "--modo aceita janela, faixa, moda ou vencedora (recebi: $modo)" ;;
     esac
+    # moda e vencedora: as duas no chromDraw, com centromero e telomero
+    local chromdraw=""
+    case "$modo" in moda|vencedora) chromdraw=1 ;; esac
+    [ -n "$DISPUTA" ] && [ "$modo" != vencedora ] && \
+        kamces_die "--so-of-sp so vale para a --modo vencedora (os CSV do pre-rolling-mode --so-of-sp)"
     # O centromero e o telomero sao da pintura no chromDraw. Pedidos no comando
     # para outro modo sao erro; os do config.sh simplesmente nao entram nos
     # outros modos.
-    if [ "$modo" != moda ]; then
+    if [ -z "$chromdraw" ]; then
         [ -n "$cen_dado" ] && [ -n "$cen" ] && \
-            kamces_die "--centromeros so vale para a --modo moda (a pintura no chromDraw)"
+            kamces_die "--centromeros so vale para a --modo moda e a vencedora (a pintura no chromDraw)"
         [ -n "$tel_dado" ] && [ -n "$tel" ] && \
-            kamces_die "--telomeros so vale para a --modo moda (a pintura no chromDraw)"
+            kamces_die "--telomeros so vale para a --modo moda e a vencedora (a pintura no chromDraw)"
         cen=""; tel=""
     fi
     # "200 500" ou "200,500" -> "200 500". So numeros, como no plots: o filtro
@@ -2315,8 +2341,8 @@ cmd_pintura() {
         esac
     done
     local col_faixa=""
-    if [ "$modo" = moda ]; then
-        [ "${#lista[@]}" -eq 0 ] || kamces_die "o --modo moda pinta a moda da contencao (a vencedora do pre-rolling-mode): --metricas nao vale aqui"
+    if [ -n "$chromdraw" ]; then
+        [ "${#lista[@]}" -eq 0 ] || kamces_die "o --modo $modo pinta a vencedora da contencao (do pre-rolling-mode): --metricas nao vale aqui"
         pre_voo_r "$HERE/stages/chromdraw.R"
         python3 -m py_compile "$HERE/stages/pintura_chromdraw.py" 2>/dev/null \
             || kamces_die "stages/pintura_chromdraw.py nao compila (python3 -m py_compile mostra o erro)"
@@ -2360,6 +2386,12 @@ cmd_pintura() {
             if [ ! -d "$src" ]; then note "$g x $c: $src nao existe (rode antes o rolling-mode), pulando"; continue; fi
             mkdir -p "$dst"
             monta_manifesto_parquet "$src" "$dst" "$m" "$amostra" "$g x $c" "" "$g" .csv 2
+        elif [ "$modo" = vencedora ]; then
+            # os CSV do pre-rolling-mode, direto na pasta do cromossomo
+            src="$(pre_rolling_de "$c" "$g")"
+            if [ ! -d "$src" ]; then note "$g x $c: $src nao existe (rode antes o pre-rolling-mode${DISPUTA:+ --so-of-sp}), pulando"; continue; fi
+            mkdir -p "$dst"
+            monta_manifesto_parquet "$src" "$dst" "$m" "$amostra" "$g x $c" "" "$g" .csv 1
         else
             src="$(indices_de "$c" "$g")"
             if [ ! -d "$src" ]; then note "$g x $c: $src nao existe, pulando"; continue; fi
@@ -2371,6 +2403,8 @@ cmd_pintura() {
     local n; n=$(wc -l < "$m")
     if [ "$modo" = moda ]; then
         [ "$n" -gt 0 ] || kamces_die "nenhuma pasta com CSV do rolling-mode (rode antes ./kamces rolling-mode)"
+    elif [ "$modo" = vencedora ]; then
+        [ "$n" -gt 0 ] || kamces_die "nenhuma pasta com CSV do pre-rolling-mode (rode antes ./kamces pre-rolling-mode${DISPUTA:+ --so-of-sp})"
     else
         [ "$n" -gt 0 ] || kamces_die "nenhuma pasta com .parquet de w=$JANELA_W d=$JANELA_D (outra janela: --w/--d)"
     fi
@@ -2388,18 +2422,24 @@ cmd_pintura() {
         tel_resumo="$MARCA_RESUMO"
     fi
     say "04b pintura: $n cromossomo(s)"
-    if [ "$modo" != moda ]; then
+    if [ -z "$chromdraw" ]; then
         note "janela: w=$JANELA_W d=$JANELA_D (so os *${JANELA_SUF}.parquet; vai no nome dos PNG)"
     elif [ -n "$janela_dada" ]; then
-        note "janela do sliding: w=$JANELA_W d=$JANELA_D (so a subpasta w${JANELA_W}_d${JANELA_D})"
+        note "janela do sliding: w=$JANELA_W d=$JANELA_D"
     else
-        note "janela do sliding: todas as que o rolling-mode tiver feito (uma figura para cada)"
+        note "janela do sliding: todas as que o $([ "$modo" = moda ] && echo rolling-mode || echo pre-rolling-mode) tiver feito (uma figura para cada)"
     fi
     [ -n "$scaleds" ] && note "scaleds: $scaleds (os outros scaled ficam de fora)"
-    if [ "$modo" = moda ]; then
+    if [ -n "$chromdraw" ]; then
+      if [ "$modo" = moda ]; then
         note "moda movel no chromDraw: ate 5 larguras (barras) por figura, uma figura por registro x k x scaled, em SVG"
         note "d = 1: cada ponto dividido na largura pela proporcao das especies entre as janelas maiores que passam por ele (a transicao vira uma diagonal)"
         note "sem passo: cada bloco pinta o proprio trecho (figuras separadas); eixo y em Mb nas duas; tudo desenhado, sem agrupar"
+      else
+        note "vencedora no chromDraw, sem suavizar: cada janela do sliding pinta o proprio passo (centro +- d/2) com a vencedora do pre-rolling-mode; uma figura por registro x k x scaled x janela, em SVG"
+        [ -n "$DISPUTA" ] && note "--so-of-sp: os CSV em que so officinarum e spontaneum disputaram cada janela"
+        note "atencao: com passo pequeno sao muitos blocos por barra, e o chromDraw demora (100 mil blocos ~5 min)"
+      fi
         # um arquivo so (sem {cromossomo}) para mais de um genoma: o mesmo nome
         # de cromossomo em dois genomas ganharia a mesma marca
         local um_so_varios=""
@@ -2443,13 +2483,14 @@ cmd_pintura() {
     # virgula, que o -V leva intacta (o corte na virgula e so do -v).
     local lista_csv; lista_csv="$(printf '%s,' ${lista[@]+"${lista[@]}"})"
     local jw="$JANELA_W" jd="$JANELA_D"
-    if [ "$modo" = moda ] && [ -z "$janela_dada" ]; then jw=""; jd=""; fi
+    if [ -n "$chromdraw" ] && [ -z "$janela_dada" ]; then jw=""; jd=""; fi
     # KAMCES_CENTROMEROS e KAMCES_TELOMEROS vao SEMPRE, mesmo vazios: com o -V,
     # um valor velho no seu shell iria junto para a tarefa
     export KAMCES_PINTURA_MODO="$modo" KAMCES_METRICAS_PINTURA="${lista_csv%,}" \
            KAMCES_METRICA_PINTURA="$col_faixa" KAMCES_W="$jw" KAMCES_D="$jd" \
            KAMCES_SCALEDS="$scaleds" KAMCES_CENTROMEROS="$cen" \
-           KAMCES_TELOMEROS="$tel" KAMCES_TELOMEROS_MIN="$tel_min"
+           KAMCES_TELOMEROS="$tel" KAMCES_TELOMEROS_MIN="$tel_min" \
+           KAMCES_DISPUTA="$DISPUTA"
     local j; j=$(submit pintura "$n" "$m" "$@")
     jid_ok "$j" "pintura"
     note "job $j"
@@ -2465,10 +2506,12 @@ cmd_pintura() {
 #   ./kamces pre-rolling-mode --normalizados --genomas valid_AP85 --w 1mb --d 1kb
 #   ./kamces pre-rolling-mode ... --ks 19 --scaleds 500   so esses k e scaled
 #   ./kamces pre-rolling-mode ... --local                 aqui, sem fila
+#   ./kamces pre-rolling-mode ... --so-of-sp              so officinarum x spontaneum
+#                                 disputam cada janela (em <conjunto>_of_sp/)
 # Sai um CSV por .parquet, com o mesmo nome, em
 #   PRE_ROLLING_DIR/<conjunto>/<cromossomo>/<cromossomo>_k<k>_sc<N>_w<w>_d<d>.csv
 cmd_pre_rolling_mode() {
-    local amostra="" w="" d="" local_=""
+    local amostra="" w="" d="" local_="" OFSP_SUF="" DISPUTA=""
     local ks="${KAMCES_KS:-}" scaleds="${KAMCES_SCALEDS:-}"
     local conjs; conjs="$(conjuntos_de "$@")"
     local gens;  gens="$(genomas_de "$@")"
@@ -2476,7 +2519,9 @@ cmd_pre_rolling_mode() {
     set -- ${args[@]+"${args[@]}"}
     local uso='uso: ./kamces pre-rolling-mode [--genomas principal|validacao|valid_AP85|ambos]
                         [--sample N|nomes] [--ks "19 31"] [--scaleds 500] [--w N] [--d N]
-                        [--local]
+                        [--so-of-sp] [--local]
+  --so-of-sp: so officinarum e spontaneum disputam cada janela (robustum e
+  barberi ficam de fora); os CSV vao para PRE_ROLLING_DIR/<conjunto>_of_sp/
   (os conjuntos: --uniform, --normal, --exclusivos, --normalizados,
    --exclusivos-normalizados, --repetitivos, --repetitivos-normalizados, --all)'
     while [ $# -gt 0 ]; do
@@ -2495,6 +2540,7 @@ cmd_pre_rolling_mode() {
                        d="$2"; shift 2 ;;
             --d=*)     d="${1#*=}"; shift ;;
             --local)   local_=1; shift ;;
+            --so-of-sp) liga_of_sp; shift ;;
             --*) kamces_die "opcao desconhecida em pre-rolling-mode: $1
   $uso" ;;
             # o que nao e opcao (um -hold_jid) vai para o qsub
@@ -2524,8 +2570,11 @@ cmd_pre_rolling_mode() {
     [ -n "$ks" ]      && note "ks     : $ks (os outros k ficam de fora)"
     [ -n "$scaleds" ] && note "scaleds: $scaleds (os outros scaled ficam de fora)"
     note "vencedora: a de maior contencao; 'empate' se duas ou mais dividem o maximo, NA sem hash"
-    # Pelo ambiente, como na pintura: o .job tem #$ -V.
-    export KAMCES_W="$JANELA_W" KAMCES_D="$JANELA_D" KAMCES_KS="$ks" KAMCES_SCALEDS="$scaleds"
+    [ -n "$DISPUTA" ] && note "--so-of-sp: so officinarum e spontaneum disputam cada janela (robustum e barberi fora)"
+    # Pelo ambiente, como na pintura: o .job tem #$ -V. O KAMCES_DISPUTA vai
+    # SEMPRE, mesmo vazio: com o -V, um valor velho no seu shell iria junto.
+    export KAMCES_W="$JANELA_W" KAMCES_D="$JANELA_D" KAMCES_KS="$ks" KAMCES_SCALEDS="$scaleds" \
+           KAMCES_DISPUTA="$DISPUTA"
     if [ -n "$local_" ]; then
         # O MESMO .job, cromossomo por cromossomo, aqui mesmo (como o inteiro --local).
         note "--local: $n cromossomo(s) aqui mesmo, um depois do outro"

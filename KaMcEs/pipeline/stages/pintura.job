@@ -7,9 +7,7 @@
 . "${KAMCES_LIB:-$(dirname "$0")/../lib}/common.sh"
 # A moda tambem roda o pintura_chromdraw.py (so a biblioteca padrao): o python3
 # e escolhido antes do R e antes do set -u, na ordem do hist.job.
-if [ "${KAMCES_PINTURA_MODO:-janela}" = moda ]; then
-    kamces_require_python
-fi
+case "${KAMCES_PINTURA_MODO:-janela}" in moda|vencedora) kamces_require_python ;; esac
 kamces_load_module "$MODULE_R"
 set -euo pipefail
 export R_ENV_DIR
@@ -53,11 +51,14 @@ case "$MODO" in
     #        CSV do rolling-mode (IN e a pasta do cromossomo na arvore da moda),
     #        monta a entrada do chromDraw, chama o chromdraw.R (o pacote) e acaba
     #        os SVG (o python3 foi escolhido no topo, antes do set -u).
-    moda)
+    # vencedora: o mesmo script, com os CSV do pre-rolling-mode (IN e a pasta
+    #            do cromossomo na arvore dele): cada janela pinta o proprio passo
+    moda|vencedora)
         # a 3a coluna (opcional) e o FASTA do cromossomo: dele saem o
         # {cromossomo} e o {pasta_fasta} dos caminhos do CentIER e do tidk
         FASTA=$(kamces_param_opt "$MANIFEST" 3)
-        python3 "$STAGES/pintura_chromdraw.py" "$IN" "$OUT" ${FASTA:+--fasta "$FASTA"} ;;
-    *)  kamces_die "KAMCES_PINTURA_MODO='$MODO' (use janela, faixa ou moda)" ;;
+        VENC=""; [ "$MODO" = vencedora ] && VENC=1
+        python3 "$STAGES/pintura_chromdraw.py" "$IN" "$OUT" ${FASTA:+--fasta "$FASTA"} ${VENC:+--vencedora} ;;
+    *)  kamces_die "KAMCES_PINTURA_MODO='$MODO' (use janela, faixa, moda ou vencedora)" ;;
 esac
 echo "fim: $(date '+%F %T')"

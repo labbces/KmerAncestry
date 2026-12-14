@@ -1,5 +1,5 @@
 KaMcEs
-build: 2026-11-24 19:00 UTC
+build: 2026-12-14 18:00 UTC
 
 O pipeline tem TRES estagios:
 
@@ -10,6 +10,23 @@ O pipeline tem TRES estagios:
 Mais o que orbita esses tres: cache, hist, filtrar, exclusivos, pintura,
 pre-rolling-mode, rolling-mode, inteiro, derivar, refazer, renomear-janelas,
 refs, doctor, status, monitorar, limpar, clean-parts, bench, bench-ms, setup.
+
+------------------------------------------- vencedora sem suavizar --
+PRE-ROLLING-MODE --so-of-sp E PINTURA --modo vencedora (14/12)
+
+  [x] pre-rolling-mode --so-of-sp: so os catalogos de officinarum e
+      spontaneum disputam cada janela (pre_rolling_mode.py --disputa);
+      robustum e barberi ficam de fora (nao vencem, nao empatam, nao tornam a
+      janela NA). CSV iguais, em PRE_ROLLING_DIR/<conjunto>_of_sp/
+  [x] pintura --modo vencedora: os CSV do pre-rolling-mode no chromDraw, sem
+      moda e sem proporcao: cada janela pinta o proprio passo (centro +- d/2)
+      com a vencedora; uma figura por registro x k x scaled x janela
+      (_pintura_vencedora.svg); centromero e telomero como na moda.
+      --so-of-sp le e grava nas arvores _of_sp
+  [x] testado aqui (sem R e sem pyarrow): a disputa em 8 casos (cada um no
+      topo, empates, sem hash, NaN dentro e fora da disputa), o Parquet sem
+      spontaneum recusado, os blocos centro +- d/2, a legenda e o rodape; o
+      driver monta as pastas certas e passa a disputa as tarefas
 
 ------------------------------------------- rolling-mode: as proporcoes --
 ROLLING-MODE COM AS PROPORCOES; PINTURA SO SPONTANEUM x OFFICINARUM (24/11)

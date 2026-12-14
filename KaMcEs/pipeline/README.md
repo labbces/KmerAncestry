@@ -2257,6 +2257,21 @@ temporário e renomeado no fim: um CSV pela metade nunca fica com o nome final.
 do sliding de propósito: lá, o `./kamces limpar` apaga todo CSV que tenha o
 `.parquet` ao lado.
 
+#### `--so-of-sp`: só officinarum e spontaneum disputam cada janela
+
+```bash
+./kamces pre-rolling-mode --repetitivos --w 1mb --d 1kb --so-of-sp
+```
+
+Só os catálogos de *S. officinarum* e *S. spontaneum* entram na escolha da
+vencedora; os de *S. robustum* e *S. barberi* ficam de fora da janela inteira
+(não vencem, não empatam e não tornam a janela `NA`). A contenção do CSV é a
+maior entre as duas; `empate` quando as duas são iguais, `NA` sem hash. Os CSV
+têm as mesmas colunas e vão para uma árvore própria,
+`PRE_ROLLING_DIR/<conjunto>_of_sp/`; os de quatro espécies continuam onde
+estão. Um Parquet sem catálogo de uma das duas é recusado. A pintura desses
+CSV, sem suavizar, é a `pintura --modo vencedora --so-of-sp` (abaixo).
+
 ### `./kamces rolling-mode` — a moda móvel das vencedoras
 
 Uma janela de 1 Mb, sozinha, é ruidosa: no AP85 Chr1A, que é *S. spontaneum*
@@ -2447,6 +2462,30 @@ separadas (`…_pintura_moda.svg` e `…_pintura_moda_sem_passo.svg`).
   entra no nome: `sp_Chr01_npXsp_CM039579.1_k19_sc500_w1000000_d1000_pintura_moda.svg`.
 - **SVG** abre no navegador e entra no Word e no PowerPoint. O **PNG** sai junto
   se o pacote `rsvg` estiver no `R_ENV_DIR` (é opcional).
+
+#### `--modo vencedora`: a vencedora de cada janela, sem suavizar
+
+```bash
+./kamces pintura --modo vencedora --repetitivos --w 1mb --d 1kb --so-of-sp
+```
+
+Pinta os CSV do **pre-rolling-mode** direto, sem passar pelo rolling-mode: sem
+moda e sem a divisão pela proporção. Cada janela do sliding é um ponto no seu
+centro e **pinta o próprio passo**, do meio do caminho até o centro da janela
+anterior ao meio do caminho até o da seguinte (centro ± d/2). A primeira vai até
+0 e a última até o fim da última janela; vizinhas da mesma cor viram um bloco
+só. Cinza = `empate`, branco = `NA`.
+
+- Uma figura por registro × k × scaled × janela do sliding, com uma barra:
+  `…_k50_sc500_w1000000_d1000_pintura_vencedora.svg`.
+- Com `--so-of-sp`, lê `PRE_ROLLING_DIR/<conjunto>_of_sp/` e grava em
+  `PINTURA_DIR/<conjunto>_of_sp/`, e o rodapé diz que só as duas disputaram.
+  Sem ele, lê os CSV de quatro espécies.
+- O centrômero (CentIER), o telômero (tidk), o eixo em Mb e a legenda são os
+  da moda; `--w`/`--d` escolhem a janela do sliding (sem eles, todas).
+- Com passo de 1 kb, a barra pode ter dezenas de milhares de blocos, e o
+  chromDraw ordena os blocos em tempo quadrático (~13 s com 20 mil, ~5 min com
+  100 mil por barra).
 
 #### Instalar o chromDraw (uma vez)
 

@@ -29,6 +29,14 @@ AS REGRAS DA VENCEDORA SAO AS DA PINTURA (pintura.R, vencedoras()):
   - NA: janela sem nenhum hash (window_hash_count = 0, um trecho de N) ou com
     um valor que nao e numero. A contencao vai como esta no Parquet.
 
+SO ALGUMAS ESPECIES NA DISPUTA (--disputa officinarum spontaneum; o ./kamces
+pre-rolling-mode --so-of-sp, pedido do Yuri em 14/12): so os catalogos dessas
+especies entram na escolha da vencedora. Os outros (robustum, barberi) ficam
+de fora da janela inteira: nao vencem, nao empatam e nao tornam a janela NA.
+A contencao do CSV e a maior entre os da disputa. As regras sao as mesmas:
+"empate" quando os da disputa dividem exatamente o maximo, NA sem hash. O
+./kamces grava esses CSV numa arvore propria (<conjunto>_of_sp).
+
 As linhas saem na ordem dos registros no Parquet e, dentro de cada um, pelo
 inicio da janela. Cada janela tem que ter uma linha por catalogo; se faltar
 uma, o arquivo e recusado (Parquet truncado: rode o ./kamces refazer).
@@ -37,6 +45,7 @@ Uso (o pre_rolling_mode.job monta a linha a partir do manifesto):
 
   python3 pre_rolling_mode.py --pasta INDEXES_DIR/Chr01_Hap1 --saida SAIDA/Chr01_Hap1 \\
       [--w 10000 --d 100] [--ks 19 31] [--scaleds 500] [--especies officinarum ...]
+      [--disputa officinarum spontaneum]
 
 --pasta tambem aceita um .parquet so. Saida: um CSV por .parquet, com o mesmo
 nome (.csv no lugar de .parquet), escrito num temporario e renomeado no fim:
@@ -98,9 +107,19 @@ def parse_args(argv=None):
     p.add_argument("--especies", nargs="+",
                    default=["officinarum", "robustum", "spontaneum", "barberi"],
                    help="as especies (o SPECIES do config): a raiz do nome de cada catalogo")
+    p.add_argument("--disputa", nargs="+", metavar="ESPECIE",
+                   help="so os catalogos destas especies disputam a janela "
+                        "(ex.: --disputa officinarum spontaneum); os outros ficam de fora")
     args = p.parse_args(argv)
     if (args.w is None) != (args.d is None):
         p.error("--w e --d vao juntos")
+    if args.disputa is not None:
+        if len(args.disputa) < 2 or len(set(args.disputa)) != len(args.disputa):
+            p.error("--disputa precisa de duas ou mais especies diferentes")
+        fora = [e for e in args.disputa if e not in args.especies]
+        if fora:
+            p.error(f"--disputa: {', '.join(fora)} nao esta no --especies "
+                    f"({' '.join(args.especies)})")
     return args
 
 
@@ -176,8 +195,9 @@ def le_parquet(caminho: Path) -> dict:
     return dados
 
 
-def uma_por_janela(dados: dict, especies) -> dict:
-    """Uma linha por janela: a vencedora, pelas regras da pintura."""
+def uma_por_janela(dados: dict, especies, disputa=None) -> dict:
+    """Uma linha por janela: a vencedora, pelas regras da pintura. Com disputa,
+    so os catalogos dessas especies concorrem (ver o cabecalho)."""
     import numpy as np
 
     n = dados["linhas"]
@@ -211,18 +231,28 @@ def uma_por_janela(dados: dict, especies) -> dict:
         raise Recusado(f"nem toda janela tem uma linha de cada um dos {n_cat} catalogos "
                        "(Parquet truncado ou duplicado?)")
 
-    M = cont.reshape(n_jan, n_cat)
+    raiz = [especie_de(c, especies) for c in catalogos]
+    # Quem disputa: todos os catalogos, ou so os das especies do --disputa. A
+    # coluna c de M e o catalogo c (conferido acima).
+    if disputa:
+        faltam = [e for e in disputa if e not in raiz]
+        if faltam:
+            raise Recusado(f"--disputa: nenhum catalogo de {', '.join(faltam)} neste arquivo "
+                           f"(ha: {', '.join(catalogos)})")
+        sel = np.array([c for c in range(n_cat) if raiz[c] in disputa], dtype=np.int64)
+    else:
+        sel = np.arange(n_cat, dtype=np.int64)
+    M = cont.reshape(n_jan, n_cat)[:, sel]
     ruim = (~np.isfinite(M)).any(axis=1)
     M = np.where(np.isfinite(M), M, -np.inf)
     topo = M.max(axis=1)
     no_topo = M == topo[:, None]
     n_topo = no_topo.sum(axis=1)
-    vence = Cat[np.arange(n_jan), no_topo.argmax(axis=1)]  # a 1a no topo
+    vence = sel[no_topo.argmax(axis=1)]                    # a 1a no topo
     sem_dado = ruim.copy()
     if dados["window_hash_count"] is not None:
         sem_dado |= dados["window_hash_count"][ordem].reshape(n_jan, n_cat)[:, 0] == 0
 
-    raiz = [especie_de(c, especies) for c in catalogos]
     rotulo = np.array(raiz + [EMPATE, None], dtype=object)
     escolha = np.where(n_topo > 1, len(raiz), vence)
     escolha = np.where(sem_dado, len(raiz) + 1, escolha)
@@ -267,11 +297,14 @@ def roda(args) -> int:
     saida = Path(args.saida)
     arquivos = arquivos_de(args)
     log("inicio", f"{len(arquivos)} arquivo(s) de {args.pasta} -> {saida}")
+    if args.disputa:
+        log("disputa", f"so {', '.join(args.disputa)} disputam cada janela; os outros "
+                       "catalogos ficam de fora")
     falhas = 0
     for arq in arquivos:
         destino = saida / (arq.name[: -len(".parquet")] + ".csv")
         try:
-            j = uma_por_janela(le_parquet(arq), args.especies)
+            j = uma_por_janela(le_parquet(arq), args.especies, args.disputa)
         except Recusado as exc:
             falhas += 1
             log(arq.name, f"RECUSADO: {exc}", "ERROR")

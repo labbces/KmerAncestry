@@ -243,13 +243,19 @@ Para cada cromossomo, *k*, *scaled* e catálogo, calcula a contenção (e os ín
 
 # as pinturas, com centrômeros (CentIER) e telômeros (tidk) do config.sh
 ./kamces pintura --modo moda --repetitivos --genomas ambos --w 1mb --d 1kb
+
+# sem suavizar: só officinarum e spontaneum disputam cada janela, e cada janela pinta o próprio passo
+./kamces pre-rolling-mode --repetitivos --genomas ambos --w 1mb --d 1kb --so-of-sp
+./kamces pintura --modo vencedora --repetitivos --genomas ambos --w 1mb --d 1kb --so-of-sp
 ```
 
 No `rolling-mode`, o `--w` são as **larguras da moda**, não a janela do `sliding`.
 
 **Saída:** os CSV em `PRE_ROLLING_DIR` e `ROLLING_DIR` e os SVG em `PINTURA_DIR`: uma figura por cromossomo × *k* × *scaled*, com uma barra por largura da moda.
 
-> No TCC, a pintura da SP80-3280 usou só *S. officinarum* e *S. spontaneum*: cada trecho foi para a maior proporção entre as duas. Essa regra é aplicada pelos scripts de [`cluster/resumo_pinturas/`](#resumo-das-pinturas-clusterresumo_pinturas). As pinturas do `kamces` mostram as quatro espécies.
+> No TCC, a pintura da SP80-3280 usou só *S. officinarum* e *S. spontaneum*: cada trecho foi para a maior proporção entre as duas. A `pintura --modo moda` aplica essa regra desde 24/11 (as colunas `prop_` do `rolling-mode`), e os scripts de [`cluster/resumo_pinturas/`](#resumo-das-pinturas-clusterresumo_pinturas) também.
+>
+> **Sem suavização** (desde 14/12): com `--so-of-sp`, o `pre-rolling-mode` deixa só *S. officinarum* e *S. spontaneum* disputarem cada janela (*S. robustum* e *S. barberi* ficam de fora), e a `pintura --modo vencedora` pinta esses CSV direto, sem moda e sem a divisão pela proporção: cada janela do `sliding` pinta o próprio passo (do centro dela, meio passo para cada lado) com a vencedora. Os CSV vão para `PRE_ROLLING_DIR/<conjunto>_of_sp/` e os SVG (`…_pintura_vencedora.svg`) para `PINTURA_DIR/<conjunto>_of_sp/`; os de sempre não são tocados. Com passo de 1 kbp a barra tem muitos blocos, e o chromDraw demora mais (cerca de 5 min com 100 mil blocos).
 
 ### Atalho
 
@@ -276,8 +282,8 @@ Rode sempre de dentro de `pipeline/`. Todos leem o `config.sh`.
 | `sliding` | janela deslizante: um Parquet por cromossomo × *k* × *scaled* | conjunto, `--genomas`, `--w`, `--d`, `--sample`, `--juntos` |
 | `inteiro` | o cromossomo inteiro, sem janela, contra cada catálogo | conjunto, `--genomas`, `--sample`, `--local` |
 | `plots` | gráficos dos índices ao longo de cada cromossomo | `--metricas`, `--escalas`, `--ks`, `--scaleds`, `--linha`, `--suavizar`, `--sem-banda`, `--catalogos` |
-| `pintura` | pinturas por janela, por faixa ou da moda móvel | `--modo janela\|faixa\|moda`, `--metricas`, `--centromeros`, `--telomeros` |
-| `pre-rolling-mode` | a espécie vencedora de cada janela, em CSV | `--w`, `--d`, `--ks`, `--scaleds`, `--local` |
+| `pintura` | pinturas por janela, por faixa, da moda móvel ou da vencedora sem suavizar | `--modo janela\|faixa\|moda\|vencedora`, `--metricas`, `--centromeros`, `--telomeros`, `--so-of-sp` (vencedora) |
+| `pre-rolling-mode` | a espécie vencedora de cada janela, em CSV | `--w`, `--d`, `--ks`, `--scaleds`, `--so-of-sp`, `--local` |
 | `rolling-mode` | a moda móvel das vencedoras | `--w "..."` (larguras), `--porcentagem`, `--sem-passo`, `--local` |
 | `all` | catálogos, janela deslizante e gráficos encadeados | as do `sliding` |
 | `refazer` | confere as saídas do `sliding`, apaga o que quebrou e re-submete | `--varrer` (só relata), `--sem-apagar`, `--estados`, `--rapido`, `--funda` |
